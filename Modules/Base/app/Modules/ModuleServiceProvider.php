@@ -63,6 +63,10 @@ abstract class ModuleServiceProvider extends ServiceProvider
             $this->mergeConfigFrom($path, $module->key);
         }
 
+        if ($this->moduleDefaultTranslations && is_dir(module_path($module->moduleName, 'lang'))) {
+            $this->registerTranslations();
+        }
+
         foreach ($this->moduleProviders as $provider) {
             if (is_subclass_of($provider, RouteServiceProvider::class)) {
                 $this->moduleDefaultRoutes = false;
@@ -103,14 +107,7 @@ abstract class ModuleServiceProvider extends ServiceProvider
             $this->registerViews();
         }
 
-        if (
-            $this->moduleDefaultTranslations
-            && (! config('modules.auto-discover.translations', false)
-                || ($this->moduleTranslationNamespace ?? $module->key) !== strtolower($module->moduleName)
-                || is_dir(resource_path('lang/modules/' . ($this->moduleTranslationNamespace ?? $module->key)))
-                || is_dir(lang_path('modules/' . ($this->moduleTranslationNamespace ?? $module->key))))
-            && is_dir($root . '/lang')
-        ) {
+        if ($this->moduleDefaultTranslations && is_dir($root . '/lang')) {
             $this->registerTranslations();
         }
 

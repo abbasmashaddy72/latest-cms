@@ -17,6 +17,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use LaraZeus\SpatieTranslatable\SpatieTranslatablePlugin;
 use Modules\CMS\Auth\CMSPanelLogin;
 use Modules\CMS\Http\Middleware\InitializeWebsiteContext;
 use Modules\CMS\Plugins\CMSPlugin;
@@ -60,6 +61,7 @@ class AdminPanelProvider extends PanelProvider
             ], isPersistent: true)
             ->authMiddleware([Authenticate::class], isPersistent: true)
             ->plugins([
+                SpatieTranslatablePlugin::make()->defaultLocales(['en']),
                 FilamentPlugin::make(),
                 ...(class_exists(SecurityPlugin::class) ? [SecurityPlugin::make()] : []),
                 CMSPlugin::make(),
