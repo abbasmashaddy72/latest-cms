@@ -129,8 +129,14 @@ const logoStyle = computed(() => {
                 v-for="(button, index) in site.settings?.header_buttons || []"
                 :key="'b' + index"
                 :href="safeUrl(button.url)"
-                class="button-primary mt-3">
+                class="button-primary mt-3 w-full">
                 {{ button.label }}
+            </a>
+            <a
+                v-if="site.authenticated"
+                :href="site.admin_url || '/admin'"
+                class="button-secondary mt-2 w-full">
+                CMS Admin
             </a>
         </nav>
     </header>

@@ -54,10 +54,10 @@ const showMap = computed(() => props.site.settings?.map_provider !== 'none' && p
                 <p class="mt-5 max-w-md leading-relaxed text-slate-400">{{ site.description }}</p>
                 <p
                     v-if="site.footer === 'regular' && site.settings?.footer_message"
-                    class="mt-4">
+                    class="mt-4 text-slate-300">
                     {{ site.settings.footer_message }}
                 </p>
-                <address class="mt-6 space-y-3 text-sm not-italic">
+                <address class="mt-6 space-y-3 text-sm text-slate-300 not-italic">
                     <p
                         v-if="site.contact?.address"
                         class="whitespace-pre-line">
@@ -66,13 +66,13 @@ const showMap = computed(() => props.site.settings?.map_provider !== 'none' && p
                     <a
                         v-if="site.contact?.email"
                         :href="`mailto:${site.contact.email}`"
-                        class="block">
+                        class="block transition hover:text-white">
                         {{ site.contact.email }}
                     </a>
                     <a
                         v-if="site.contact?.phone"
                         :href="`tel:${site.contact.phone}`"
-                        class="block">
+                        class="block transition hover:text-white">
                         {{ site.contact.phone }}
                     </a>
                 </address>

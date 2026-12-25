@@ -270,12 +270,12 @@
         color: #ffffff;
         box-shadow: none;
     }
-    .site-header--colored .nav-link:hover,
-    .site-header--colored .nav-link:focus-visible,
-    .site-header--colored .nav-link--active,
-    .dark .site-header--colored .nav-link:hover,
-    .dark .site-header--colored .nav-link:focus-visible,
-    .dark .site-header--colored .nav-link--active {
+    .site-header--colored .nav-link:not(.nav-link--mobile):hover,
+    .site-header--colored .nav-link:not(.nav-link--mobile):focus-visible,
+    .site-header--colored .nav-link:not(.nav-link--mobile).nav-link--active,
+    .dark .site-header--colored .nav-link:not(.nav-link--mobile):hover,
+    .dark .site-header--colored .nav-link:not(.nav-link--mobile):focus-visible,
+    .dark .site-header--colored .nav-link:not(.nav-link--mobile).nav-link--active {
         background: rgb(255 255 255 / 0.16);
         border-color: rgb(255 255 255 / 0.24);
         color: var(--brand-contrast, #ffffff);

@@ -68,8 +68,8 @@ class WebsiteSettingsForm
                 'animation_duration',
             ],
             'typography' => ['body_font', 'heading_font', 'body_weight', 'heading_weight', 'body_size', 'heading_size', 'line_height'],
-            'header' => ['header_type', 'show_header', 'sticky_header', 'header_buttons', 'reusable_header_id'],
-            'footer' => ['footer_type', 'show_footer', 'footer_message', 'reusable_footer_id'],
+            'header' => ['header_type', 'show_header', 'sticky_header', 'header_buttons'],
+            'footer' => ['footer_type', 'show_footer', 'footer_message'],
             'navigation' => ['mobile_navigation', 'mobile_items', 'mobile_labels'],
             'seo' => ['indexable', 'seo_keywords'],
         ];
