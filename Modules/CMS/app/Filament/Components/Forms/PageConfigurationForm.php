@@ -45,7 +45,9 @@ class PageConfigurationForm
                             ->columnSpan(1),
                         TextInput::make('slug')
                             ->label(__('cms::labels.slug'))
-                            ->required()
+                            ->required(fn (Get $get): bool => ! ($type === 'is_front_page' && (bool) $get('is_front_page')))
+                            ->nullable()
+                            ->dehydrateStateUsing(fn (?string $state, Get $get): string => filled($state) ? $state : (($type === 'is_front_page' && (bool) $get('is_front_page')) ? 'home' : (string) $state))
                             ->maxLength(255)
                             ->regex('/^(?!(?:central|tenant|cms|insure360|portal|login|api|livewire|storage)$)[a-zA-Z0-9-]+$/D')
                             ->unique(ignoreRecord: true)
