@@ -14,7 +14,7 @@ use Modules\Comms\Contracts\EmailTransport;
 use Modules\IAM\Models\CentralUser;
 use Modules\IAM\Models\TenantUser;
 use Modules\Tenant\Models\Tenant;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantContext;
 
 class DeliverSubmission implements ShouldQueue
@@ -40,7 +40,7 @@ class DeliverSubmission implements ShouldQueue
                 return;
             }
 
-            if (! app(ModuleManager::class)->isAvailable('cms')) {
+            if (! app(ModuleAccess::class)->decide('cms')->allowed()) {
                 return;
             }
             $form = $submission->formDefinition;

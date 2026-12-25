@@ -10,7 +10,7 @@ use Modules\IAM\Authorization\ActorBoundary;
 use Modules\IAM\Authorization\UserVisibility;
 use Modules\IAM\Filament\Resources\UserResource;
 use Modules\IAM\Models\BaseUser;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class UserPolicy extends AbstractShieldResourcePolicy
 {
@@ -78,7 +78,7 @@ class UserPolicy extends AbstractShieldResourcePolicy
 
     private function capability(Authenticatable $actor, string $ability): bool
     {
-        if (! $actor instanceof BaseUser || ! app(ActorBoundary::class)->allows($actor) || ! app(ModuleManager::class)->isAvailable('iam')) {
+        if (! $actor instanceof BaseUser || ! app(ActorBoundary::class)->allows($actor) || ! app(ModuleAccess::class)->decide('iam')->allowed()) {
             return false;
         }
 

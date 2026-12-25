@@ -8,7 +8,7 @@ use Modules\IAM\Models\CentralUser;
 use Modules\IAM\Models\TenantUser;
 use Modules\Security\Contracts\ImpersonationBroker;
 use Modules\Security\Services\ActiveImpersonation;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantContext;
 
 /** Authorize tenant inspection against the central operator, not the impersonated user. */
@@ -20,7 +20,7 @@ class ImpersonationInspectorAccess
         $subject = auth('tenant')->user();
 
         if (! $lease || ! $subject instanceof TenantUser
-            || ! app(ModuleManager::class)->isAvailable('iam')
+            || ! app(ModuleAccess::class)->decide('iam')->allowed()
             || ! app(ActorBoundary::class)->allows($subject)) {
             return false;
         }

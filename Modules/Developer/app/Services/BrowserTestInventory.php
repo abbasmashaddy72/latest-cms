@@ -11,7 +11,7 @@ use Modules\Filament\Support\PanelIds;
 use Modules\IAM\Models\TenantUser;
 use Modules\Tenant\Enums\ProvisioningStatusEnum;
 use Modules\Tenant\Models\Tenant;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 final readonly class BrowserTestInventory
 {

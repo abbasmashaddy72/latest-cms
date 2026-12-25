@@ -13,7 +13,7 @@ use Modules\CMS\Models\Page;
 use Modules\CMS\Models\Post;
 use Modules\CMS\Models\ReusableSection;
 use Modules\IAM\Authorization\ActorBoundary;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class ContentPreview
 {
@@ -22,7 +22,7 @@ class ContentPreview
         $content = $content->fresh() ?? abort(404);
         $guard = false ? 'tenant' : 'web';
         $actor = auth($guard)->user();
-        abort_unless(config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && app(ActorBoundary::class)->allows($actor, $content), 403);
+        abort_unless(config('cms.enabled') && app(ModuleAccess::class)->decide('cms')->allowed() && app(ActorBoundary::class)->allows($actor, $content), 403);
         Gate::forUser($actor)->authorize('update', $content);
         [$route, $parameter] = match (true) {
             $content instanceof Page => ['page.show', 'page'],
@@ -49,6 +49,6 @@ class ContentPreview
     {
         $actor = auth(false ? 'tenant' : 'web')->user();
 
-        return $request->boolean('preview') && $request->hasValidSignature() && (string) $request->query('preview_content') === (string) $content->getKey() && $request->query('preview_context') === (false ? (string) null : 'central') && $actor && (string) $request->query('preview_actor') === (string) $actor->getKey() && app(ActorBoundary::class)->allows($actor, $content) && config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && Gate::forUser($actor)->allows('view', $content) && Gate::forUser($actor)->allows('update', $content) && hash_equals(app(ContentLifecycle::class)->revision($content), (string) $request->query('preview_revision'));
+        return $request->boolean('preview') && $request->hasValidSignature() && (string) $request->query('preview_content') === (string) $content->getKey() && $request->query('preview_context') === (false ? (string) null : 'central') && $actor && (string) $request->query('preview_actor') === (string) $actor->getKey() && app(ActorBoundary::class)->allows($actor, $content) && config('cms.enabled') && app(ModuleAccess::class)->decide('cms')->allowed() && Gate::forUser($actor)->allows('view', $content) && Gate::forUser($actor)->allows('update', $content) && hash_equals(app(ContentLifecycle::class)->revision($content), (string) $request->query('preview_revision'));
     }
 }

@@ -8,14 +8,14 @@ use Illuminate\Support\Str;
 use Modules\Base\Contracts\AuditEmitter;
 use Modules\Base\Contracts\ContextProvider;
 use Modules\Base\DTOs\AuditRecord;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use RuntimeException;
 
 class HorizonConfiguration
 {
     public function preview(array $input): array
     {
-        abort_unless(! false && app(ModuleManager::class)->isAvailable('developer'), 403);
+        abort_unless(! false && app(ModuleAccess::class)->decide('developer')->allowed(), 403);
         $data = validator($input, [
             'profile' => 'required|in:' . implode(',', [...array_keys(HorizonProfiles::PROFILES), 'custom']),
             'cpu' => 'nullable|integer|min:2|max:128',

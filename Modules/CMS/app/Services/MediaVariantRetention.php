@@ -15,7 +15,7 @@ use Modules\Base\Contracts\ContextProvider;
 use Modules\Base\DTOs\AuditRecord;
 use Modules\Base\Support\PrivateStorage;
 use Modules\IAM\Authorization\ActorBoundary;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class MediaVariantRetention
 {
@@ -112,6 +112,6 @@ class MediaVariantRetention
     private function authorize(): void
     {
         $actor = auth(false ? 'tenant' : 'web')->user();
-        abort_unless(config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && app(ActorBoundary::class)->allows($actor) && $actor->can('update_page'), 403);
+        abort_unless(config('cms.enabled') && app(ModuleAccess::class)->decide('cms')->allowed() && app(ActorBoundary::class)->allows($actor) && $actor->can('update_page'), 403);
     }
 }

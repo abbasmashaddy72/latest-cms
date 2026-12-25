@@ -11,7 +11,7 @@ use Modules\Developer\Filament\Central\Resources\IssueResource;
 use Modules\Developer\Mail\IssueLifecycleMail;
 use Modules\Developer\Models\Issue;
 use Modules\Developer\Models\IssueDelivery;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Throwable;
 
 class IssueEmails
@@ -39,7 +39,7 @@ class IssueEmails
         $recipients = $this->recipients();
 
         if (config('developer.issue_email.enabled', false) !== true || $recipients['to'] === null
-            || ! app(ModuleManager::class)->isAvailable('developer')) {
+            || ! app(ModuleAccess::class)->decide('developer')->allowed()) {
             IssueDelivery::query()
                 ->whereKey($id)
                 ->whereIn('status', ['pending', 'queued', 'blocked'])

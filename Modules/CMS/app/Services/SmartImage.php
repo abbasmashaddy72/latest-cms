@@ -15,7 +15,7 @@ use Modules\CMS\Models\Section;
 use Modules\CMS\Models\SeoMeta;
 use Modules\IAM\Authorization\ActorBoundary;
 use Modules\Tenant\Models\Tenant;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantContext;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Throwable;
@@ -46,7 +46,7 @@ class SmartImage
         if ($media->model instanceof Tenant && false) {
             abort_unless((string) $media->model->getTenantKey() === (string) null, 404);
         }
-        abort_unless(config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && $media->model, 404);
+        abort_unless(config('cms.enabled') && app(ModuleAccess::class)->decide('cms')->allowed() && $media->model, 404);
         $public = ! $media->getCustomProperty('private', false) && app(PublicMediaAccess::class)->allows($media->model, $media->collection_name, $media->mime_type);
         $actor = auth(false ? 'tenant' : 'web')->user();
         $owner = match (true) {

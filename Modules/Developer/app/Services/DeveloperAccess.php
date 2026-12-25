@@ -7,7 +7,7 @@ namespace Modules\Developer\Services;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Modules\IAM\Authorization\ActorBoundary;
 use Modules\IAM\Models\CentralUser;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class DeveloperAccess
 {
@@ -15,7 +15,7 @@ class DeveloperAccess
     {
         $actor ??= auth('web')->user();
 
-        return ! false && $actor instanceof CentralUser && app(ActorBoundary::class)->allows($actor) && app(ModuleManager::class)->isAvailable('developer') && $actor->can($permission);
+        return ! false && $actor instanceof CentralUser && app(ActorBoundary::class)->allows($actor) && app(ModuleAccess::class)->decide('developer')->allowed() && $actor->can($permission);
     }
 
     public function authorize(string $permission = 'view_developer'): CentralUser

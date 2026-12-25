@@ -7,7 +7,7 @@ namespace Modules\Developer\Services;
 use Modules\AI\Contracts\IssueAnalyzer;
 use Modules\AI\Services\AI\AiFailure;
 use Modules\AI\Services\Monitoring\Configuration;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 /**
  * Central diagnostic-AI preflight. Never expose provider keys or user evidence.

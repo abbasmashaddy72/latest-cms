@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Context;
 use Modules\Base\Enums\QueueName;
 use Modules\Developer\Models\IssueDelivery;
 use Modules\Developer\Services\IssueEmails;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantContext;
 use Throwable;
 

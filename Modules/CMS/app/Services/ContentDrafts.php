@@ -19,7 +19,7 @@ use Modules\CMS\Models\Section;
 use Modules\CMS\Models\SeoMeta;
 use Modules\CMS\Support\VisualControls;
 use Modules\IAM\Authorization\ActorBoundary;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 /** Edits are a separate revision. Only publish replaces the live aggregate. */
 class ContentDrafts
@@ -28,7 +28,7 @@ class ContentDrafts
     {
         abort_unless(in_array($record::class, [Page::class, Post::class, Category::class, ReusableSection::class], true), 422);
         $actor = auth(false ? 'tenant' : 'web')->user();
-        abort_unless(config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && app(ActorBoundary::class)->allows($actor, $record), 403);
+        abort_unless(config('cms.enabled') && app(ModuleAccess::class)->decide('cms')->allowed() && app(ActorBoundary::class)->allows($actor, $record), 403);
         Gate::forUser($actor)->authorize($ability, $record->exists ? $record : $record::class);
     }
 

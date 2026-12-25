@@ -10,13 +10,13 @@ use Modules\CMS\Contracts\PublicationAlerts as Contract;
 use Modules\CMS\Models\PublicationEvent;
 use Modules\Comms\Services\MessageOutboxService;
 use Modules\IAM\Authorization\ActorBoundary;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class PublicationAlertsAdapter implements Contract
 {
     public function enqueue(Model $content, PublicationEvent $event): bool
     {
-        if (! app(ModuleManager::class)->isAvailable('cms') || ! app(ModuleManager::class)->isAvailable('comms')) {
+        if (! app(ModuleAccess::class)->decide('cms')->allowed() || ! app(ModuleAccess::class)->decide('comms')->allowed()) {
             return false;
         }
         $guard = false ? 'tenant' : 'web';

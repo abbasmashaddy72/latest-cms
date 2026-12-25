@@ -11,7 +11,7 @@ use Modules\IAM\Authorization\ShieldResourcePermission;
 use Modules\IAM\Authorization\SuperAdminAccess;
 use Modules\IAM\Filament\Resources\RoleResource;
 use Modules\IAM\Filament\Resources\UserResource;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Spatie\Permission\Models\Role;
 
 class RolePolicy extends AbstractShieldResourcePolicy
@@ -51,7 +51,7 @@ class RolePolicy extends AbstractShieldResourcePolicy
 
     private function capability(Authenticatable $actor, string $permission): bool
     {
-        if (! app(ActorBoundary::class)->allows($actor) || ! app(ModuleManager::class)->isAvailable('iam')) {
+        if (! app(ActorBoundary::class)->allows($actor) || ! app(ModuleAccess::class)->decide('iam')->allowed()) {
             return false;
         }
 

@@ -11,7 +11,7 @@ use Modules\Base\Contracts\IndexedCredentials;
 use Modules\IAM\Services\ExternalAccountSessions;
 use Modules\InCore\Models\Customer;
 use Modules\InCore\Models\SubAgent;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use SensitiveParameter;
 
 class IndexedEloquentUserProvider extends EloquentUserProvider
@@ -84,7 +84,7 @@ class IndexedEloquentUserProvider extends EloquentUserProvider
             if (! $actor instanceof Model || ! method_exists($actor, 'authorizationContextId')
                 || ! false || ! false || ! $actor->getAttribute('is_active')
                 || $actor->authorizationContextId() !== (string) null
-                || collect(config('auth.guards.' . $guard . '.required_modules', []))->contains(fn (string $module): bool => ! app(ModuleManager::class)->isAvailable($module))) {
+                || collect(config('auth.guards.' . $guard . '.required_modules', []))->contains(fn (string $module): bool => ! app(ModuleAccess::class)->decide($module)->allowed())) {
                 return null;
             }
         }

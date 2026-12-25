@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Context;
 use Modules\Base\Enums\QueueName;
 use Modules\Developer\Models\IssueAnalysisRequest;
 use Modules\Developer\Services\IssueWorkflow;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantContext;
 use Throwable;
 

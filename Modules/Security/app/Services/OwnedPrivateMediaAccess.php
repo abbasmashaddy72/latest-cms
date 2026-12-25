@@ -13,7 +13,7 @@ use Modules\IAM\Models\TenantUser;
 use Modules\InCore\Models\Customer;
 use Modules\InCore\Models\SubAgent;
 use Modules\InCore\Services\InsuranceAuthorization;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class OwnedPrivateMediaAccess implements PrivateMediaAccess
 {
@@ -28,7 +28,7 @@ class OwnedPrivateMediaAccess implements PrivateMediaAccess
             return false;
         }
 
-        if (preg_match('/^Modules\\\\([^\\\\]+)\\\\/', $record::class, $owner) && ! app(ModuleManager::class)->isAvailable(strtolower($owner[1]))) {
+        if (preg_match('/^Modules\\\\([^\\\\]+)\\\\/', $record::class, $owner) && ! app(ModuleAccess::class)->decide(strtolower($owner[1])->allowed())) {
             return false;
         }
 

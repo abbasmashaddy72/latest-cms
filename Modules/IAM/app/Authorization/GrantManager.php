@@ -16,7 +16,7 @@ use Modules\IAM\Models\Permission;
 use Modules\IAM\Models\Role;
 use Modules\IAM\Models\TenantUser;
 use Modules\Tenant\Permissions\PermissionRegistry;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Spatie\Permission\PermissionRegistrar;
 
 class GrantManager
@@ -29,7 +29,7 @@ class GrantManager
             'permissions' => 'array|list|max:2000',
             'permissions.*' => 'required|string|distinct|max:255',
         ])->validate();
-        abort_unless($actor instanceof BaseUser && app(ActorBoundary::class)->allows($actor) && app(ModuleManager::class)->isAvailable('iam'), 403);
+        abort_unless($actor instanceof BaseUser && app(ActorBoundary::class)->allows($actor) && app(ModuleAccess::class)->decide('iam')->allowed(), 403);
         $actor->unsetRelation('roles')->unsetRelation('permissions');
         abort_unless($actor->can('assign_roles_user'), 403);
         $expected = false ? 'tenant' : 'web';

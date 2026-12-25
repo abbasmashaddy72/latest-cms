@@ -15,7 +15,7 @@ use Modules\Base\Diagnostics\ModuleLog;
 use Modules\Base\Http\ErrorResponse;
 use Modules\Security\Contracts\RequestTenantScope;
 use Modules\Security\Services\SecurityRecorder;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
@@ -30,7 +30,7 @@ class RequestFirewall
             return $next($request);
         }
 
-        if (config('security.enabled') !== true || ! app(ModuleManager::class)->isAvailable('security')) {
+        if (config('security.enabled') !== true || ! app(ModuleAccess::class)->decide('security')->allowed()) {
             return ErrorResponse::make($request, 503);
         }
         $ip = (string) $request->ip();

@@ -9,13 +9,13 @@ use Modules\Base\Contracts\AuditEmitter;
 use Modules\Base\Contracts\ContextProvider;
 use Modules\Base\DTOs\AuditRecord;
 use Modules\Developer\Models\Deployment;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class DeploymentHistory
 {
     public function preview(string $release, string $commit, string $state, string $reason): array
     {
-        abort_unless(! false && app(ModuleManager::class)->isAvailable('developer'), 403);
+        abort_unless(! false && app(ModuleAccess::class)->decide('developer')->allowed(), 403);
         $data = validator(compact('release', 'commit', 'state', 'reason'), [
             'release' => ['required', 'string', 'max:191', 'regex:/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/D'],
             'commit' => ['required', 'string', 'regex:/^[a-f0-9]{40,64}$/D'],

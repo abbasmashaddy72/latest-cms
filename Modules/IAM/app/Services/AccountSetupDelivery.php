@@ -18,7 +18,7 @@ use Modules\IAM\Models\TenantUser;
 use Modules\IAM\Plugins\IAMPlugin;
 use Modules\InCore\Models\Customer;
 use Modules\InCore\Models\SubAgent;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantContext;
 use Throwable;
 
@@ -57,7 +57,7 @@ class AccountSetupDelivery
 
         if (
             in_array($candidate->panel_id, ['customer', 'sub-agent'], true)
-            && ! app(ModuleManager::class)->isAvailable('portal')
+            && ! app(ModuleAccess::class)->decide('portal')->allowed()
         ) {
             return;
         }

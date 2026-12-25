@@ -27,7 +27,7 @@ use Modules\InCore\Models\Tenant\AiPolicyImportRequest;
 use Modules\InCore\Services\PolicyDemoSeeder;
 use Modules\Tenant\DemoData\DemoDataManager;
 use Modules\Tenant\Models\Tenant;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantOnboarding;
 use Modules\Tenant\Services\TenantProvisioner;
 use RuntimeException;

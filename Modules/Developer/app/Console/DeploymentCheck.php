@@ -7,7 +7,7 @@ namespace Modules\Developer\Console;
 use Illuminate\Console\Command;
 use Modules\Developer\Services\DeploymentReadiness;
 use Modules\Developer\Services\SourceIdentity;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Throwable;
 
 class DeploymentCheck extends Command
@@ -19,7 +19,7 @@ class DeploymentCheck extends Command
     public function handle(DeploymentReadiness $readiness, SourceIdentity $identity): int
     {
         try {
-            abort_unless(! false && app(ModuleManager::class)->isAvailable('developer'), 403);
+            abort_unless(! false && app(ModuleAccess::class)->decide('developer')->allowed(), 403);
             $hash = $identity->hash();
 
             if ($this->option('plan')) {

@@ -9,7 +9,7 @@ use Filament\Panel;
 use Modules\Filament\Navigation\ModuleNavigationGroups;
 use Modules\Filament\Plugins\Concerns\HasModuleNavigationGroups;
 use Modules\Filament\Plugins\Concerns\HasPluginPanel;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class DeveloperPlugin implements Plugin
 {
@@ -30,7 +30,7 @@ class DeveloperPlugin implements Plugin
     {
         $this->rememberPanel($panel);
 
-        if (! $this->isCentralPanel($panel) || ! app(ModuleManager::class)->isAvailable('developer')) {
+        if (! $this->isCentralPanel($panel) || ! app(ModuleAccess::class)->decide('developer')->allowed()) {
             return;
         }
 

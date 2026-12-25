@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Modules\IAM\DTOs\AuthorizationDecision;
 use Modules\IAM\Models\BaseUser;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantContext;
 
 class AuthorizationEvaluator
@@ -19,7 +19,7 @@ class AuthorizationEvaluator
     {
         $tenantId = app(TenantContext::class)->id();
         $policy = $record ? Gate::getPolicyFor($record) : null;
-        $available = app(ModuleManager::class)->isAvailable($module);
+        $available = app(ModuleAccess::class)->decide($module)->allowed();
         $registered = app(GrantManager::class)->validPermissions();
         $permission = null;
         $reason = 'actor_context_denied';

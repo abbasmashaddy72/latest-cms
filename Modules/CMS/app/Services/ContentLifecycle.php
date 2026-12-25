@@ -19,7 +19,7 @@ use Modules\CMS\Models\Post;
 use Modules\CMS\Models\PublicationEvent;
 use Modules\CMS\Models\ReusableSection;
 use Modules\IAM\Authorization\ActorBoundary;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Throwable;
 
 class ContentLifecycle
@@ -133,7 +133,7 @@ class ContentLifecycle
             'stale' => 0,
         ];
 
-        if (! config('cms.enabled') || ! app(ModuleManager::class)->isAvailable('cms')) {
+        if (! config('cms.enabled') || ! app(ModuleAccess::class)->decide('cms')->allowed()) {
             return $result;
         }
         $limit = max(1, min(500, (int) config('cms.publishing.batch_size', 100)));
@@ -341,7 +341,7 @@ class ContentLifecycle
      */
     private function allowed(Model $content): bool
     {
-        return config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && app(ActorBoundary::class)->allows($this->actor(), $content)
+        return config('cms.enabled') && app(ModuleAccess::class)->decide('cms')->allowed() && app(ActorBoundary::class)->allows($this->actor(), $content)
             && Gate::forUser($this->actor())->allows('update', $content);
     }
 
@@ -350,7 +350,7 @@ class ContentLifecycle
      */
     private function authorize(Model $content, string $ability = 'update'): void
     {
-        abort_unless(config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && app(ActorBoundary::class)->allows($this->actor(), $content), 403);
+        abort_unless(config('cms.enabled') && app(ModuleAccess::class)->decide('cms')->allowed() && app(ActorBoundary::class)->allows($this->actor(), $content), 403);
         Gate::forUser($this->actor())->authorize($ability, $ability === 'create' ? $content::class : $content);
     }
 }

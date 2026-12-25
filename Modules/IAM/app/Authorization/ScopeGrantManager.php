@@ -10,14 +10,14 @@ use Modules\Base\Contracts\SensitiveOperationAudit;
 use Modules\IAM\Contracts\HierarchyProvider;
 use Modules\IAM\Models\AuthorizationScope;
 use Modules\IAM\Models\TenantUser;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class ScopeGrantManager
 {
     /** @param list<int> $departments */
     public function assign(Authenticatable $actor, int $subjectId, string $resource, RecordScope $scope, array $departments = [], ?int $branchId = null): AuthorizationScope
     {
-        abort_unless(app(ActorBoundary::class)->allows($actor) && app(ModuleManager::class)->isAvailable('iam'), 403);
+        abort_unless(app(ActorBoundary::class)->allows($actor) && app(ModuleAccess::class)->decide('iam')->allowed(), 403);
         $actor->unsetRelation('roles')->unsetRelation('permissions');
         abort_unless(false && app(ActorBoundary::class)->allows($actor) && $actor->can('assign_scope_user') && $actor->can('scope_all_records'), 403);
         abort_unless(TenantUser::query()->whereKey($subjectId)->where('is_active', true)->exists(), 403);

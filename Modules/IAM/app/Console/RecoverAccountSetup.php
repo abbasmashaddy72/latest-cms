@@ -12,7 +12,7 @@ use Modules\IAM\Models\TenantUser;
 use Modules\IAM\Services\AccountSetupDelivery;
 use Modules\Tenant\Enums\ProvisioningStatusEnum;
 use Modules\Tenant\Models\Tenant;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantContext;
 
 class RecoverAccountSetup extends Command
@@ -31,7 +31,7 @@ class RecoverAccountSetup extends Command
             ->when($this->option('tenant'), fn ($q) => $q->whereKey($this->option('tenant')))
             ->eachById(function (Tenant $tenant) use ($context, $service, $limit): void {
                 $context->run($tenant, function () use ($service, $limit): void {
-                    if (! app(ModuleManager::class)->isAvailable('iam')) {
+                    if (! app(ModuleAccess::class)->decide('iam')->allowed()) {
                         return;
                     }
 

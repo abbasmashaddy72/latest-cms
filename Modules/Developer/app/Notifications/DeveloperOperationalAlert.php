@@ -7,7 +7,7 @@ namespace Modules\Developer\Notifications;
 use Modules\Base\Contracts\OperationalAlert;
 use Modules\Comms\Services\MessageOutboxService;
 use Modules\IAM\Models\CentralUser;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantContext;
 
 class DeveloperOperationalAlert implements OperationalAlert
@@ -15,7 +15,7 @@ class DeveloperOperationalAlert implements OperationalAlert
     public function enqueue(string $incidentKey, array $recipientIds, string $operationKey): bool
     {
         return app(TenantContext::class)->central(function () use ($incidentKey, $recipientIds, $operationKey): bool {
-            if (! app(ModuleManager::class)->isAvailable('comms') || ! app(ModuleManager::class)->isAvailable('developer')) {
+            if (! app(ModuleAccess::class)->decide('comms')->allowed() || ! app(ModuleAccess::class)->decide('developer')->allowed()) {
                 return false;
             }
             $queued = false;

@@ -6,7 +6,7 @@ namespace Modules\Security\Services;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Throwable;
 
 class SecurityHealth
@@ -14,7 +14,7 @@ class SecurityHealth
     public function inspect(): array
     {
         $checks = [
-            'enabled' => config('security.enabled') === true && app(ModuleManager::class)->isAvailable('security'),
+            'enabled' => config('security.enabled') === true && app(ModuleAccess::class)->decide('security')->allowed(),
             'audit_store' => false,
             'rate_store' => false,
         ];

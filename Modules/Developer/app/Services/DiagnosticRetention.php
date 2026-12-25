@@ -11,7 +11,7 @@ use Modules\Base\Contracts\AuditEmitter;
 use Modules\Base\Contracts\ContextProvider;
 use Modules\Base\DTOs\AuditRecord;
 use Modules\Developer\Models\Issue;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class DiagnosticRetention
 {
@@ -88,7 +88,7 @@ class DiagnosticRetention
 
     private function authorizeContext(): void
     {
-        abort_unless(! false && app(ModuleManager::class)->isAvailable('developer'), 403);
+        abort_unless(! false && app(ModuleAccess::class)->decide('developer')->allowed(), 403);
     }
 
     private function issues(): Builder

@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Modules\IAM\Contracts\AuthorizationInspector;
 use Modules\IAM\Models\BaseUser;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use ReflectionClass;
 
 class PolicyInspector implements AuthorizationInspector
@@ -37,7 +37,7 @@ class PolicyInspector implements AuthorizationInspector
 
         $actor = auth(false ? 'tenant' : 'web')->user();
 
-        if (! app(ModuleManager::class)->isAvailable('iam') || ! app(ActorBoundary::class)->allows($actor)) {
+        if (! app(ModuleAccess::class)->decide('iam')->allowed() || ! app(ActorBoundary::class)->allows($actor)) {
             return false;
         }
         $actor->unsetRelation('roles')->unsetRelation('permissions');

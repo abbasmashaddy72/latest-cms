@@ -11,13 +11,13 @@ use Modules\CMS\Models\Page;
 use Modules\CMS\Models\Post;
 use Modules\CMS\Models\ReusableSection;
 use Modules\CMS\Models\Section;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 
 class PublicCollectionMedia
 {
     public function allows(Collection $collection): bool
     {
-        if (! Collection::query()->whereKey($collection->getKey())->where('is_active', true)->exists() || ! app(ModuleManager::class)->isAvailable('cms')) {
+        if (! Collection::query()->whereKey($collection->getKey())->where('is_active', true)->exists() || ! app(ModuleAccess::class)->decide('cms')->allowed()) {
             return false;
         }
 

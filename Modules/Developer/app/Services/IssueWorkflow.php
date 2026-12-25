@@ -14,7 +14,7 @@ use Modules\Developer\Jobs\SendIssueEmail;
 use Modules\Developer\Models\Issue;
 use Modules\Developer\Models\IssueAnalysisRequest;
 use Modules\Developer\Models\IssueDelivery;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Throwable;
 
 /** Durable central work records separate business incidents from their own failures. */
@@ -340,7 +340,7 @@ class IssueWorkflow
 
     public function dispatchEmail(int $id): void
     {
-        if (config('developer.issue_email.enabled', false) !== true || ! app(ModuleManager::class)->isAvailable('developer')) {
+        if (config('developer.issue_email.enabled', false) !== true || ! app(ModuleAccess::class)->decide('developer')->allowed()) {
             return;
         }
 

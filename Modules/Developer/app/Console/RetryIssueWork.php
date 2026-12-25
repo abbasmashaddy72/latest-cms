@@ -8,7 +8,7 @@ use Illuminate\Console\Command;
 use Modules\Developer\Models\IssueAnalysisRequest;
 use Modules\Developer\Models\IssueDelivery;
 use Modules\Developer\Services\IssueWorkflow;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Base\Contracts\ModuleAccess;
 use Modules\Tenant\Services\TenantContext;
 
 class RetryIssueWork extends Command
@@ -22,7 +22,7 @@ class RetryIssueWork extends Command
         return app(TenantContext::class)->central(function () use ($workflow): int {
             app(ModuleManager::class)->refreshCurrentContext();
 
-            if (! app(ModuleManager::class)->isAvailable('developer')) {
+            if (! app(ModuleAccess::class)->decide('developer')->allowed()) {
                 return self::SUCCESS;
             }
             $limit = max(1, min(500, (int) $this->option('limit')));
