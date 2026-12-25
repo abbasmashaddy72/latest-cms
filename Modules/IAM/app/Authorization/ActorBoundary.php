@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\IAM\Models\BaseUser;
 use Modules\IAM\Models\CentralUser;
 use Modules\IAM\Models\TenantUser;
-use Modules\Tenant\Services\TenantContext;
 use Spatie\Permission\Models\Role;
 
 class ActorBoundary
@@ -28,7 +27,7 @@ class ActorBoundary
         if (! $actor instanceof BaseUser || ! $actor->exists || ! $actor->is_active) {
             return false;
         }
-        $tenantId = app(TenantContext::class)->id();
+        $tenantId = null;
 
         if ($tenantId === null ? ! $actor instanceof CentralUser : ! $actor instanceof TenantUser || $actor->authorizationTenantId() !== $tenantId) {
             return false;
