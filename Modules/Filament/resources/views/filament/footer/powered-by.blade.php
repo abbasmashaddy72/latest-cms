@@ -8,8 +8,4 @@
         <span class="text-sm text-gray-600 dark:text-gray-300">{{ __('filament-infrastructure::blade.developed_by') }} <strong>{{ config('custom.central_name') }}</strong></span>
         <span class="border-l-2 border-gray-400 pl-4 text-sm text-gray-600 dark:text-gray-300">{{ __('filament-infrastructure::blade.version') }} <strong>{{ config('custom.version') }}</strong></span>
     </div>
-
-    @if (tenant())
-        <x-whatsapp-support />
-    @endif
 </div>

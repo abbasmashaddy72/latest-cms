@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Modules\Filament\Providers;
 
+use Filament\Enums\ThemeMode;
 use Filament\Facades\Filament;
 use Filament\Support\Assets\Css;
 use Filament\Support\Assets\Js;
+use Filament\Support\Colors\Color;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
@@ -42,7 +44,9 @@ use Modules\Filament\Providers\Internal\FilamentMacroServiceProvider;
 use Modules\Filament\Providers\Internal\ResizableColumnServiceProvider;
 use Modules\Filament\Settings\SettingsFieldFactory;
 use Modules\Filament\Settings\SettingsRegistry;
+use Modules\Filament\Panel\PanelDefaults;
 use Modules\Filament\Themes\ThemeRegistry;
+use Modules\Filament\Themes\ThemeService;
 use Modules\Filament\View\Components\LocationMap;
 use Rappasoft\LaravelAuthenticationLog\Models\AuthenticationLog;
 use Spatie\Activitylog\Models\Activity;
@@ -90,8 +94,29 @@ class FilamentServiceProvider extends ModuleServiceProvider
             return view('filament-infrastructure::components.request-feedback', ['panelZoomStorageKey' => hash('sha256', $context . ':' . $guard . ':' . $actorId)])->render();
         });
         FilamentView::registerRenderHook(PanelsRenderHook::HEAD_START, fn (): string => view('filament-infrastructure::components.diagnostics', ['module' => 'filament'])->render());
+        FilamentView::registerRenderHook(PanelsRenderHook::HEAD_END, function (): string {
+            $theme = app(ThemeService::class)->resolve('professional_blue');
+
+            return view('filament-infrastructure::filament.theme-palette', [
+                'palette' => Color::hex($theme['primary']),
+            ])->render();
+        });
+        FilamentView::registerRenderHook(PanelsRenderHook::PAGE_HEADER_ACTIONS_BEFORE, fn (): string => view('filament-infrastructure::filament.global-back')->render());
+        FilamentView::registerRenderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn (): string => view('filament-infrastructure::filament.footer.powered-by')->render());
         Filament::serving(function (): void {
-            request()->attributes->set('diagnostics_panel', Filament::getCurrentOrDefaultPanel()?->getId());
+            $panel = Filament::getCurrentOrDefaultPanel();
+
+            if ($panel) {
+                $defaults = app(PanelDefaults::class);
+                $theme = app(ThemeService::class)->resolve('professional_blue');
+                $panel->viteTheme($defaults->assets())
+                    ->darkMode(true)
+                    ->colors([...$defaults->colors(), 'primary' => Color::hex($theme['primary'])])
+                    ->defaultThemeMode(ThemeMode::from($theme['mode']))
+                    ->brandName(config('app.name'));
+            }
+
+            request()->attributes->set('diagnostics_panel', $panel?->getId());
             Diagnostics::record('filament', 'panels', 'filament.serving', fn (): array => ['panel' => Filament::getCurrentOrDefaultPanel()?->getId()]);
         });
         Livewire::component('filament-infrastructure.key-value-modal', KeyValueModal::class);
