@@ -17,7 +17,7 @@ class ImpersonationInspectorAccess
     public function allows(): bool
     {
         $lease = app(ActiveImpersonation::class)->current();
-        $subject = auth('tenant')->user();
+        $subject = auth()->user();
 
         if (! $lease || ! $subject instanceof TenantUser
             || ! app(ModuleAccess::class)->decide('iam')->allowed()

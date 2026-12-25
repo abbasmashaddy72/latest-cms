@@ -1,9 +1,54 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none) important;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* App assets only. Filament and CMS have independent entrypoints. */
+@source '../../app';
+@source '../../resources';
+@source '../../Modules';
+@source '../../vendor/filament';
+@source inline('{sm:,md:,lg:,xl:,2xl:,}max-w-{sm,md,lg,xl,2xl,3xl,4xl,5xl,6xl,7xl}');
 
+/* Theme values previously defined by resources/css/tailwind.config.js. */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-primary: var(--primary-600, var(--fi-primary-600, #2563eb));
+    --color-accent: #00b4d8;
+    --color-background: #f4f7fa;
+    --color-dark: #1e1e2f;
+    --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+    --font-charles: 'Charles Wright', sans-serif;
+    --animate-path: movePath linear infinite;
+
+    @keyframes movePath {
+        0% {
+            offset-distance: 0%;
+        }
+        100% {
+            offset-distance: 100%;
+        }
+    }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+@plugin '@tailwindcss/typography';
+[x-cloak] {
+    display: none;
+}
+input[type='checkbox'] {
+    @apply h-5 w-5 appearance-none rounded-md border border-gray-300 bg-white text-blue-600 transition checked:border-blue-600 checked:bg-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.animate-blink {
+    animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+    to {
+        visibility: hidden;
+    }
 }

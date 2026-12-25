@@ -4,7 +4,7 @@ use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Auth\Events\OtherDeviceLogout;
-use Modules\Tenant\Listeners\ImpersonationSafeLoginListener;
+use Rappasoft\LaravelAuthenticationLog\Listeners\LoginListener;
 use Rappasoft\LaravelAuthenticationLog\Listeners\FailedLoginListener;
 use Rappasoft\LaravelAuthenticationLog\Listeners\LogoutListener;
 use Rappasoft\LaravelAuthenticationLog\Listeners\OtherDeviceLogoutListener;
@@ -29,7 +29,7 @@ return [
     ],
 
     'listeners' => [
-        'login' => ImpersonationSafeLoginListener::class,
+        'login' => LoginListener::class,
         'failed' => FailedLoginListener::class,
         'logout' => LogoutListener::class,
         'other-device-logout' => OtherDeviceLogoutListener::class,

@@ -40,7 +40,7 @@ class ImpersonationProtection
                 $reason = $lease->ended_at ? 'impersonation_ended' : ((int) $lease->active_until_epoch <= now()->timestamp ? 'impersonation_expired' : 'impersonation_revoked');
                 AccessDenialLogger::reason($request, $reason);
                 app(ImpersonationGateway::class)->end($request, 'expired');
-                Auth::guard('tenant')->logout();
+                Auth::logout();
                 abort(403);
             }
         }

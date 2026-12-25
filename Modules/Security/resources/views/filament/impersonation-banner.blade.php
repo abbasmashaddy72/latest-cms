@@ -1,5 +1,5 @@
 @php
-    $subject = auth('tenant')->user();
+    $subject = auth()->user();
     $operator = \Modules\IAM\Models\CentralUser::query()->find($lease->actor_key);
 @endphp
 

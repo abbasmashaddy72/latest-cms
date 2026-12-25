@@ -17,7 +17,7 @@ class ExternalAccountGrants
 {
     public function allowed(Model&Authenticatable $account): bool
     {
-        $actor = auth('tenant')->user();
+        $actor = auth()->user();
         $guard = $this->guard($account);
 
         return $guard !== null && $actor instanceof TenantUser

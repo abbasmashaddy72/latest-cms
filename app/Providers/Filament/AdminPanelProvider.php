@@ -42,7 +42,6 @@ class AdminPanelProvider extends PanelProvider
             ->authGuard('web')
             ->pages([Dashboard::class])
             ->navigationGroups(ModuleNavigationGroups::order([
-                SecurityPlugin::navigationGroup('firewall', title: true),
                 CMSPlugin::navigationGroup('content_management', title: true),
                 CMSPlugin::navigationGroup('blog_management', title: true),
                 CMSPlugin::navigationGroup('general_settings', title: true),
@@ -64,7 +63,6 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([Authenticate::class], isPersistent: true)
             ->plugins([
                 FilamentPlugin::make(),
-                ...(class_exists(SecurityPlugin::class) ? [SecurityPlugin::make()] : []),
                 CMSPlugin::make(),
                 IAMPlugin::make(),
             ]);

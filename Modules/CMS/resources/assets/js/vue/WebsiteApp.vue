@@ -275,9 +275,8 @@ function guardPreview(event) {
                 :hero="page.hero"
                 :has-site-background="settings.background_type !== 'none'" />
             <div
-                v-else
-                class="site-container py-16 md:py-24"
-                :class="page.is_home ? 'text-center' : ''">
+                v-else-if="!page.is_home"
+                class="site-container py-16 md:py-24">
                 <p class="mb-4 text-xs font-bold tracking-[0.2em] text-[var(--brand-ink)] uppercase">
                     {{ site.title }}
                 </p>

@@ -165,8 +165,8 @@ class HeartlinkWebsiteSeeder extends Seeder
                 [
                     'block_type_id' => $blockId('card.testimonial'),
                     'title' => ['en' => $author],
-                    'message' => ['en' => $badge],
-                    'description' => ['en' => $text],
+                    'message' => ['en' => $text],
+                    'description' => ['en' => $badge],
                     'order' => $i + 1,
                     'is_active' => true,
                 ]
@@ -225,8 +225,8 @@ class HeartlinkWebsiteSeeder extends Seeder
 
         $createPage('home', 'Home', true, [
             [
-                'title' => 'Expert Cardiac Care You Can Trust',
-                'subtitle' => 'Comprehensive interventional and non-interventional cardiology in Toli Chowki, Hyderabad.',
+                'title' => '',
+                'subtitle' => '',
                 'block' => [
                     'schema_version' => 1,
                     'block_type_id' => $blockId('hero'),
@@ -241,13 +241,13 @@ class HeartlinkWebsiteSeeder extends Seeder
                 ],
             ],
             [
-                'title' => 'Advanced Cardiology Treatments',
-                'subtitle' => 'Specialized interventional and diagnostic heart care.',
+                'title' => 'Our Medical Services',
+                'subtitle' => 'Specialized interventional and diagnostic heart care at Heartlink Cardiac Centre.',
                 'block' => [
                     'schema_version' => 1,
                     'block_type_id' => $blockId('services'),
                     'data_source' => 'collection',
-                    'collection_ids' => array_slice($serviceIds, 0, 3),
+                    'collection_ids' => array_slice($serviceIds, 0, 6),
                     'items_per_row' => 3,
                 ],
             ],

@@ -27,8 +27,8 @@ class ViewUser extends ViewRecord
             EditAction::make(),
             Action::make('assign_scope_modal')
                 ->label(__('iam::actions.assign_scope'))
-                ->visible(fn (): bool => false && auth('tenant')->user()
-                    ?->can('assign_scope_user') && auth('tenant')->user()
+                ->visible(fn (): bool => false && auth()->user()
+                    ?->can('assign_scope_user') && auth()->user()
                     ->can('scope_all_records'))
                 ->schema([
                     TextInput::make('resource')
@@ -49,7 +49,7 @@ class ViewUser extends ViewRecord
                 ])
                 ->action(function (array $data): void {
                     $departments = array_values(array_filter(array_map('intval', explode(',', $data['department_ids'] ?? ''))));
-                    app(ScopeGrantManager::class)->assign(auth('tenant')->user(), (int) $this->record->id, $data['resource'], RecordScope::from($data['scope']), $departments, filled($data['branch_id'] ?? null) ? (int) $data['branch_id'] : null);
+                    app(ScopeGrantManager::class)->assign(auth()->user(), (int) $this->record->id, $data['resource'], RecordScope::from($data['scope']), $departments, filled($data['branch_id'] ?? null) ? (int) $data['branch_id'] : null);
                 }),
         ];
     }
