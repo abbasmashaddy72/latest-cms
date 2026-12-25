@@ -23,6 +23,10 @@ class DraftMedia
             return $path;
         }
 
+        if ($value instanceof \BackedEnum) {
+            return $value->value;
+        }
+
         if (is_array($value)) {
             return array_map(fn ($item) => $this->stage($item), $value);
         }
