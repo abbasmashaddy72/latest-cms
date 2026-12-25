@@ -44,8 +44,11 @@ abstract class ModuleServiceProvider extends ServiceProvider
 
     final public function register(): void
     {
-        $registry = $this->app->make(ModuleRegistry::class);
         $loader = new ManifestLoader(base_path('Modules'));
+        if (! $this->app->bound(ModuleRegistry::class)) {
+            $this->app->singleton(ModuleRegistry::class, fn (): ModuleRegistry => $loader->load());
+        }
+        $registry = $this->app->make(ModuleRegistry::class);
         $enabled = $loader->enabled((string) config('modules.activators.file.statuses-file', base_path('modules_statuses.json')), $registry);
         $module = $registry->get($this->moduleKey);
         $this->active = in_array($module->key, $enabled, true);

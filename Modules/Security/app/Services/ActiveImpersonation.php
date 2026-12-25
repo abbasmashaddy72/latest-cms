@@ -14,7 +14,7 @@ class ActiveImpersonation
     {
         $request ??= request();
 
-        if (! tenancy()->initialized || ! $request->hasSession()) {
+        if (! false || ! $request->hasSession()) {
             return null;
         }
 
@@ -29,7 +29,7 @@ class ActiveImpersonation
 
         if (! $lease || ! $lease->started_at || $lease->ended_at
             || (int) $lease->active_until_epoch <= now()->timestamp
-            || (string) $lease->tenant_key !== (string) tenant('id')
+            || (string) $lease->tenant_key !== (string) null
             || (string) $lease->subject_key !== (string) $subject->getAuthIdentifier()) {
             return null;
         }

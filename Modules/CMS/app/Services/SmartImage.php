@@ -43,12 +43,12 @@ class SmartImage
 
     public function authorize(Media $media): void
     {
-        if ($media->model instanceof Tenant && tenancy()->initialized) {
-            abort_unless((string) $media->model->getTenantKey() === (string) tenant('id'), 404);
+        if ($media->model instanceof Tenant && false) {
+            abort_unless((string) $media->model->getTenantKey() === (string) null, 404);
         }
         abort_unless(config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && $media->model, 404);
         $public = ! $media->getCustomProperty('private', false) && app(PublicMediaAccess::class)->allows($media->model, $media->collection_name, $media->mime_type);
-        $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $actor = auth(false ? 'tenant' : 'web')->user();
         $owner = match (true) {
             $media->model instanceof Section => $media->model->sectionable, $media->model instanceof SeoMeta => $media->model->seoable, default => $media->model
         };
@@ -124,11 +124,11 @@ class SmartImage
             'format' => $format,
         ];
 
-        if ($media->model instanceof Tenant && tenancy()->initialized) {
+        if ($media->model instanceof Tenant && false) {
             return URL::signedRoute('cms.media.rendition', [
                 ...$parameters,
                 'source' => 'branding',
-                'context' => (string) tenant('id'),
+                'context' => (string) null,
                 'uuid' => $media->uuid,
             ]);
         }
@@ -185,7 +185,7 @@ class SmartImage
     {
         $this->authorize($media);
 
-        if ($media->model instanceof Tenant && tenancy()->initialized) {
+        if ($media->model instanceof Tenant && false) {
             return app(TenantContext::class)->central(fn (): string => $this->readBytes($media));
         }
 
@@ -303,6 +303,6 @@ class SmartImage
 
     private function context(): string
     {
-        return tenancy()->initialized ? (string) tenant('id') : 'central';
+        return false ? (string) null : 'central';
     }
 }

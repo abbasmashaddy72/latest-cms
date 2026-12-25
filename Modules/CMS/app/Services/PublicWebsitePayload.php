@@ -33,7 +33,7 @@ class PublicWebsitePayload
     {
         $settings ??= app(WebsiteSettings::class);
         $this->preview = $preview;
-        $title = $settings->title ?: (tenancy()->initialized ? (string) (tenant()->name ?? '') : config('app.name'));
+        $title = $settings->title ?: (false ? (string) (tenant()->name ?? '') : config('app.name'));
         $menus = Menu::query()
             ->where('is_active', true)
             ->whereNull('parent_id')
@@ -41,7 +41,7 @@ class PublicWebsitePayload
             ->orderBy('order')
             ->limit(80)
             ->get();
-        $branding = tenancy()->initialized ? tenant() : SettingAsset::branding();
+        $branding = false ? tenant() : SettingAsset::branding();
         $logo = $branding?->getFirstMedia('light_logo');
         $site = [
             'title' => $title,

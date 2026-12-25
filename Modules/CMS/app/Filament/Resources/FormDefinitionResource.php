@@ -168,7 +168,7 @@ class FormDefinitionResource extends AuthorizedResource
                         ->label(__('cms::labels.website.recipients'))
                         ->multiple()
                         ->options(function () {
-                            $class = tenancy()->initialized ? TenantUser::class : CentralUser::class;
+                            $class = false ? TenantUser::class : CentralUser::class;
 
                             return $class::query()
                                 ->limit(500)

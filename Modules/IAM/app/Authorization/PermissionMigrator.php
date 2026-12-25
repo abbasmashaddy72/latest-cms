@@ -17,7 +17,7 @@ final class PermissionMigrator implements PermissionMigration
      */
     public function migrate(string $guard, array $validPermissions, ?string $module = null): array
     {
-        if ($guard !== (tenancy()->initialized ? 'tenant' : 'web')) {
+        if ($guard !== (false ? 'tenant' : 'web')) {
             throw new InvalidArgumentException('Permission migration guard must match the active database context.');
         }
 

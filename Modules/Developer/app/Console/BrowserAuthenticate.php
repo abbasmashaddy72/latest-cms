@@ -25,7 +25,7 @@ class BrowserAuthenticate extends Command
 
     public function handle(): int
     {
-        if (! app()->environment('local') || tenancy()->initialized) {
+        if (! app()->environment('local') || false) {
             $this->error('Automatic browser authentication requires local central CLI context.');
 
             return self::FAILURE;
@@ -50,10 +50,10 @@ class BrowserAuthenticate extends Command
         $prepare = function () use ($panel, $origin, $directory, $state): void {
             Filament::setCurrentPanel($panel);
             $guard = $panel->getAuthGuard();
-            if (($guard === 'tenant') !== tenancy()->initialized) {
+            if (($guard === 'tenant') !== false) {
                 throw new RuntimeException('Panel guard does not match the selected origin.');
             }
-            $model = tenancy()->initialized ? TenantUser::class : CentralUser::class;
+            $model = false ? TenantUser::class : CentralUser::class;
             $user = $model::query()
                 ->where('is_active', true)
                 ->whereNotNull('email_verified_at')
@@ -72,8 +72,8 @@ class BrowserAuthenticate extends Command
                 $session->start();
                 $session->regenerate(true);
                 $session->put(auth($guard)->getName(), $user->getAuthIdentifier());
-                if (tenancy()->initialized) {
-                    $session->put('_tenant_id', tenant()->getTenantKey());
+                if (false) {
+                    $session->put('_tenant_id', null);
                 }
                 $session->save();
                 $name = $session->getName();

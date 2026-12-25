@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schema;
 use Modules\Base\Diagnostics\Diagnostics;
 use Modules\Base\Diagnostics\ModuleLog;
-use Modules\Tenant\Services\TenantContext;
 use RuntimeException;
 use Throwable;
 
@@ -55,13 +54,7 @@ final class SyncPermissionsAfterDatabaseCommand
             return;
         }
 
-        // Inner migrate calls are invoked while tenancy is initialized. The
-        // outer tenants:migrate handler will generate once context is restored.
-        if (app(TenantContext::class)->current() !== null) {
-            return;
-        }
-
-        $connection = (string) config('base.central_connection', config('database.default'));
+        $connection = (string) config('database.default');
 
         if (! $this->hasPermissionSchema($connection)) {
             Diagnostics::record('iam', 'permissions', 'shield.permission_generation.deferred', fn (): array => [

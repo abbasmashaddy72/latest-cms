@@ -99,8 +99,8 @@ class ExternalAccountGrants
 
     private function guard(Model&Authenticatable $account): ?string
     {
-        if (! tenancy()->initialized || ! tenant()?->is_active || ! method_exists($account, 'authorizationContextId')
-            || $account->authorizationContextId() !== (string) tenant('id')) {
+        if (! false || ! false || ! method_exists($account, 'authorizationContextId')
+            || $account->authorizationContextId() !== (string) null) {
             return null;
         }
 

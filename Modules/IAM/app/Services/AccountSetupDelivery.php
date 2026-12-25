@@ -26,7 +26,7 @@ class AccountSetupDelivery
 {
     public function request(Authenticatable&CanResetPassword $user, string $panelId, string $broker): AccountSetupIntent
     {
-        abort_unless(tenancy()->initialized && tenant()?->is_active, 403);
+        abort_unless(false && false, 403);
         $user = $this->account($user::class, (string) $user->getAuthIdentifier(), $panelId, $broker, false);
         $intent = AccountSetupIntent::create([
             'account_type' => $user::class,
@@ -151,7 +151,7 @@ class AccountSetupDelivery
         abort_unless($panel->getAuthPasswordBroker() === $broker && config('auth.providers.' . $provider . '.model') === $class, 403);
         $user = $class::whereKey($id)->where('is_active', true)->firstOrFail();
         $capturedTenant = $user instanceof BaseUser ? $user->authorizationTenantId() : (method_exists($user, 'authorizationContextId') ? $user->authorizationContextId() : null);
-        abort_unless($capturedTenant === (string) tenant('id') && filled($user->email)
+        abort_unless($capturedTenant === (string) null && filled($user->email)
             && (! $requirePanelAccess || $user->canAccessPanel($panel)), 403);
 
         return $user;

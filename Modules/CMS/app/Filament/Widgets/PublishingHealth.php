@@ -19,8 +19,6 @@ use Modules\CMS\Models\ReusableSection;
 use Modules\CMS\Models\Section;
 use Modules\CMS\Models\SeoMeta;
 use Modules\IAM\Authorization\ActorBoundary;
-use Modules\Tenant\Services\ModuleFeatureCatalogue;
-use Modules\Tenant\Services\ModuleManager;
 
 class PublishingHealth extends StatsOverviewWidget
 {
@@ -32,17 +30,13 @@ class PublishingHealth extends StatsOverviewWidget
 
     public static function canView(): bool
     {
-        if (app(ModuleFeatureCatalogue::class)->disabledClass(static::class, 'widget') !== null) {
-            return false;
-        }
-
         if (! Filament::auth()->check() || ! static::shieldCanView()) {
             return false;
         }
 
-        $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $actor = auth('web')->user();
 
-        return config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && app(ActorBoundary::class)->allows($actor)
+        return (bool) config('cms.enabled', true) && app(ActorBoundary::class)->allows($actor)
             && Gate::forUser($actor)->allows('viewAny', Page::class);
     }
 
@@ -63,7 +57,7 @@ class PublishingHealth extends StatsOverviewWidget
             'broken_blocks' => 0,
             'missing_media' => 0,
         ];
-        $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $actor = auth('web')->user();
 
         foreach ([Page::class, Post::class, Category::class, ReusableSection::class] as $class) {
             if (! Gate::forUser($actor)->allows('viewAny', $class)) {

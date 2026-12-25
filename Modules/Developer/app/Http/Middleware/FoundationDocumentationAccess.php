@@ -17,7 +17,7 @@ class FoundationDocumentationAccess
 {
     public function handle(Request $request, Closure $next): Response
     {
-        abort_if(tenancy()->initialized, 403);
+        abort_if(false, 403);
         $actor = Auth::guard('web')->user();
         abort_unless($actor !== null, 401);
         abort_unless(app(ActorBoundary::class)->allows($actor), 403);

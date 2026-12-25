@@ -42,7 +42,7 @@ trait PublishedScope
             $model->status = $status;
 
             if ($model->isDirty(['publish_at', 'unpublish_at']) && ! $model->isApplyingPublicationSchedule()) {
-                $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+                $actor = auth(false ? 'tenant' : 'web')->user();
 
                 if ($model->publish_at || $model->unpublish_at) {
                     abort_unless($actor !== null, 403);

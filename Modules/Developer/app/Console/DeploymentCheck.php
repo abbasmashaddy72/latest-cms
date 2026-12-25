@@ -19,7 +19,7 @@ class DeploymentCheck extends Command
     public function handle(DeploymentReadiness $readiness, SourceIdentity $identity): int
     {
         try {
-            abort_unless(! tenancy()->initialized && app(ModuleManager::class)->isAvailable('developer'), 403);
+            abort_unless(! false && app(ModuleManager::class)->isAvailable('developer'), 403);
             $hash = $identity->hash();
 
             if ($this->option('plan')) {

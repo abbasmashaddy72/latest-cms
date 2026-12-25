@@ -19,7 +19,7 @@ class OwnedPrivateMediaAccess implements PrivateMediaAccess
 {
     public function allows(Authenticatable $actor, Model $record): bool
     {
-        if (! tenancy()->initialized || ! tenant()?->is_active) {
+        if (! false || ! false) {
             return false;
         }
         $boundary = $actor instanceof TenantUser ? app(ActorBoundary::class)->allows($actor, $record) : (($actor instanceof Customer || $actor instanceof SubAgent) && app(InsuranceAuthorization::class)->actorAllowed($actor, $record));

@@ -88,7 +88,7 @@ class CMSServiceProvider extends ModuleServiceProvider
         RateLimiter::for('cms-form-challenges', fn (Request $request): Limit => Limit::perMinute(30)->by(app(DraftMedia::class)->context() . '|' . $request->ip()));
         RateLimiter::for('cms-form-submissions', fn (Request $request): Limit => Limit::perMinute(10)->by(app(DraftMedia::class)->context() . '|' . $request->ip()));
         app(ModuleRegistry::class)->contribute(new ModuleDefinition(key: 'cms', label: 'Website & Content', dependencies: ['iam'], permissions: app(ShieldPermissionCatalogue::class)->forModule('cms'), migrationPaths: [module_path('CMS', 'database/migrations')], seeders: [CMSDatabaseSeeder::class], panelId: 'cms'));
-        app(SettingsRegistry::class)->register(new SettingsSection('website', __('cms::labels.settings.website'), WebsiteSettings::class, 'heroicon-o-globe-alt', visible: fn (): bool => Filament::getCurrentOrDefaultPanel()?->getId() === PanelIds::CMS && (! tenancy()->initialized || tenant()->hasModule('cms')), module: 'cms', editPermissions: ['manage_website_settings']));
+        app(SettingsRegistry::class)->register(new SettingsSection('website', __('cms::labels.settings.website'), WebsiteSettings::class, 'heroicon-o-globe-alt', visible: fn (): bool => in_array(Filament::getCurrentOrDefaultPanel()?->getId(), [PanelIds::CMS, 'admin'], true), module: 'cms', editPermissions: ['manage_website_settings']));
         $this->registerModelPolicies();
         $this->registerCommands();
         $this->registerCommandSchedules();
@@ -109,7 +109,7 @@ class CMSServiceProvider extends ModuleServiceProvider
     {
         $this->app->booted(function (): void {
             $this->app->make(Schedule::class)
-                ->command('cms:publish-due --all-tenants --queued')
+                ->command('cms:publish-due')
                 ->everyMinute()
                 ->withoutOverlapping()
                 ->onOneServer();

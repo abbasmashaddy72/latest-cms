@@ -40,7 +40,7 @@ final class ShieldResourcePermission
     ): bool {
         return self::allows(
             $actor,
-            tenancy()->initialized ? $tenantResource : $centralResource,
+            false ? $tenantResource : $centralResource,
             $ability,
         );
     }

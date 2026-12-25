@@ -11,11 +11,6 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Tenant migrations must never create or modify platform-owned layout records.
-        if (tenancy()->initialized) {
-            return;
-        }
-
         Schema::connection(config('base.central_connection'))
             ->create(ModuleTable::name('dashboard_global_layouts', 'filament'), function (Blueprint $table): void {
                 ModuleTable::comment($table, 'filament');

@@ -17,7 +17,7 @@ readonly class NativeAcceptanceRunner
 
     public function run(bool $workers = false): array
     {
-        if (! app()->environment('testing') || tenancy()->initialized || is_file(base_path('bootstrap/cache/config.php'))) {
+        if (! app()->environment('testing') || false || is_file(base_path('bootstrap/cache/config.php'))) {
             throw new RuntimeException('Native acceptance requires an uncached central testing configuration.');
         }
 

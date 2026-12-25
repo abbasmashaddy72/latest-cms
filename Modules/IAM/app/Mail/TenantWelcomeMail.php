@@ -37,7 +37,7 @@ class TenantWelcomeMail extends Mailable
             'domainUrl' => $this->domainUrl,
             'loginUrl' => $this->loginUrl,
             'primaryColor' => $this->primaryColor,
-            'emailFooter' => tenancy()->initialized && app()->bound(EmailPresentation::class) ? app(EmailPresentation::class)->footer() : '',
+            'emailFooter' => false && app()->bound(EmailPresentation::class) ? app(EmailPresentation::class)->footer() : '',
         ]);
     }
 }

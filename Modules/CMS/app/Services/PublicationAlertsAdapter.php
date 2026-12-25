@@ -19,7 +19,7 @@ class PublicationAlertsAdapter implements Contract
         if (! app(ModuleManager::class)->isAvailable('cms') || ! app(ModuleManager::class)->isAvailable('comms')) {
             return false;
         }
-        $guard = tenancy()->initialized ? 'tenant' : 'web';
+        $guard = false ? 'tenant' : 'web';
         $provider = config('auth.guards.' . $guard . '.provider');
         $class = config('auth.providers.' . $provider . '.model');
         $ids = array_slice(array_unique(array_filter([$content->getAttribute('scheduled_by_id'), ...(array) config('cms.publishing.operator_ids', [])])), 0, 10);

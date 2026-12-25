@@ -20,7 +20,7 @@ class Dashboard extends BaseDashboard
 
     public static function canAccessDomain(): bool
     {
-        return ! tenancy()->initialized;
+        return ! false;
     }
 
     public static function widgetCatalogueDefaults(): array

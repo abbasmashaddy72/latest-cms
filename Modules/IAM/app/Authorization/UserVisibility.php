@@ -24,7 +24,7 @@ class UserVisibility
             return;
         }
 
-        if (! tenancy()->initialized) {
+        if (! false) {
             $query->whereKey($actor->getAuthIdentifier());
 
             return;

@@ -63,11 +63,8 @@ use Modules\IAM\Policies\RolePolicy;
 use Modules\IAM\Policies\UserPolicy;
 use Modules\IAM\Services\ExternalAccountSessions;
 use Modules\IAM\Services\NullExternalGrantPolicy;
-use Modules\IAM\Services\TenantAccessMailService;
+use Modules\IAM\Services\CentralAccountSetupMailService;
 use Modules\IAM\Shield\OwnedShieldPlugin;
-use Modules\Tenant\Contracts\TenantAccess;
-use Modules\Tenant\Dashboard\TenantUsageRegistry;
-use Modules\Tenant\Events\PermissionsSynchronized;
 use Spatie\Permission\PermissionRegistrar;
 
 class IAMServiceProvider extends ModuleServiceProvider
@@ -98,8 +95,7 @@ class IAMServiceProvider extends ModuleServiceProvider
         $this->app->singleton(PermissionIdentifier::class);
         $this->app->bind(ResourcePermissionNames::class, fn () => $this->app->make(PermissionIdentifier::class));
         $this->app->bind(AuthorizationInspector::class, PolicyInspector::class);
-        $this->app->bind(TenantAccess::class, TenantAccessMailService::class);
-        $this->app->bind(AccountInvitation::class, TenantAccessMailService::class);
+        $this->app->bind(AccountInvitation::class, CentralAccountSetupMailService::class);
         $this->mergeConfigFrom(module_path('IAM', 'config/config.php'), 'iam');
     }
 
@@ -187,19 +183,11 @@ class IAMServiceProvider extends ModuleServiceProvider
 
             return $definition === null ? null : ($catalogue->names($definition)[0] ?? null);
         });
-        Event::listen(PermissionsSynchronized::class, function ($event): void {
-            $role = Role::firstOrCreate([
-                'name' => config('filament-shield.super_admin.name'),
-                'guard_name' => 'tenant',
-            ]);
-            $role->givePermissionTo($event->permissions);
-        });
         Event::listen(PasswordReset::class, function ($event): void {
             if ($event->user instanceof BaseUser) {
                 $event->user->forceFill(['force_renew_password' => false])->save();
             }
         });
-        app(TenantUsageRegistry::class)->register('iam', fn ($tenant): ?array => $tenant->hasModule('iam') ? [__('iam::navigations.users') => TenantUser::count()] : null);
         app(ModuleRegistry::class)->contribute(new ModuleDefinition(key: 'iam', label: 'Identity & Access', dependencies: [], permissions: app(ShieldPermissionCatalogue::class)->forModule('iam'), migrationPaths: [module_path('IAM', 'database/migrations')], seeders: [IAMDatabaseSeeder::class], panelId: null));
 
         // Only root migrations are loaded here. Tenant migrations remain under

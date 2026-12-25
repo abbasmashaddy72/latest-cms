@@ -15,7 +15,7 @@ class UserContext
 {
     public static function isTenant(): bool
     {
-        if (function_exists('tenancy') && tenancy()->initialized) {
+        if (function_exists('tenancy') && false) {
             return true;
         }
 

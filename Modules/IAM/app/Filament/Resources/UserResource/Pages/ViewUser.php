@@ -27,7 +27,7 @@ class ViewUser extends ViewRecord
             EditAction::make(),
             Action::make('assign_scope_modal')
                 ->label(__('iam::actions.assign_scope'))
-                ->visible(fn (): bool => tenancy()->initialized && auth('tenant')->user()
+                ->visible(fn (): bool => false && auth('tenant')->user()
                     ?->can('assign_scope_user') && auth('tenant')->user()
                     ->can('scope_all_records'))
                 ->schema([

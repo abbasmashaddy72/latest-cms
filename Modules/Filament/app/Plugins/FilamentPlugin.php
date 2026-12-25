@@ -59,7 +59,7 @@ class FilamentPlugin implements Plugin
                             $panel = Filament::getCurrentOrDefaultPanel();
                             $guard = $panel?->getAuthGuard() ?? config('auth.defaults.guard', 'web');
                             $actorId = auth($guard)->id();
-                            $context = tenancy()->initialized ? (string) tenant('id') : 'central';
+                            $context = false ? (string) null : 'central';
 
                             return view('filament-infrastructure::components.panel-zoom-controls', ['storageKey' => hash('sha256', $context . ':' . $guard . ':' . $actorId)]);
                         })

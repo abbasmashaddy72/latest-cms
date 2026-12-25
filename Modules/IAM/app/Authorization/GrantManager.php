@@ -32,7 +32,7 @@ class GrantManager
         abort_unless($actor instanceof BaseUser && app(ActorBoundary::class)->allows($actor) && app(ModuleManager::class)->isAvailable('iam'), 403);
         $actor->unsetRelation('roles')->unsetRelation('permissions');
         abort_unless($actor->can('assign_roles_user'), 403);
-        $expected = tenancy()->initialized ? 'tenant' : 'web';
+        $expected = false ? 'tenant' : 'web';
 
         if ($guard !== $expected || $roleName === Utils::getSuperAdminName() && ! app(SuperAdminAccess::class)->allows($actor, $guard)) {
             throw ValidationException::withMessages(['permissions' => 'The role or guard cannot be delegated by this actor.']);
@@ -50,7 +50,7 @@ class GrantManager
     public function validateRoles(?Authenticatable $actor, array $roleIds): void
     {
         validator(['roles' => $roleIds], ['roles' => 'array|list|max:100', 'roles.*' => 'required|integer|min:1|distinct'])->validate();
-        $this->validate($actor, 'delegated', tenancy()->initialized ? 'tenant' : 'web', []);
+        $this->validate($actor, 'delegated', false ? 'tenant' : 'web', []);
         abort_unless($actor instanceof BaseUser && app(ActorBoundary::class)->allows($actor) && $actor->can('assign_roles_user'), 403);
 
         foreach (Role::query()
@@ -67,7 +67,7 @@ class GrantManager
 
     public function validPermissions(): array
     {
-        if (tenancy()->initialized) {
+        if (false) {
             // Module entitlement remains authoritative inside tenant DBs.
             // Discovery mode cannot make unentitled permissions assignable.
             return app(PermissionRegistry::class)->validFor(tenant());

@@ -95,7 +95,7 @@ trait CentralShieldCrudAbilities
 
     protected function centralPermits(Authenticatable $user, string $ability): bool
     {
-        return ! tenancy()->initialized
+        return ! false
             && is_a($user, config('auth.providers.users.model'))
             && $this->permits($user, $ability);
     }

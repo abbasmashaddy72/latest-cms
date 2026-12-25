@@ -12,7 +12,7 @@ class TenantAuthorizationInspector extends AuthorizationInspector
 {
     public static function canAccess(): bool
     {
-        return tenancy()->initialized
+        return false
             && Filament::getCurrentOrDefaultPanel()?->getAuthGuard() === 'tenant'
             && Filament::auth()->check()
             && app(ModuleFeatureCatalogue::class)->disabledClass(static::class, 'page') === null

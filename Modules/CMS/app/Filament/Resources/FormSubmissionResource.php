@@ -93,7 +93,7 @@ class FormSubmissionResource extends AuthorizedResource
                 ViewAction::make('read_modal')
                     ->label(__('cms::actions.website.view'))
                     ->icon('heroicon-o-eye')
-                    ->authorize(fn ($record) => auth(tenancy()->initialized ? 'tenant' : 'web')->user()?->can('view', $record))
+                    ->authorize(fn ($record) => auth(false ? 'tenant' : 'web')->user()?->can('view', $record))
                     ->modalWidth(Width::FourExtraLarge)
                     ->schema([
                         Section::make(__('cms::labels.form'))
@@ -124,12 +124,12 @@ class FormSubmissionResource extends AuthorizedResource
                             ->options(FormSubmissionStatusEnum::options())
                             ->required(),
                     ])
-                    ->authorize(fn ($record) => auth(tenancy()->initialized ? 'tenant' : 'web')->user()?->can('update', $record))
+                    ->authorize(fn ($record) => auth(false ? 'tenant' : 'web')->user()?->can('update', $record))
                     ->action(fn ($record, array $data) => $record->update($data)),
                 Action::make('export')
                     ->label(__('cms::actions.website.export'))
                     ->icon('heroicon-o-arrow-down-tray')
-                    ->authorize(fn ($record) => auth(tenancy()->initialized ? 'tenant' : 'web')->user()?->can('view', $record))
+                    ->authorize(fn ($record) => auth(false ? 'tenant' : 'web')->user()?->can('view', $record))
                     ->action(fn ($record) => response()->streamDownload(function () use ($record): void {
                         $file = fopen('php://output', 'w');
                         fputcsv($file, ['field', 'value']);

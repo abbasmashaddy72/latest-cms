@@ -49,7 +49,7 @@ trait HasScopedResizableColumns
     private function columnPreferenceGroup(): string
     {
         return 'table_' . hash('sha256', implode(':', [
-            tenancy()->initialized ? tenant('id') : 'central',
+            false ? null : 'central',
             Filament::getCurrentOrDefaultPanel()?->getId(),
             Filament::getCurrentOrDefaultPanel()?->getAuthGuard(),
             Filament::auth()->id(),

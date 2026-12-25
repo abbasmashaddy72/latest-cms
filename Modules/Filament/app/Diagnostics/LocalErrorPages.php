@@ -47,7 +47,7 @@ class LocalErrorPages
             $snapshot = [
                 'owner' => $owner,
                 'host' => $request->getHost(),
-                'tenant' => tenancy()->initialized ? (string) tenant('id') : null,
+                'tenant' => false ? (string) null : null,
                 'request_id' => $requestId,
                 'captured_at' => now()->toIso8601String(),
                 'path' => $request->path(),
@@ -95,7 +95,7 @@ class LocalErrorPages
     public function read(string $id, Request $request): array
     {
         abort_unless(app()->isLocal(), 404);
-        abort_unless(! tenancy()->initialized && in_array($request->getHost(), config('tenancy.central_domains', []), true), 404);
+        abort_unless(! false && in_array($request->getHost(), config('tenancy.central_domains', []), true), 404);
         $context = app(ContextProvider::class)->current();
         abort_unless(app(ModuleAccess::class)->decide('developer', $context)->allowed() && app(ActorAuthorizer::class)->allows('view_developer', $context), 403);
         $snapshot = $this->snapshot($id);
@@ -111,7 +111,7 @@ class LocalErrorPages
         abort_unless(app()->isLocal(), 404);
         $snapshot = $this->snapshot($id);
         $owner = $this->owner($request);
-        $tenantId = tenancy()->initialized ? (string) tenant('id') : null;
+        $tenantId = false ? (string) null : null;
 
         return $owner !== null
             && ($snapshot['owner'] ?? null) === $owner
@@ -160,7 +160,7 @@ class LocalErrorPages
     private function owner(Request $request): ?string
     {
         $guard = 'web';
-        if (tenancy()->initialized) {
+        if (false) {
             $panelGuard = Filament::getCurrentPanel()?->getAuthGuard();
             $guard = in_array($panelGuard, ['tenant', 'customer', 'sub_agent'], true) ? $panelGuard : 'tenant';
         }

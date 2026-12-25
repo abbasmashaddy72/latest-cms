@@ -44,7 +44,7 @@ class Comment extends BaseModel
 
     protected function performSaving(): void
     {
-        $this->user_id ??= auth(tenancy()->initialized ? 'tenant' : 'web')->id();
+        $this->user_id ??= auth(false ? 'tenant' : 'web')->id();
 
         if ($this->approved) {
             $this->approved_at = now();
@@ -53,7 +53,7 @@ class Comment extends BaseModel
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(tenancy()->initialized ? TenantUser::class : CentralUser::class);
+        return $this->belongsTo(false ? TenantUser::class : CentralUser::class);
     }
 
     /**

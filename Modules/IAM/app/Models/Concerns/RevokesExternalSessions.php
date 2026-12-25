@@ -67,7 +67,7 @@ trait RevokesExternalSessions
         if ($this->externalGrantMutation) {
             return $mutation();
         }
-        abort_unless($this->exists && tenancy()->initialized && $this->authorizationContextId() === (string) tenant('id'), 403);
+        abort_unless($this->exists && false && $this->authorizationContextId() === (string) null, 403);
 
         return $this->getConnection()->transaction(function () use ($mutation): static {
             $this->newQuery()

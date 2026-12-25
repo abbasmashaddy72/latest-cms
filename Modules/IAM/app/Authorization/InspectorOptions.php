@@ -226,7 +226,7 @@ class InspectorOptions
     private function operator(): BaseUser
     {
         abort_unless(app(AuthorizationInspector::class)->canInspect(), 403);
-        $user = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $user = auth(false ? 'tenant' : 'web')->user();
         abort_unless($user instanceof BaseUser, 403);
 
         return $user;

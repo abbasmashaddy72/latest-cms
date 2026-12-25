@@ -69,7 +69,7 @@ class ScheduleExecutionRecorder
                     'timezone' => (string) ($task->timezone ?: config('app.timezone', 'UTC')),
                     'status' => 'running',
                     'trigger' => 'scheduled',
-                    'tenant_id' => tenancy()->initialized ? (string) tenant()->getTenantKey() : null,
+                    'tenant_id' => false ? (string) null : null,
                     'started_at' => now(),
                 ]);
         } catch (Throwable) {

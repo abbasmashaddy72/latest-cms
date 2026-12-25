@@ -96,7 +96,7 @@ class MediaVariantRetention
 
     private function prefix(): string
     {
-        return 'cms-variants/' . hash('sha256', tenancy()->initialized ? (string) tenant('id') : 'central');
+        return 'cms-variants/' . hash('sha256', false ? (string) null : 'central');
     }
 
     private function seconds(): int
@@ -111,7 +111,7 @@ class MediaVariantRetention
 
     private function authorize(): void
     {
-        $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $actor = auth(false ? 'tenant' : 'web')->user();
         abort_unless(config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && app(ActorBoundary::class)->allows($actor) && $actor->can('update_page'), 403);
     }
 }

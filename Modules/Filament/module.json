@@ -5,17 +5,24 @@
     "icon": "heroicon-o-squares-2x2",
     "description": "Reusable Filament infrastructure",
     "priority": 90,
-    "providers": ["Modules\\Filament\\Providers\\FilamentServiceProvider"],
+    "providers": [
+        "Modules\\Filament\\Providers\\FilamentServiceProvider"
+    ],
     "files": [],
     "key": "filament",
     "version": "1.0.0",
     "type": "ui",
     "dependencies": [],
-    "requires": ["base"],
+    "requires": [
+        "base"
+    ],
     "optional": [],
     "conflicts": [],
     "provides": [],
-    "contexts": ["central", "tenant"],
+    "contexts": [
+        "central",
+        "tenant"
+    ],
     "commercial": false,
     "aliases": [],
     "configuration": [],
@@ -25,33 +32,60 @@
             {
                 "key": "filament.city_resource",
                 "class": "Modules\\Filament\\Central\\Resources\\CityResource",
-                "panels": ["central"],
+                "panels": [
+                    "central"
+                ],
                 "registry": false,
                 "permissions": {
                     "identifier": "central::city",
-                    "prefixes": ["view", "view_any", "create", "update", "delete", "delete_any"],
+                    "prefixes": [
+                        "view",
+                        "view_any",
+                        "create",
+                        "update",
+                        "delete",
+                        "delete_any"
+                    ],
                     "underscored": []
                 }
             },
             {
                 "key": "filament.country_resource",
                 "class": "Modules\\Filament\\Central\\Resources\\CountryResource",
-                "panels": ["central"],
+                "panels": [
+                    "central"
+                ],
                 "registry": false,
                 "permissions": {
                     "identifier": "central::country",
-                    "prefixes": ["view", "view_any", "create", "update", "delete", "delete_any"],
+                    "prefixes": [
+                        "view",
+                        "view_any",
+                        "create",
+                        "update",
+                        "delete",
+                        "delete_any"
+                    ],
                     "underscored": []
                 }
             },
             {
                 "key": "filament.state_resource",
                 "class": "Modules\\Filament\\Central\\Resources\\StateResource",
-                "panels": ["central"],
+                "panels": [
+                    "central"
+                ],
                 "registry": false,
                 "permissions": {
                     "identifier": "central::state",
-                    "prefixes": ["view", "view_any", "create", "update", "delete", "delete_any"],
+                    "prefixes": [
+                        "view",
+                        "view_any",
+                        "create",
+                        "update",
+                        "delete",
+                        "delete_any"
+                    ],
                     "underscored": []
                 }
             }
@@ -60,72 +94,113 @@
             {
                 "key": "filament_widget_catalogue",
                 "class": "Modules\\Filament\\Pages\\WidgetCatalogue",
-                "panels": ["central", "tenant", "insure360"],
+                "panels": [
+                    "central",
+                    "tenant",
+                    "insure360"
+                ],
                 "permissions": {
                     "identifier": "WidgetCatalogue",
-                    "prefixes": ["page"],
+                    "prefixes": [
+                        "page"
+                    ],
                     "underscored": [],
-                    "requires": ["page_WidgetCatalogue"]
+                    "requires": [
+                        "page_WidgetCatalogue"
+                    ]
                 },
-                "contexts": ["central", "tenant"]
+                "contexts": [
+                    "central",
+                    "tenant"
+                ]
             },
             {
                 "key": "filament.cms_dashboard",
                 "class": "Filament\\Pages\\Dashboard",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "registry": false,
                 "permissions": {
                     "identifier": "Dashboard",
-                    "prefixes": ["page"],
+                    "prefixes": [
+                        "page"
+                    ],
                     "underscored": []
                 }
             },
             {
                 "key": "filament.central_dashboard",
                 "class": "Modules\\Filament\\Central\\Pages\\Dashboard",
-                "panels": ["central"],
+                "panels": [
+                    "central"
+                ],
                 "registry": false,
                 "permissions": {
                     "identifier": "Dashboard",
-                    "prefixes": ["page"],
+                    "prefixes": [
+                        "page"
+                    ],
                     "underscored": []
                 }
             },
             {
                 "key": "filament_personal_theme",
                 "class": "Modules\\Filament\\Pages\\Theme",
-                "panels": ["central", "cms", "insure360", "customer", "sub-agent"],
+                "panels": [
+                    "central",
+                    "cms",
+                    "insure360",
+                    "customer",
+                    "sub-agent"
+                ],
                 "permissions": {
                     "requires": []
                 },
-                "contexts": ["central", "tenant"]
+                "contexts": [
+                    "central",
+                    "tenant"
+                ]
             },
             {
                 "key": "filament_central_changelog",
                 "class": "Modules\\Filament\\Central\\Pages\\Changelog",
-                "panels": ["central"],
+                "panels": [
+                    "central"
+                ],
                 "permissions": {
                     "requires": []
                 },
-                "contexts": ["central"]
+                "contexts": [
+                    "central"
+                ]
             },
             {
                 "key": "filament_insure360_changelog",
                 "class": "Modules\\Filament\\Insure360\\Pages\\Changelog",
-                "panels": ["insure360"],
+                "panels": [
+                    "insure360"
+                ],
                 "permissions": {
                     "requires": []
                 },
-                "contexts": ["tenant"]
+                "contexts": [
+                    "tenant"
+                ]
             },
             {
                 "key": "filament_cms_changelog",
                 "class": "Modules\\Filament\\CMS\\Pages\\Changelog",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "requires": []
                 },
-                "contexts": ["central", "tenant"]
+                "contexts": [
+                    "central",
+                    "tenant"
+                ]
             }
         ],
         "widgets": [],
@@ -136,13 +211,17 @@
             "name": "manage_dashboard_layout",
             "label": "Manage Dashboard Layout",
             "group": "Dashboards",
-            "panels": ["insure360"]
+            "panels": [
+                "insure360"
+            ]
         },
         {
             "name": "manage_global_dashboard_layout",
             "label": "Manage Global Dashboard Layout",
             "group": "Dashboards",
-            "panels": ["central"]
+            "panels": [
+                "central"
+            ]
         }
     ],
     "permission_baselines": {

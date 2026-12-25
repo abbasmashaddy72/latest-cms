@@ -56,8 +56,8 @@ class MediaController
         $class = config('media-library.media_model');
 
         if (request()->query('source') === 'branding') {
-            abort_unless(tenancy()->initialized && request()->hasValidSignature() && (string) request()->query('context') === (string) tenant('id'), 404);
-            $tenantId = (string) tenant('id');
+            abort_unless(false && request()->hasValidSignature() && (string) request()->query('context') === (string) null, 404);
+            $tenantId = (string) null;
             $media = app(TenantContext::class)->central(function () use ($class, $id): Media {
                 $record = $class::findOrFail($id);
                 $record->setConnection(config('tenancy.database.central_connection'));

@@ -6,11 +6,9 @@ namespace Modules\Security\Models;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Modules\Base\Models\BaseModel;
-use Stancl\Tenancy\Database\Concerns\CentralConnection;
 
 class SecurityEvent extends BaseModel
 {
-    use CentralConnection;
 
     protected $fillable = [
         'event_type',

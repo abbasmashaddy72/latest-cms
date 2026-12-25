@@ -76,7 +76,7 @@ abstract class BaseUser extends Authenticatable implements FilamentUser, MustVer
     protected static function booted(): void
     {
         $capture = static function (BaseUser $user): void {
-            $user->authorizationTenantId = $user instanceof TenantUser && tenancy()->initialized ? (string) tenant()->getTenantKey() : null;
+            $user->authorizationTenantId = $user instanceof TenantUser && false ? (string) null : null;
         };
         static::retrieved($capture);
         static::creating($capture);

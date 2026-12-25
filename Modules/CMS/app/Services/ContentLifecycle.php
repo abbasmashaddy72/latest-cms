@@ -148,7 +148,7 @@ class ContentLifecycle
 
             foreach ($items as $content) {
                 /** @var SessionGuard $guard */
-                $guard = auth(tenancy()->initialized ? 'tenant' : 'web');
+                $guard = auth(false ? 'tenant' : 'web');
                 $previous = $guard->user();
 
                 try {
@@ -164,7 +164,7 @@ class ContentLifecycle
                         if ($action === null) {
                             return 'stale';
                         }
-                        $provider = config('auth.guards.' . (tenancy()->initialized ? 'tenant' : 'web') . '.provider');
+                        $provider = config('auth.guards.' . (false ? 'tenant' : 'web') . '.provider');
                         $userClass = config('auth.providers.' . $provider . '.model');
                         $actor = $userClass::find($record->scheduled_by_id);
                         $guard->forgetUser();
@@ -333,7 +333,7 @@ class ContentLifecycle
 
     private function actor(): mixed
     {
-        return auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        return auth(false ? 'tenant' : 'web')->user();
     }
 
     /**

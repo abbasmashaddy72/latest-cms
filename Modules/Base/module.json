@@ -5,7 +5,9 @@
     "icon": "heroicon-o-cube-transparent",
     "description": "Reusable Base infrastructure",
     "priority": 100,
-    "providers": ["Modules\\Base\\Providers\\BaseServiceProvider"],
+    "providers": [
+        "Modules\\Base\\Providers\\BaseServiceProvider"
+    ],
     "files": [],
     "key": "base",
     "version": "1.0.0",
@@ -22,7 +24,10 @@
         "audit.mandatory",
         "reports.primitives"
     ],
-    "contexts": ["central", "tenant"],
+    "contexts": [
+        "central",
+        "tenant"
+    ],
     "commercial": false,
     "aliases": [],
     "configuration": [
@@ -44,31 +49,41 @@
             {
                 "key": "foundation_make_module",
                 "class": null,
-                "contexts": ["central"],
+                "contexts": [
+                    "central"
+                ],
                 "kind": "command"
             },
             {
                 "key": "foundation_check",
                 "class": null,
-                "contexts": ["central"],
+                "contexts": [
+                    "central"
+                ],
                 "kind": "command"
             },
             {
                 "key": "foundation_docs",
                 "class": null,
-                "contexts": ["central"],
+                "contexts": [
+                    "central"
+                ],
                 "kind": "command"
             },
             {
                 "key": "infrastructure_format",
                 "class": null,
-                "contexts": ["central"],
+                "contexts": [
+                    "central"
+                ],
                 "kind": "command"
             },
             {
                 "key": "base_geography_init",
                 "class": null,
-                "contexts": ["central"],
+                "contexts": [
+                    "central"
+                ],
                 "kind": "command"
             }
         ]
@@ -78,13 +93,19 @@
             "name": "view_documentation",
             "label": "View Documentation",
             "group": "Documentation",
-            "panels": ["central", "insure360"]
+            "panels": [
+                "central",
+                "insure360"
+            ]
         },
         {
             "name": "view_documentation_operations",
             "label": "View Operations Documentation",
             "group": "Documentation",
-            "panels": ["central", "insure360"]
+            "panels": [
+                "central",
+                "insure360"
+            ]
         }
     ]
 }

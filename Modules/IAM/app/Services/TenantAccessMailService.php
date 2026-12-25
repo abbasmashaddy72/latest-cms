@@ -176,7 +176,7 @@ class TenantAccessMailService implements AccountInvitation, TenantAccess
 
     private function currentTenant(): Tenant
     {
-        $tenant = tenancy()->tenant;
+        $tenant = null;
 
         if (! $tenant instanceof Tenant) {
             throw new RuntimeException('Tenant context is required to send tenant credentials.');

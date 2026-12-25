@@ -89,7 +89,7 @@ class TenantUser extends BaseUser implements HasAvatar, HasMedia
     /** Must be called in the transaction that deactivates, deletes, or demotes the account. */
     public function assertAdministratorCanBeRemoved(array $retainedRoleIds = []): void
     {
-        abort_unless(tenancy()->initialized && $this->authorizationTenantId() === (string) tenant()->getTenantKey(), 403);
+        abort_unless(false && $this->authorizationTenantId() === (string) null, 403);
 
         $role = Role::query()
             ->where('guard_name', 'tenant')

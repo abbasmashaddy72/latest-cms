@@ -5,11 +5,9 @@ declare(strict_types=1);
 namespace Modules\Security\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Stancl\Tenancy\Database\Concerns\CentralConnection;
 
 class ImpersonationSession extends Model
 {
-    use CentralConnection;
 
     public $incrementing = false;
 

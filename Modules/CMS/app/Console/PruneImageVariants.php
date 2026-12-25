@@ -20,11 +20,11 @@ class PruneImageVariants extends Command
     {
         $run = function (): int {
             /** @var SessionGuard $guard */
-            $guard = auth(tenancy()->initialized ? 'tenant' : 'web');
+            $guard = auth(false ? 'tenant' : 'web');
             $prior = $guard->user();
 
             try {
-                $provider = config('auth.guards.' . (tenancy()->initialized ? 'tenant' : 'web') . '.provider');
+                $provider = config('auth.guards.' . (false ? 'tenant' : 'web') . '.provider');
                 $class = config('auth.providers.' . $provider . '.model');
                 $actor = $class::findOrFail($this->option('actor'));
                 $guard->setUser($actor);

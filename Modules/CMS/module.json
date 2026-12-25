@@ -6,17 +6,29 @@
     "description": "Tenant and central website content, page building, and publishing",
     "keywords": [],
     "priority": 0,
-    "providers": ["Modules\\CMS\\Providers\\CMSServiceProvider"],
+    "providers": [
+        "Modules\\CMS\\Providers\\CMSServiceProvider"
+    ],
     "files": [],
     "key": "cms",
     "version": "1.0.0",
     "type": "business",
-    "dependencies": ["iam"],
-    "requires": ["base", "filament", "tenant"],
-    "optional": ["security"],
+    "dependencies": [
+        "iam"
+    ],
+    "requires": [
+        "base",
+        "filament"
+    ],
+    "optional": [
+        "security"
+    ],
     "conflicts": [],
     "provides": [],
-    "contexts": ["central", "tenant"],
+    "contexts": [
+        "central",
+        "tenant"
+    ],
     "commercial": true,
     "aliases": [],
     "configuration": [],
@@ -26,10 +38,16 @@
             {
                 "key": "cms_block_type_resource",
                 "class": "Modules\\CMS\\Filament\\Resources\\BlockTypeResource",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "block::type",
-                    "prefixes": ["update", "view", "view_any"],
+                    "prefixes": [
+                        "update",
+                        "view",
+                        "view_any"
+                    ],
                     "underscored": []
                 },
                 "registry": false
@@ -37,7 +55,9 @@
             {
                 "key": "cms_category_resource",
                 "class": "Modules\\CMS\\Filament\\Resources\\CategoryResource",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "category",
                     "prefixes": [
@@ -61,7 +81,9 @@
             {
                 "key": "cms_collection_resource",
                 "class": "Modules\\CMS\\Filament\\Resources\\CollectionResource",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "collection",
                     "prefixes": [
@@ -85,7 +107,9 @@
             {
                 "key": "cms_menu_resource",
                 "class": "Modules\\CMS\\Filament\\Resources\\MenuResource",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "menu",
                     "prefixes": [
@@ -109,7 +133,9 @@
             {
                 "key": "cms_newsletter_subscriber_resource",
                 "class": "Modules\\CMS\\Filament\\Resources\\NewsletterSubscriberResource",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "newsletter::subscriber",
                     "prefixes": [
@@ -133,7 +159,9 @@
             {
                 "key": "cms_page_resource",
                 "class": "Modules\\CMS\\Filament\\Resources\\PageResource",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "page",
                     "prefixes": [
@@ -157,7 +185,9 @@
             {
                 "key": "cms_post_resource",
                 "class": "Modules\\CMS\\Filament\\Resources\\PostResource",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "post",
                     "prefixes": [
@@ -181,7 +211,9 @@
             {
                 "key": "cms_reusable_section_resource",
                 "class": "Modules\\CMS\\Filament\\Resources\\ReusableSectionResource",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "reusable::section",
                     "prefixes": [
@@ -205,10 +237,17 @@
             {
                 "key": "cms_form_definition_resource",
                 "class": "Modules\\CMS\\Filament\\Resources\\FormDefinitionResource",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "form::definition",
-                    "prefixes": ["create", "update", "view", "view_any"],
+                    "prefixes": [
+                        "create",
+                        "update",
+                        "view",
+                        "view_any"
+                    ],
                     "underscored": []
                 },
                 "registry": false
@@ -216,10 +255,16 @@
             {
                 "key": "cms_form_submission_resource",
                 "class": "Modules\\CMS\\Filament\\Resources\\FormSubmissionResource",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "form::submission",
-                    "prefixes": ["update", "view", "view_any"],
+                    "prefixes": [
+                        "update",
+                        "view",
+                        "view_any"
+                    ],
                     "underscored": []
                 },
                 "registry": false
@@ -229,11 +274,15 @@
             {
                 "key": "cms.website_settings_page",
                 "class": "Modules\\CMS\\Filament\\Pages\\WebsiteSettingsPage",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "registry": false,
                 "permissions": {
                     "identifier": "WebsiteSettingsPage",
-                    "prefixes": ["page"],
+                    "prefixes": [
+                        "page"
+                    ],
                     "underscored": [],
                     "actions": [
                         {
@@ -250,10 +299,14 @@
             {
                 "key": "cms_publishing_health_widget",
                 "class": "Modules\\CMS\\Filament\\Widgets\\PublishingHealth",
-                "panels": ["cms"],
+                "panels": [
+                    "cms"
+                ],
                 "permissions": {
                     "identifier": "PublishingHealth",
-                    "prefixes": ["widget"],
+                    "prefixes": [
+                        "widget"
+                    ],
                     "underscored": []
                 },
                 "registry": false
@@ -267,14 +320,18 @@
             "cms_website": {
                 "label": "Vue website blocks, draft pages and enquiry form",
                 "kind": "website",
-                "seeders": ["Modules\\CMS\\Database\\Seeders\\Demo\\WebsiteSeeder"],
+                "seeders": [
+                    "Modules\\CMS\\Database\\Seeders\\Demo\\WebsiteSeeder"
+                ],
                 "sort": 17
             },
             "cms_reference": {
                 "label": "Published CMS component reference (explicit reference mode)",
                 "kind": "reference",
                 "requires_config": "cms.references.enabled",
-                "seeders": ["Modules\\CMS\\Database\\Seeders\\Demo\\ReferenceWebsiteSeeder"],
+                "seeders": [
+                    "Modules\\CMS\\Database\\Seeders\\Demo\\ReferenceWebsiteSeeder"
+                ],
                 "sort": 18
             }
         }

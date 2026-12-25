@@ -20,7 +20,7 @@ class AssetController
         abort_unless(request()->hasValidSignature() && request()->query('context') === $media->context(), 404);
 
         if (request()->filled('actor')) {
-            $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+            $actor = auth(false ? 'tenant' : 'web')->user();
             abort_unless(app(ActorBoundary::class)->allows($actor) && (string) $actor->getAuthIdentifier() === (string) request()->query('actor'), 404);
         }
 

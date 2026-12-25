@@ -16,7 +16,7 @@ class PruneDiagnostics extends Command
 
     public function handle(): int
     {
-        abort_if(tenancy()->initialized, 403);
+        abort_if(false, 403);
 
         return app(TenantContext::class)->central(function (): int {
             $retention = app(DiagnosticRetention::class);

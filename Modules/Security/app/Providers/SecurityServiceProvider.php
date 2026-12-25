@@ -24,7 +24,11 @@ use Modules\Security\Models\BlacklistedIp;
 use Modules\Security\Models\WhitelistedIp;
 use Modules\Security\Policies\BlacklistedIpPolicy;
 use Modules\Security\Policies\WhitelistedIpPolicy;
+use Modules\Base\Contracts\PrivateMediaAccess;
+use Modules\Security\Contracts\SecurityNotifier;
+use Modules\Security\Services\CentralSecurityNotifier;
 use Modules\Security\Services\ImpersonationService;
+use Modules\Security\Services\OwnedPrivateMediaAccess;
 use Modules\Security\Services\SecurityFindings;
 use Modules\Security\Services\SensitiveAudit;
 
@@ -34,6 +38,8 @@ class SecurityServiceProvider extends ModuleServiceProvider
 
     protected function registerModule(): void
     {
+        $this->app->bind(SecurityNotifier::class, CentralSecurityNotifier::class);
+        $this->app->bind(PrivateMediaAccess::class, OwnedPrivateMediaAccess::class);
         $this->app->bind(SensitiveOperationAudit::class, SensitiveAudit::class);
         $this->app->bind(ImpersonationGateway::class, ImpersonationService::class);
         $this->app->bind(FindingSource::class, SecurityFindings::class);

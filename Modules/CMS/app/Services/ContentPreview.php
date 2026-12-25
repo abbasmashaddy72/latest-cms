@@ -20,7 +20,7 @@ class ContentPreview
     public function url(Model $content): string
     {
         $content = $content->fresh() ?? abort(404);
-        $guard = tenancy()->initialized ? 'tenant' : 'web';
+        $guard = false ? 'tenant' : 'web';
         $actor = auth($guard)->user();
         abort_unless(config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && app(ActorBoundary::class)->allows($actor, $content), 403);
         Gate::forUser($actor)->authorize('update', $content);
@@ -38,7 +38,7 @@ class ContentPreview
             'preview_content' => $content->getKey(),
             'preview_revision' => app(ContentLifecycle::class)->revision($content),
             'preview_actor' => $actor->getKey(),
-            'preview_context' => tenancy()->initialized ? (string) tenant('id') : 'central',
+            'preview_context' => false ? (string) null : 'central',
         ]);
     }
 
@@ -47,8 +47,8 @@ class ContentPreview
      */
     public function allows(Request $request, Model $content): bool
     {
-        $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $actor = auth(false ? 'tenant' : 'web')->user();
 
-        return $request->boolean('preview') && $request->hasValidSignature() && (string) $request->query('preview_content') === (string) $content->getKey() && $request->query('preview_context') === (tenancy()->initialized ? (string) tenant('id') : 'central') && $actor && (string) $request->query('preview_actor') === (string) $actor->getKey() && app(ActorBoundary::class)->allows($actor, $content) && config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && Gate::forUser($actor)->allows('view', $content) && Gate::forUser($actor)->allows('update', $content) && hash_equals(app(ContentLifecycle::class)->revision($content), (string) $request->query('preview_revision'));
+        return $request->boolean('preview') && $request->hasValidSignature() && (string) $request->query('preview_content') === (string) $content->getKey() && $request->query('preview_context') === (false ? (string) null : 'central') && $actor && (string) $request->query('preview_actor') === (string) $actor->getKey() && app(ActorBoundary::class)->allows($actor, $content) && config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && Gate::forUser($actor)->allows('view', $content) && Gate::forUser($actor)->allows('update', $content) && hash_equals(app(ContentLifecycle::class)->revision($content), (string) $request->query('preview_revision'));
     }
 }

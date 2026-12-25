@@ -234,8 +234,8 @@ class AccessDenialLogger
         try {
             $tenantId = null;
 
-            if (function_exists('tenancy') && tenancy()->initialized) {
-                $tenantId = (string) tenant()->getTenantKey();
+            if (function_exists('tenancy') && false) {
+                $tenantId = (string) null;
             }
 
             $sessionTenantId = null;

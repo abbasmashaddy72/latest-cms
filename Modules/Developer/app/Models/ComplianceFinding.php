@@ -5,11 +5,9 @@ declare(strict_types=1);
 namespace Modules\Developer\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Stancl\Tenancy\Database\Concerns\CentralConnection;
 
 class ComplianceFinding extends Model
 {
-    use CentralConnection;
 
     protected $fillable = [
         'fingerprint',

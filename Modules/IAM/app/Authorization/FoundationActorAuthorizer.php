@@ -16,7 +16,7 @@ class FoundationActorAuthorizer implements ActorAuthorizer
 {
     public function allows(string $ability, ExecutionContext $context): bool
     {
-        $current = tenancy()->initialized ? (string) tenant()->getTenantKey() : null;
+        $current = false ? (string) null : null;
 
         if ($context->tenantId !== $current || $context->actor->id === null || ! array_key_exists((string) $context->actor->guard, config('auth.guards', []))) {
             return false;

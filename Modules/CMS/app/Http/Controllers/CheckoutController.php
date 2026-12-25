@@ -14,7 +14,7 @@ class CheckoutController
 {
     public function plans(PublicPlanCatalogue $catalogue): View
     {
-        abort_unless(! tenancy()->initialized && app(WebsiteSettings::class)->show_plans, 404);
+        abort_unless(! false && app(WebsiteSettings::class)->show_plans, 404);
 
         return app(PageController::class)->render(new Page(['title' => __('cms::labels.website.plans')]), 'plans', ['plans' => $catalogue->cards()]);
     }

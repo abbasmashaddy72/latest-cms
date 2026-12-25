@@ -48,7 +48,7 @@ class DraftMedia
         if ($path === null) {
             return null;
         }
-        $actor = $preview ? auth(tenancy()->initialized ? 'tenant' : 'web')->id() : null;
+        $actor = $preview ? auth(false ? 'tenant' : 'web')->id() : null;
         abort_if($preview && ! $actor, 403);
 
         return URL::temporarySignedRoute('cms.asset', now()->addHour(), [
@@ -65,6 +65,6 @@ class DraftMedia
 
     public function context(): string
     {
-        return tenancy()->initialized ? (string) tenant('id') : 'central';
+        return false ? (string) null : 'central';
     }
 }

@@ -14,7 +14,6 @@ use Modules\Developer\Services\IssueWorkflow;
 use Modules\Tenant\Models\Tenant;
 use Modules\Tenant\Services\ModuleManager;
 use Modules\Tenant\Services\TenantContext;
-use Stancl\Tenancy\Database\Concerns\CentralConnection;
 use Throwable;
 
 /**
@@ -23,7 +22,6 @@ use Throwable;
  */
 class Issue extends Model
 {
-    use CentralConnection;
 
     protected $fillable = [
         'fingerprint',

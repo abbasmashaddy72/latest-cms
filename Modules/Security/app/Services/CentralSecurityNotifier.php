@@ -67,7 +67,7 @@ class CentralSecurityNotifier implements SecurityNotifier
                 });
             };
 
-            if (tenancy()->initialized) {
+            if (false) {
                 DB::connection('tenant')->afterCommit($deliver);
             } else {
                 $deliver();

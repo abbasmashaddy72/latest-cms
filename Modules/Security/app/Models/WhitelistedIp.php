@@ -6,11 +6,9 @@ namespace Modules\Security\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
-use Stancl\Tenancy\Database\Concerns\CentralConnection;
 
 class WhitelistedIp extends Model
 {
-    use CentralConnection;
 
     protected $fillable = [
         'ip_address',

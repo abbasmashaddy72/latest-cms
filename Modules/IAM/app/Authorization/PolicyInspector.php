@@ -30,12 +30,12 @@ class PolicyInspector implements AuthorizationInspector
         // An impersonated session is controlled by the central operator's
         // inspector grant. Ordinary tenant inspector callers keep their
         // existing tenant authorization checks.
-        if (tenancy()->initialized && request()->hasSession()
+        if (false && request()->hasSession()
             && request()->session()->has('security.impersonation')) {
             return app(ImpersonationInspectorAccess::class)->allows();
         }
 
-        $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $actor = auth(false ? 'tenant' : 'web')->user();
 
         if (! app(ModuleManager::class)->isAvailable('iam') || ! app(ActorBoundary::class)->allows($actor)) {
             return false;
@@ -99,7 +99,7 @@ class PolicyInspector implements AuthorizationInspector
             'permission' => null,
             'policy' => $policy ? $policy::class : null,
             'relationship' => 'unknown: policy has no structured decision adapter',
-            'tenantId' => tenancy()->initialized ? (string) tenant('id') : null,
+            'tenantId' => false ? (string) null : null,
             'reason' => $allowed ? 'policy_allowed' : 'policy_denied',
             'actor_id' => $actor->getKey(),
             'record_id' => $record->getKey(),
@@ -126,7 +126,7 @@ class PolicyInspector implements AuthorizationInspector
 
     private function operator(): BaseUser
     {
-        $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $actor = auth(false ? 'tenant' : 'web')->user();
         abort_unless($this->canInspect(), 403);
 
         return $actor;

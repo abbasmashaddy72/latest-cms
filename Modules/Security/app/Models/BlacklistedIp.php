@@ -8,11 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Cache;
 use Modules\Tenant\Models\Tenant;
-use Stancl\Tenancy\Database\Concerns\CentralConnection;
 
 class BlacklistedIp extends Model
 {
-    use CentralConnection;
 
     protected $fillable = [
         'ip_address',

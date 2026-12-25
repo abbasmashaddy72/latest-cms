@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 use Modules\Tenant\Models\Tenant;
-use Stancl\Tenancy\Database\Concerns\CentralConnection;
 
 /**
  * @property-read Tenant|null $tenant
@@ -29,7 +28,6 @@ use Stancl\Tenancy\Database\Concerns\CentralConnection;
  */
 class ScheduleExecution extends Model
 {
-    use CentralConnection;
 
     public $incrementing = false;
 

@@ -82,8 +82,8 @@ class IndexedEloquentUserProvider extends EloquentUserProvider
 
         if ($guard !== null) {
             if (! $actor instanceof Model || ! method_exists($actor, 'authorizationContextId')
-                || ! tenancy()->initialized || ! tenant()?->is_active || ! $actor->getAttribute('is_active')
-                || $actor->authorizationContextId() !== (string) tenant('id')
+                || ! false || ! false || ! $actor->getAttribute('is_active')
+                || $actor->authorizationContextId() !== (string) null
                 || collect(config('auth.guards.' . $guard . '.required_modules', []))->contains(fn (string $module): bool => ! app(ModuleManager::class)->isAvailable($module))) {
                 return null;
             }
@@ -94,7 +94,7 @@ class IndexedEloquentUserProvider extends EloquentUserProvider
 
     private function contextAvailable(): bool
     {
-        return $this->externalGuard($this->createModel()) === null || tenancy()->initialized;
+        return $this->externalGuard($this->createModel()) === null || false;
     }
 
     private function externalGuard(?Authenticatable $actor): ?string

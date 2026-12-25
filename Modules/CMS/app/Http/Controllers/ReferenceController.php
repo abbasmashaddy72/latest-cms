@@ -17,7 +17,7 @@ class ReferenceController
     public function show(string $header, string $footer, string $surface, string $mode): Response
     {
         abort_unless(config('cms.references.enabled'), 404);
-        $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $actor = auth(false ? 'tenant' : 'web')->user();
         abort_unless(app(ActorBoundary::class)->allows($actor), 403);
         Gate::forUser($actor)->authorize('viewAny', Page::class);
         $page = Page::published()

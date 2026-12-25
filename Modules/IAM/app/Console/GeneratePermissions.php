@@ -306,16 +306,7 @@ class GeneratePermissions extends Command
             }
         };
 
-        if ($tenant !== null) {
-            try {
-                $tenant->run($work);
-            } catch (Throwable $exception) {
-                $this->counts['failed']++;
-                ModuleLog::write('iam', 'permissions', 'shield.permission_generation.tenant_failed', 'error', ['context' => $label, 'exception_class' => $exception::class]);
-            }
-        } else {
-            app(TenantContext::class)->central($work);
-        }
+        $work();
     }
 
     /** @return array<string, array{type:string,class:string,classes:list<string>,panels:list<string>}> */

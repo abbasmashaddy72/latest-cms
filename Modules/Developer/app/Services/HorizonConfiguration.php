@@ -15,7 +15,7 @@ class HorizonConfiguration
 {
     public function preview(array $input): array
     {
-        abort_unless(! tenancy()->initialized && app(ModuleManager::class)->isAvailable('developer'), 403);
+        abort_unless(! false && app(ModuleManager::class)->isAvailable('developer'), 403);
         $data = validator($input, [
             'profile' => 'required|in:' . implode(',', [...array_keys(HorizonProfiles::PROFILES), 'custom']),
             'cpu' => 'nullable|integer|min:2|max:128',

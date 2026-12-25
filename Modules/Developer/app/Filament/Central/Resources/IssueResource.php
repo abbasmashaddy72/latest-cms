@@ -386,7 +386,7 @@ class IssueResource extends AuthorizedResource
         return Action::make('open_local_error')
             ->label(__('developer::actions.open_local_error'))
             ->icon('heroicon-o-arrow-top-right-on-square')
-            ->visible(fn (): bool => app()->isLocal() && ! tenancy()->initialized)
+            ->visible(fn (): bool => app()->isLocal() && ! false)
             ->url(fn (Issue $record): string => URL::signedRoute('developer.local-issue', ['issue' => $record->getKey()], absolute: false), shouldOpenInNewTab: true);
     }
 }

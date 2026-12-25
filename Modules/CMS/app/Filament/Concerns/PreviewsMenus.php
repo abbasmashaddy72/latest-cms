@@ -11,7 +11,6 @@ use Modules\CMS\Models\Page;
 use Modules\CMS\Services\PublicWebsitePayload;
 use Modules\CMS\Services\WebsiteSeo;
 use Modules\IAM\Authorization\ActorBoundary;
-use Modules\Tenant\Services\ModuleManager;
 
 trait PreviewsMenus
 {
@@ -22,9 +21,9 @@ trait PreviewsMenus
 
     public function renderUnsavedPreview(): string
     {
-        $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $actor = auth('web')->user();
         $record = $this->record ?? null;
-        abort_unless(app(ActorBoundary::class)->allows($actor, $record) && app(ModuleManager::class)->isAvailable('cms'), 403);
+        abort_unless(app(ActorBoundary::class)->allows($actor, $record), 403);
         Gate::forUser($actor)->authorize($record ? 'update' : 'create', $record ?? Menu::class);
         $menus = Menu::query()
             ->whereNull('parent_id')

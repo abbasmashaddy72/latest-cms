@@ -45,14 +45,12 @@ use Modules\IAM\Filament\Resources\RoleResource\Pages\EditRole;
 use Modules\IAM\Filament\Resources\RoleResource\Pages\ListRoles;
 use Modules\IAM\Filament\Resources\RoleResource\Pages\ViewRole;
 use Modules\IAM\Support\UserContext;
-use Modules\Tenant\Filament\Resources\EntitledResource;
-use Modules\Tenant\Permissions\PermissionRegistry;
+use Modules\Filament\Resources\AuthorizedResource;
 use Spatie\Permission\Models\Role;
 use UnitEnum;
 
-class RoleResource extends EntitledResource
+class RoleResource extends AuthorizedResource
 {
-    protected static string $requiredModule = 'iam';
 
     protected static ?string $recordTitleAttribute = 'name';
 
@@ -343,7 +341,7 @@ class RoleResource extends EntitledResource
 
         $options = app(ShieldPermissionCatalogue::class)->customForPanel($panel->getId());
 
-        if (tenancy()->initialized) {
+        if (false) {
             $options = array_intersect_key(
                 $options,
                 array_flip(app(PermissionRegistry::class)->validFor(tenant())),
@@ -445,7 +443,7 @@ class RoleResource extends EntitledResource
         $options += static::getWidgetOptions();
         $options += static::getCustomPermissionOptions();
 
-        if (tenancy()->initialized) {
+        if (false) {
             // Diagnostic discovery can show extra keys, but never delegate them.
             $options = array_intersect_key(
                 $options,
@@ -580,13 +578,13 @@ class RoleResource extends EntitledResource
         return CheckboxList::make($name)
             ->label($label)
             ->hiddenLabel($label === '')
-            ->options(fn (): array => tenancy()->initialized && ! config('tenant.permission_discovery_include_unentitled', false)
+            ->options(fn (): array => false && ! config('tenant.permission_discovery_include_unentitled', false)
                 ? array_intersect_key($options, array_flip(app(PermissionRegistry::class)->validFor(tenant())))
                 : $options)
             // Keep diagnostic-only and out-of-scope grants visible but not editable.
             // The same allowlist is used by Select All and the server-side save.
             ->disableOptionWhen(static fn (string $value): bool => ! isset(static::delegablePermissionSet()[$value]))
-            ->helperText(fn (): ?string => tenancy()->initialized && config('tenant.permission_discovery_include_unentitled', false)
+            ->helperText(fn (): ?string => false && config('tenant.permission_discovery_include_unentitled', false)
                 ? __('iam::messages.role_but_help') : null)
             ->searchable($searchable)
             ->afterStateHydrated(fn (Component $component, string $operation, ?Role $record) => static::hydrateRecordPermissionState(
@@ -869,7 +867,7 @@ class RoleResource extends EntitledResource
             $guard,
             $actor::class,
             (string) $actor->getAuthIdentifier(),
-            tenancy()->initialized ? (string) tenant()->getTenantKey() : 'central',
+            false ? (string) null : 'central',
         ]);
         $attribute = 'iam.role.delegable.' . hash('sha256', $identity);
         $request = request();

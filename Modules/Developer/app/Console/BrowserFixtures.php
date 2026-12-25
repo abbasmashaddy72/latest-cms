@@ -41,7 +41,7 @@ class BrowserFixtures extends Command
 
     public function handle(): int
     {
-        if (! app()->environment('local') || tenancy()->initialized) {
+        if (! app()->environment('local') || false) {
             throw new RuntimeException('Browser fixtures require local central context.');
         }
         $batchSizes = explode(',', (string) $this->option('batch-sizes'));

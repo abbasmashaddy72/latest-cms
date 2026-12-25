@@ -17,7 +17,7 @@ class Changelog extends AbstractChangelogPage
 
     public static function canAccess(): bool
     {
-        return ! tenancy()->initialized && Filament::auth()->check();
+        return ! false && Filament::auth()->check();
     }
 
     public function canAccessDeveloperTab(): bool

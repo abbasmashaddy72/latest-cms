@@ -85,7 +85,7 @@ class FilamentServiceProvider extends ModuleServiceProvider
             $panel = Filament::getCurrentOrDefaultPanel();
             $guard = $panel?->getAuthGuard() ?? config('auth.defaults.guard', 'web');
             $actorId = auth($guard)->id();
-            $context = tenancy()->initialized ? (string) tenant('id') : 'central';
+            $context = 'central';
 
             return view('filament-infrastructure::components.request-feedback', ['panelZoomStorageKey' => hash('sha256', $context . ':' . $guard . ':' . $actorId)])->render();
         });

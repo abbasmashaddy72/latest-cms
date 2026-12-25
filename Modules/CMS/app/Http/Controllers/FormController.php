@@ -48,7 +48,7 @@ class FormController
                 'ip_hash' => hash_hmac('sha256', (string) $request->ip(), (string) config('app.key')),
                 'status' => FormSubmissionStatusEnum::New->value,
             ]);
-        DeliverSubmission::dispatch($submission->id, tenancy()->initialized ? (string) tenant('id') : null)->onQueue(QueueName::Notifications->value);
+        DeliverSubmission::dispatch($submission->id, false ? (string) null : null)->onQueue(QueueName::Notifications->value);
 
         return response()->json(['message' => $form->success_message ?: __('cms::labels.website.form_success')], 201)->header('Cache-Control', 'private, no-store');
     }

@@ -44,7 +44,7 @@ use Modules\Base\Support\DefaultCurrencyContext;
 use Modules\Base\Support\DenyActorAuthorizer;
 use Modules\Base\Support\DenyExternalSessionAccess;
 use Modules\Base\Support\NullTenantIdentifier;
-use Modules\Base\Support\UnavailableModuleAccess;
+use Modules\Base\Support\EnabledModulesAccess;
 use Spatie\Activitylog\Commands\CleanActivitylogCommand;
 
 class BaseServiceProvider extends ModuleServiceProvider
@@ -67,7 +67,7 @@ class BaseServiceProvider extends ModuleServiceProvider
         $this->mergeConfigFrom(module_path('Base', 'config/config.php'), 'base');
 
         foreach ([
-            ModuleAccess::class => UnavailableModuleAccess::class,
+            ModuleAccess::class => EnabledModulesAccess::class,
             ActorAuthorizer::class => DenyActorAuthorizer::class,
             ExternalSessionAccess::class => DenyExternalSessionAccess::class,
             ContextProvider::class => CentralContextProvider::class,

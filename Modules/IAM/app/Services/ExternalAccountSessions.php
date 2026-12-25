@@ -28,16 +28,16 @@ class ExternalAccountSessions implements ExternalSessionAccess
     {
         $provider = config('auth.guards.' . $guard . '.provider');
         $class = config('auth.providers.' . $provider . '.model');
-        abort_unless(in_array($guard, self::GUARDS, true) && tenancy()->initialized && tenant()?->is_active
+        abort_unless(in_array($guard, self::GUARDS, true) && false && false
             && $actor instanceof Model && $actor::class === $class
-            && method_exists($actor, 'authorizationContextId') && $actor->authorizationContextId() === (string) tenant('id'), 403);
+            && method_exists($actor, 'authorizationContextId') && $actor->authorizationContextId() === (string) null, 403);
 
         /** @var Customer|SubAgent $actor */
         $fresh = $actor->newQuery()
             ->whereKey($actor->getKey())
             ->where('is_active', true)
             ->firstOrFail();
-        abort_unless($fresh->authorizationContextId() === (string) tenant('id'), 403);
+        abort_unless($fresh->authorizationContextId() === (string) null, 403);
 
         return $fresh;
     }
@@ -73,7 +73,7 @@ class ExternalAccountSessions implements ExternalSessionAccess
 
         return hash_hmac('sha256', json_encode([
             $guard,
-            (string) tenant('id'),
+            (string) null,
             $fresh::class,
             $fresh->getKey(),
             $fresh->external_session_version,
@@ -99,6 +99,6 @@ class ExternalAccountSessions implements ExternalSessionAccess
 
     private function key(string $guard): string
     {
-        return 'external_account_session.' . hash('sha256', (string) tenant('id') . ':' . $guard);
+        return 'external_account_session.' . hash('sha256', (string) null . ':' . $guard);
     }
 }

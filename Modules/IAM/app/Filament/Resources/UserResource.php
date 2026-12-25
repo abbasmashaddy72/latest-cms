@@ -41,13 +41,11 @@ use Modules\IAM\Filament\Resources\UserResource\Pages\EditUser;
 use Modules\IAM\Filament\Resources\UserResource\Pages\ListUsers;
 use Modules\IAM\Filament\Resources\UserResource\Pages\ViewUser;
 use Modules\IAM\Support\UserContext;
-use Modules\Tenant\Filament\Resources\EntitledResource;
-use Modules\Tenant\Services\ModuleManager;
+use Modules\Filament\Resources\AuthorizedResource;
 use Tapp\FilamentAuthenticationLog\RelationManagers\AuthenticationLogsRelationManager;
 
-class UserResource extends EntitledResource
+class UserResource extends AuthorizedResource
 {
-    protected static string $requiredModule = 'iam';
 
     protected static string|BackedEnum|null $navigationIcon = 'tabler-users';
 
@@ -62,7 +60,7 @@ class UserResource extends EntitledResource
 
     public static function shouldRegisterNavigation(): bool
     {
-        return ! UserContext::isTenant() || ! app(ModuleManager::class)->isAvailable('hrm');
+        return true;
     }
 
     public static function getNavigationLabel(): string
@@ -215,7 +213,7 @@ class UserResource extends EntitledResource
                     TextEntry::make('branch.name')
                         ->label(__('iam::labels.branch'))
                         ->placeholder('—')
-                        ->visible(fn (): bool => tenancy()->initialized),
+                        ->visible(fn (): bool => false),
                     TextEntry::make('roles.name')
                         ->label(__('iam::labels.assigned_roles'))
                         ->badge()

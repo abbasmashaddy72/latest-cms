@@ -27,7 +27,7 @@ class ContentDrafts
     public function authorize(Model $record, string $ability = 'update'): void
     {
         abort_unless(in_array($record::class, [Page::class, Post::class, Category::class, ReusableSection::class], true), 422);
-        $actor = auth(tenancy()->initialized ? 'tenant' : 'web')->user();
+        $actor = auth(false ? 'tenant' : 'web')->user();
         abort_unless(config('cms.enabled') && app(ModuleManager::class)->isAvailable('cms') && app(ActorBoundary::class)->allows($actor, $record), 403);
         Gate::forUser($actor)->authorize($ability, $record->exists ? $record : $record::class);
     }
@@ -85,7 +85,7 @@ class ContentDrafts
                 'draft_payload' => $state,
                 'draft_revision' => $revision + 1,
                 'draft_publish_at' => $scheduled,
-                'scheduled_by_id' => $scheduled ? auth(tenancy()->initialized ? 'tenant' : 'web')->id() : $record->scheduled_by_id,
+                'scheduled_by_id' => $scheduled ? auth(false ? 'tenant' : 'web')->id() : $record->scheduled_by_id,
                 'schedule_key' => $scheduled ? (string) Str::uuid() : $record->schedule_key,
                 'publishing_error' => null,
             ])->save();
@@ -284,7 +284,7 @@ class ContentDrafts
             ->create([
                 'content_type' => $record->getMorphClass(),
                 'content_id' => $record->getKey(),
-                'actor_id' => auth(tenancy()->initialized ? 'tenant' : 'web')->id(),
+                'actor_id' => auth(false ? 'tenant' : 'web')->id(),
                 'content_hash' => hash('sha256', json_encode($snapshot, JSON_THROW_ON_ERROR)),
                 'snapshot' => $snapshot,
                 'created_at' => now(),

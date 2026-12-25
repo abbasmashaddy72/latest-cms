@@ -25,7 +25,7 @@ class RolePolicy extends AbstractShieldResourcePolicy
 
     public function view(Authenticatable $actor, Role $role): bool
     {
-        return $this->viewAny($actor) && app(ActorBoundary::class)->allows($actor, $role) && $this->permits($actor, 'view') && $role->guard_name === (tenancy()->initialized ? 'tenant' : 'web');
+        return $this->viewAny($actor) && app(ActorBoundary::class)->allows($actor, $role) && $this->permits($actor, 'view') && $role->guard_name === (false ? 'tenant' : 'web');
     }
 
     public function create(Authenticatable $actor): bool
@@ -35,7 +35,7 @@ class RolePolicy extends AbstractShieldResourcePolicy
 
     public function update(Authenticatable $actor, Role $role): bool
     {
-        return $this->capability($actor, $this->permissionName('update')) && app(ActorBoundary::class)->allows($actor, $role) && $role->guard_name === (tenancy()->initialized ? 'tenant' : 'web') && $actor->can(ShieldResourcePermission::name(UserResource::class, 'assign_roles')) && ($role->name !== config('filament-shield.super_admin.name') || app(SuperAdminAccess::class)->allows($actor, $role->guard_name));
+        return $this->capability($actor, $this->permissionName('update')) && app(ActorBoundary::class)->allows($actor, $role) && $role->guard_name === (false ? 'tenant' : 'web') && $actor->can(ShieldResourcePermission::name(UserResource::class, 'assign_roles')) && ($role->name !== config('filament-shield.super_admin.name') || app(SuperAdminAccess::class)->allows($actor, $role->guard_name));
     }
 
     public function delete(Authenticatable $actor, Role $role): bool

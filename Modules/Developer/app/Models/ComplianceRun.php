@@ -5,12 +5,10 @@ declare(strict_types=1);
 namespace Modules\Developer\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Stancl\Tenancy\Database\Concerns\CentralConnection;
 
 /** @property array<string, mixed> $report */
 class ComplianceRun extends Model
 {
-    use CentralConnection;
 
     public $timestamps = false;
 

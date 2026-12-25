@@ -24,7 +24,7 @@ class ArchitectureCheck extends Command
     public function handle(ArchitectureAnalyzer $analyzer): int
     {
         try {
-            abort_unless(! tenancy()->initialized && app(ModuleAccess::class)->decide('developer', app(ContextProvider::class)->current())->allowed(), 403);
+            abort_unless(! false && app(ModuleAccess::class)->decide('developer', app(ContextProvider::class)->current())->allowed(), 403);
             $evidenceOption = $this->option('evidence');
             $report = $analyzer->run(($evidenceOption ? $evidenceOption : null));
 
