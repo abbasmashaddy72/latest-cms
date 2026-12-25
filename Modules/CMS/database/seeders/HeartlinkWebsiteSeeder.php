@@ -6,7 +6,10 @@ namespace Modules\CMS\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Modules\Base\Models\SettingAsset;
+use Modules\Base\Support\PrivateStorage;
 use Modules\CMS\Models\BlockType;
 use Modules\CMS\Models\Category;
 use Modules\CMS\Models\Collection;
@@ -14,7 +17,10 @@ use Modules\CMS\Models\FormDefinition;
 use Modules\CMS\Models\Menu;
 use Modules\CMS\Models\Page;
 use Modules\CMS\Models\Post;
+use Modules\CMS\Services\DraftMedia;
 use Modules\CMS\Settings\WebsiteSettings;
+use Modules\Filament\Settings\GeneralSettings;
+use Modules\Filament\Settings\LocalizationSettings;
 use Modules\IAM\Models\CentralUser;
 use Modules\IAM\Models\Role;
 use Spatie\Permission\Models\Permission;
@@ -54,12 +60,47 @@ class HeartlinkWebsiteSeeder extends Seeder
             $admin->assignRole($role);
         }
 
-        // 2. Website Settings (Modules/CMS/Settings/WebsiteSettings)
+        // 2. Platform & Website Settings + Brand Logos
+        $assetsDir = __DIR__ . '/assets/heartlink';
+        $attachImage = function ($model, string $collection, string $filename) use ($assetsDir): void {
+            $path = $assetsDir . '/' . $filename;
+            if (! is_file($path)) {
+                return;
+            }
+            $model->clearMediaCollection($collection);
+            $model->addMedia($path)
+                ->preservingOriginal()
+                ->toMediaCollection($collection, PrivateStorage::disk());
+        };
+
+        app(GeneralSettings::class)->fill([
+            'company_display_name' => 'Heartlink Cardiac Centre',
+        ])->save();
+
+        app(LocalizationSettings::class)->fill([
+            'timezone' => 'Asia/Kolkata',
+        ])->save();
+
+        $branding = SettingAsset::branding(true);
+        $attachImage($branding, 'light_logo', 'HLCC Logo.png');
+        $attachImage($branding, 'dark_logo', 'HLCC W Logo.png');
+
+        $draftMedia = app(DraftMedia::class);
+        $logoUrl = null;
+        if (is_file($assetsDir . '/HLCC Logo.png')) {
+            $logoPath = $draftMedia->prefix() . '/hlcc-logo.png';
+            Storage::disk(PrivateStorage::disk())->put($logoPath, file_get_contents($assetsDir . '/HLCC Logo.png'));
+            $logoUrl = $logoPath;
+        }
+
         $settings = app(WebsiteSettings::class);
         $settings->fill([
             'enabled' => true,
             'title' => 'Heartlink Cardiac Centre',
             'description' => 'Expert Cardiac Care You Can Trust — Interventional and non-interventional cardiology in Toli Chowki, Hyderabad.',
+            'logo_url' => $logoUrl,
+            'logo_sizing' => 'height_auto',
+            'logo_height' => 44,
             'primary_color' => '#18256E',
             'secondary_color' => '#9E0C0C',
             'contact_url' => '/contact-us',
@@ -103,6 +144,17 @@ class HeartlinkWebsiteSeeder extends Seeder
             ]
         );
 
+        $serviceImages = [
+            'pacemaker-icd-implantation' => 'Pacemaker.jpg',
+            'primary-angioplasty-for-acute-mi' => 'Primary Angioplasty.jpg',
+            'intravascular-imaging-ivus-oct' => 'IVUS OCT.jpg',
+            'complex-coronary-interventions' => 'Complex Coronary.jpg',
+            'mechanical-circulatory-support-systems' => 'Mechanical .jpg',
+            'structural-heart-interventions' => 'Structural.jpg',
+            'evar' => 'EVAR.jpg',
+            'device-closures-for-congenital-heart-defects' => 'Device Closure.jpg',
+        ];
+
         $serviceIds = [];
         foreach ($data['services'] as $i => $svc) {
             $col = Collection::updateOrCreate(
@@ -118,6 +170,9 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'is_active' => true,
                 ]
             );
+            if (isset($serviceImages[$svc['slug']])) {
+                $attachImage($col, 'image', $serviceImages[$svc['slug']]);
+            }
             $serviceIds[] = $col->id;
         }
 
@@ -128,14 +183,16 @@ class HeartlinkWebsiteSeeder extends Seeder
                 'Non-interventional & Interventional Cardiologist',
                 'MD, DM (NIMS), FNB – Interventional Cardiology, FESC, FSCAI, EAPCI Certified. Over 10 years of clinical excellence in complex coronary interventions, primary angioplasty, IVUS/OCT, and pacemaker implantation.',
                 'ri-stethoscope-line',
+                'Dr Shabbir Ali Shaik.jpg.jpeg',
             ],
             [
                 'Dr. Ateeq Ur Rehman',
                 'Consultant Interventional Cardiologist',
                 'MBBS, DNB (General Medicine), DrNB (Cardiology). Specializes in acute coronary care, diagnostic angiography, hypertension and lipid management, and minimally invasive cardiac interventions.',
                 'ri-user-heart-line',
+                'Dr Ateeq Ur Rahman.jpg.jpeg',
             ],
-        ] as $i => [$name, $role, $bio, $icon]) {
+        ] as $i => [$name, $role, $bio, $icon, $photo]) {
             $col = Collection::updateOrCreate(
                 ['name' => 'Doctor: ' . $name],
                 [
@@ -150,6 +207,7 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'is_active' => true,
                 ]
             );
+            $attachImage($col, 'image', $photo);
             $doctorIds[] = $col->id;
         }
 

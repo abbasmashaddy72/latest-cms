@@ -12,6 +12,7 @@ use Filament\Panel;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Contracts\View\View;
 use Modules\Filament\Navigation\ModuleNavigationGroups;
+use Modules\Filament\Pages\PlatformSettings;
 use Modules\Filament\Pages\Theme;
 use Modules\Filament\Plugins\Concerns\HasModuleNavigationGroups;
 use Modules\Filament\Plugins\Concerns\HasPluginPanel;
@@ -67,7 +68,7 @@ class FilamentPlugin implements Plugin
                         ->modalCancelActionLabel(__('filament-infrastructure::actions.modal.close')),
                 ],
             ])
-            ->pages([Theme::class]);
+            ->pages([Theme::class, PlatformSettings::class]);
         if (MobileUi::enabledFor($panel)) {
             $panel->renderHook(PanelsRenderHook::HEAD_END, fn (): View => view('filament-infrastructure::mobile.styles'))
                 ->renderHook(PanelsRenderHook::BODY_END, fn (): View => view('filament-infrastructure::mobile.bottom-navigation'));

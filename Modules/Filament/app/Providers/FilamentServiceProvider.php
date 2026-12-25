@@ -12,13 +12,20 @@ use Filament\Support\Colors\Color;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
+use Filament\Forms\Components\ViewField;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Validation\Rule;
 use Livewire\Livewire;
 use Modules\Base\Diagnostics\Diagnostics;
 use Modules\Base\Models\City;
 use Modules\Base\Models\Country;
+use Modules\Base\Models\SettingAsset;
 use Modules\Base\Models\State;
 use Modules\Base\Modules\ModuleServiceProvider;
 use Modules\Base\Providers\Concerns\RegistersModelPolicies;
@@ -31,8 +38,16 @@ use Modules\Filament\Console\MakeImporterCommand;
 use Modules\Filament\Console\PruneReports;
 use Modules\Filament\Diagnostics\LivewireDiagnostics;
 use Modules\Filament\Exports\ExportAuthorization;
+use Modules\Filament\Forms\Components\ThemePicker;
+use Modules\Filament\Forms\UploadHelp;
 use Modules\Filament\Help\PageHelpRegistry;
 use Modules\Filament\Livewire\KeyValueModal;
+use Modules\Filament\Settings\BrandingSettings;
+use Modules\Filament\Settings\GeneralSettings;
+use Modules\Filament\Settings\LocalizationSettings;
+use Modules\Filament\Settings\LookAndFeelSettings;
+use Modules\Filament\Settings\SettingsSection;
+use Modules\Filament\Settings\ThemeSettings;
 use Modules\Filament\Models\SavedTableFilter;
 use Modules\Filament\Policies\ActivityPolicy;
 use Modules\Filament\Policies\AuthenticationLogPolicy;
@@ -94,8 +109,14 @@ class FilamentServiceProvider extends ModuleServiceProvider
             return view('filament-infrastructure::components.request-feedback', ['panelZoomStorageKey' => hash('sha256', $context . ':' . $guard . ':' . $actorId)])->render();
         });
         FilamentView::registerRenderHook(PanelsRenderHook::HEAD_START, fn (): string => view('filament-infrastructure::components.diagnostics', ['module' => 'filament'])->render());
+        $this->registerPlatformSettingsSections();
         FilamentView::registerRenderHook(PanelsRenderHook::HEAD_END, function (): string {
-            $theme = app(ThemeService::class)->resolve('professional_blue');
+            $themeKey = 'professional_blue';
+            try {
+                $themeKey = app(ThemeSettings::class)->theme_key ?: 'professional_blue';
+            } catch (\Throwable) {
+            }
+            $theme = app(ThemeService::class)->resolve($themeKey);
 
             return view('filament-infrastructure::filament.theme-palette', [
                 'palette' => Color::hex($theme['primary']),
@@ -108,12 +129,19 @@ class FilamentServiceProvider extends ModuleServiceProvider
 
             if ($panel) {
                 $defaults = app(PanelDefaults::class);
-                $theme = app(ThemeService::class)->resolve('professional_blue');
+                $themeKey = 'professional_blue';
+                $brandName = config('app.name');
+                try {
+                    $themeKey = app(ThemeSettings::class)->theme_key ?: 'professional_blue';
+                    $brandName = app(GeneralSettings::class)->company_display_name ?: $brandName;
+                } catch (\Throwable) {
+                }
+                $theme = app(ThemeService::class)->resolve($themeKey);
                 $panel->viteTheme($defaults->assets())
                     ->darkMode(true)
                     ->colors([...$defaults->colors(), 'primary' => Color::hex($theme['primary'])])
                     ->defaultThemeMode(ThemeMode::from($theme['mode']))
-                    ->brandName(config('app.name'));
+                    ->brandName($brandName);
             }
 
             request()->attributes->set('diagnostics_panel', $panel?->getId());
@@ -173,5 +201,122 @@ class FilamentServiceProvider extends ModuleServiceProvider
             AuthenticationLog::class => AuthenticationLogPolicy::class,
             Activity::class => ActivityPolicy::class,
         ];
+    }
+
+    protected function registerPlatformSettingsSections(): void
+    {
+        $registry = app(SettingsRegistry::class);
+        $factory = app(SettingsFieldFactory::class);
+
+        foreach ([
+            'General' => ['label' => 'General', 'icon' => 'heroicon-o-cog-6-tooth', 'class' => GeneralSettings::class],
+            'Branding' => ['label' => 'Branding', 'icon' => 'heroicon-o-building-office-2', 'class' => BrandingSettings::class],
+            'Theme' => ['label' => 'Color Palette', 'icon' => 'heroicon-o-paint-brush', 'class' => ThemeSettings::class],
+            'Localization' => ['label' => 'Localization', 'icon' => 'heroicon-o-language', 'class' => LocalizationSettings::class],
+        ] as $name => $meta) {
+            $class = $meta['class'];
+            $registry->register(new SettingsSection(
+                strtolower($name),
+                $meta['label'],
+                $class,
+                $meta['icon'],
+                fn (): array => $this->platformSettingFields($name, $class),
+                module: 'filament',
+            ));
+        }
+
+        $registry->register(new SettingsSection(
+            'look_and_feel',
+            __('filament-infrastructure::labels.look_appearance_label'),
+            LookAndFeelSettings::class,
+            'heroicon-o-squares-2x2',
+            fields: fn (): array => [
+                Section::make(__('filament-infrastructure::labels.look_appearance_label'))
+                    ->description('Choose the visual style for the admin panel.')
+                    ->icon('heroicon-o-squares-2x2')
+                    ->schema($factory->fields(LookAndFeelSettings::class))
+                    ->columnSpanFull(),
+            ],
+            module: 'filament',
+        ));
+
+        $factory->override(
+            LookAndFeelSettings::class,
+            'appearance',
+            fn (string $key): ViewField => ViewField::make($key)
+                ->view('filament-infrastructure::forms.components.appearance-picker')
+                ->hiddenLabel()
+                ->rules([Rule::in(array_keys(app(ThemeRegistry::class)->appearances()))])
+                ->afterStateHydrated(fn (ViewField $component, ?string $state): ViewField => $component->state(app(ThemeRegistry::class)->resolveAppearance($state)))
+                ->columnSpanFull()
+        );
+
+        $factory->override(
+            LocalizationSettings::class,
+            'locales',
+            fn (string $key): Select => Select::make($key)
+                ->label('Available locales')
+                ->options(LocalizationSettings::supportedLocaleOptions())
+                ->multiple()
+                ->preload()
+                ->required()
+        );
+
+        $factory->override(
+            ThemeSettings::class,
+            'theme_key',
+            fn (string $key): ThemePicker => ThemePicker::make($key)
+                ->hiddenLabel()
+                ->afterStateHydrated(fn (ThemePicker $component, ?string $state): ThemePicker => $component->state(isset(app(ThemeRegistry::class)->all()[$state ?? '']) ? $state : 'professional_blue'))
+                ->columnSpanFull()
+        );
+    }
+
+    private function platformSettingFields(string $name, string $class): array
+    {
+        $fields = collect(app(SettingsFieldFactory::class)->fields($class))->keyBy(fn ($field) => $field->getName());
+
+        if ($name === 'Theme') {
+            return [
+                Section::make('Color Palette')
+                    ->description('Choose the primary accent palette for the admin panel.')
+                    ->icon('heroicon-o-swatch')
+                    ->schema($fields->values()->all())
+                    ->columnSpanFull(),
+            ];
+        }
+
+        if ($name === 'Branding') {
+            return [
+                Section::make('Visual Identity')
+                    ->description('Upload light/dark logos and favicon for the admin panel and website fallback.')
+                    ->schema([
+                        SpatieMediaLibraryFileUpload::make('light_logo')
+                            ->helperText(fn ($component): string => UploadHelp::for($component))
+                            ->label('Logo (Light mode)')
+                            ->collection('light_logo')
+                            ->image()
+                            ->maxSize(4096),
+                        SpatieMediaLibraryFileUpload::make('dark_logo')
+                            ->helperText(fn ($component): string => UploadHelp::for($component))
+                            ->label('Logo (Dark mode)')
+                            ->collection('dark_logo')
+                            ->image()
+                            ->maxSize(4096),
+                        SpatieMediaLibraryFileUpload::make('favicon')
+                            ->helperText(fn ($component): string => UploadHelp::for($component))
+                            ->label('Favicon')
+                            ->collection('favicon')
+                            ->acceptedFileTypes(['image/png', 'image/x-icon', 'image/vnd.microsoft.icon'])
+                            ->maxSize(1024),
+                        $fields['logo_sizing']->live()->columnSpanFull(),
+                        $fields['logo_height']->hidden(fn (Get $get): bool => $get('logo_sizing') === 'width'),
+                        $fields['logo_width']->hidden(fn (Get $get): bool => $get('logo_sizing') === 'height'),
+                    ])
+                    ->columns(['default' => 1, 'md' => 2]),
+            ];
+        }
+
+        return $fields->values()->all();
     }
 }

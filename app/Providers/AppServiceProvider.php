@@ -26,11 +26,28 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        date_default_timezone_set((string) config('app.timezone', 'UTC'));
+        $timezone = (string) config('app.timezone', 'UTC');
+        $dateFormat = config('platform.localization.date_format') ?: 'd M Y';
+        $dateTimeFormat = config('platform.localization.date_time_format') ?: 'd M Y h:i A';
+        $timeFormat = config('platform.localization.time_format') ?: 'h:i A';
+
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('settings')) {
+                $loc = app(\Modules\Filament\Settings\LocalizationSettings::class);
+                $timezone = $loc->timezone ?: $timezone;
+                $dateFormat = $loc->date_format ?: $dateFormat;
+                $dateTimeFormat = $loc->date_time_format ?: $dateTimeFormat;
+                $timeFormat = $loc->time_format ?: $timeFormat;
+            }
+        } catch (\Throwable) {
+        }
+
+        date_default_timezone_set($timezone);
         config([
-            'platform.localization.date_format' => config('platform.localization.date_format') ?: 'd M Y',
-            'platform.localization.date_time_format' => config('platform.localization.date_time_format') ?: 'd M Y h:i A',
-            'platform.localization.time_format' => config('platform.localization.time_format') ?: 'h:i A',
+            'app.timezone' => $timezone,
+            'platform.localization.date_format' => $dateFormat,
+            'platform.localization.date_time_format' => $dateTimeFormat,
+            'platform.localization.time_format' => $timeFormat,
         ]);
     }
 }

@@ -163,6 +163,21 @@
                 ]
             },
             {
+                "key": "filament_platform_settings",
+                "class": "Modules\\Filament\\Pages\\PlatformSettings",
+                "panels": [
+                    "central",
+                    "cms"
+                ],
+                "permissions": {
+                    "identifier": "PlatformSettings",
+                    "prefixes": [
+                        "page"
+                    ],
+                    "underscored": []
+                }
+            },
+            {
                 "key": "filament_central_changelog",
                 "class": "Modules\\Filament\\Central\\Pages\\Changelog",
                 "panels": [
