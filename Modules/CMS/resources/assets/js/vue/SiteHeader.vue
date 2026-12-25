@@ -56,10 +56,11 @@ const menus = computed(() => props.site.menus?.header || []);
                     {{ button.label }}
                 </a>
                 <a
-                    :href="site.authenticated ? (site.admin_url || '/admin') : (site.login_url || '/admin/login')"
+                    v-if="site.authenticated"
+                    :href="site.admin_url || '/admin'"
                     class="button-secondary hidden !min-h-10 !px-4 !py-2 text-xs whitespace-nowrap md:inline-flex xl:text-sm"
                     :class="site.header === 'colored' ? '!border-white/40 !text-white hover:!bg-white/10' : ''">
-                    {{ site.authenticated ? 'CMS Admin' : 'Login' }}
+                    CMS Admin
                 </a>
                 <details
                     v-if="site.locales?.length > 1"
