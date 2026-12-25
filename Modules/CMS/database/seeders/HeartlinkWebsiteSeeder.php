@@ -73,12 +73,36 @@ class HeartlinkWebsiteSeeder extends Seeder
             'contact_phone' => '+91-8988801222',
             'contact_email' => 'heartlinkcardiaccentre@gmail.com',
             'contact_address' => '8-1-523/262, Tolichowki Road, Sabza Colony, Brindavan Colony, Toli Chowki, Hyderabad, Telangana 500008, India',
+            'map_provider' => 'openstreetmap',
+            'location' => [
+                'latitude' => 17.3984,
+                'longitude' => 78.4148,
+                'address' => '8-1-523/262, Tolichowki Road, Toli Chowki, Hyderabad, Telangana 500008, India',
+            ],
+            'social_links' => [
+                ['label' => 'Facebook', 'url' => 'https://www.facebook.com/heartlinkcardiaccentre'],
+                ['label' => 'Instagram', 'url' => 'https://www.instagram.com/heartlinkcardiaccentre'],
+                ['label' => 'YouTube', 'url' => 'https://www.youtube.com/@heartlinkcardiaccentre'],
+            ],
         ])->save();
 
         // 3. Block Types Lookup
         $blockId = fn (string $name): int => BlockType::where('block_name', $name)->firstOrFail()->id;
 
         // 4. DB-Driven Collections (Each Collection row is a reusable CMS item)
+        $heroCol = Collection::updateOrCreate(
+            ['name' => 'Hero: Expert Cardiac Care'],
+            [
+                'block_type_id' => $blockId('hero'),
+                'title' => ['en' => 'Expert Cardiac Care You Can Trust'],
+                'description' => ['en' => 'Comprehensive interventional and non-interventional cardiology in Toli Chowki, Hyderabad. Personalized, evidence-based heart care for every patient.'],
+                'button_text' => ['en' => 'Book An Appointment'],
+                'url' => ['en' => 'tel:+918988801222'],
+                'order' => 1,
+                'is_active' => true,
+            ]
+        );
+
         $serviceIds = [];
         foreach ($data['services'] as $i => $svc) {
             $col = Collection::updateOrCreate(
@@ -192,8 +216,8 @@ class HeartlinkWebsiteSeeder extends Seeder
             ]
         );
 
-        // 6. Pages & DB Sections (Using Insure360 CMS Sections + Blocks)
-        $createPage = function (string $slug, string $title, bool $isFront, array $sections, string $metaDesc) {
+        // 6. Pages & DB Sections (Using CMS Sections + Blocks)
+        $createPage = function (string $slug, string $title, bool $isFront, array $sections, string $metaDesc, ?array $heroData = null) {
             $page = Page::updateOrCreate(
                 ['slug' => $slug],
                 [
@@ -215,6 +239,9 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'blocks' => [$sec['block']],
                 ]);
             }
+            if ($heroData !== null) {
+                $page->hero()->updateOrCreate([], $heroData);
+            }
             $page->seoMeta()->updateOrCreate([], [
                 'title' => ['en' => $title . ' | Heartlink Cardiac Centre'],
                 'description' => ['en' => $metaDesc],
@@ -223,22 +250,6 @@ class HeartlinkWebsiteSeeder extends Seeder
         };
 
         $createPage('home', 'Home', true, [
-            [
-                'title' => '',
-                'subtitle' => '',
-                'block' => [
-                    'schema_version' => 1,
-                    'block_type_id' => $blockId('hero'),
-                    'data_source' => 'manual',
-                    'items_per_row' => 1,
-                    'items' => [[
-                        'title' => 'Expert Cardiac Care You Can Trust',
-                        'description' => 'Comprehensive interventional and non-interventional cardiology in Toli Chowki, Hyderabad. Personalized, evidence-based heart care for every patient.',
-                        'button_text' => 'Book An Appointment',
-                        'button_url' => 'tel:+918988801222',
-                    ]],
-                ],
-            ],
             [
                 'title' => 'Our Medical Services',
                 'subtitle' => 'Specialized interventional and diagnostic heart care at Heartlink Cardiac Centre.',
@@ -295,7 +306,11 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'items' => [],
                 ],
             ],
-        ], 'Heartlink Cardiac Centre in Toli Chowki, Hyderabad offers advanced interventional cardiology, angioplasty, pacemaker implantation, and preventive heart care.');
+        ], 'Heartlink Cardiac Centre in Toli Chowki, Hyderabad offers advanced interventional cardiology, angioplasty, pacemaker implantation, and preventive heart care.', [
+            'type' => 'image',
+            'description_position' => 'right',
+            'collection_ids' => [(string) $heroCol->id],
+        ]);
 
         $createPage('about-us', 'About Us', false, [
             [
@@ -388,9 +403,21 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'data_source' => 'manual',
                     'items_per_row' => 3,
                     'items' => [
-                        ['title' => 'Phone', 'description' => '+91-8988801222', 'icon' => 'ri-phone-line'],
-                        ['title' => 'Email', 'description' => 'heartlinkcardiaccentre@gmail.com', 'icon' => 'ri-mail-line'],
-                        ['title' => 'Address', 'description' => '8-1-523/262, Tolichowki Road, Toli Chowki, Hyderabad, Telangana 500008', 'icon' => 'ri-map-pin-line'],
+                        ['title' => 'Phone', 'message' => '+91-8988801222', 'description' => '+91-8988801222', 'icon' => 'ri-phone-line'],
+                        ['title' => 'Email', 'message' => 'heartlinkcardiaccentre@gmail.com', 'description' => 'heartlinkcardiaccentre@gmail.com', 'icon' => 'ri-mail-line'],
+                        ['title' => 'Address', 'message' => '8-1-523/262, Tolichowki Road, Toli Chowki, Hyderabad, Telangana 500008', 'description' => '8-1-523/262, Tolichowki Road, Toli Chowki, Hyderabad, Telangana 500008', 'icon' => 'ri-map-pin-line'],
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Visit Our Clinic',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('custom.map'),
+                    'data_source' => 'manual',
+                    'items_per_row' => 1,
+                    'items' => [
+                        ['title' => 'Heartlink Cardiac Centre, Toli Chowki', 'message' => '8-1-523/262, Tolichowki Road, Sabza Colony, Toli Chowki, Hyderabad, Telangana 500008', 'url' => 'https://maps.google.com/?q=17.3984,78.4148', 'button_text' => 'Open in Google Maps'],
                     ],
                 ],
             ],
@@ -472,6 +499,24 @@ class HeartlinkWebsiteSeeder extends Seeder
                 'parent_id' => null,
                 'url' => ['en' => '/' . $svc['slug']],
                 'name' => ['en' => $svc['title']],
+                'is_active' => true,
+                'is_external' => false,
+            ]);
+        }
+
+        foreach ([
+            ['/about-us', 'About Us'],
+            ['/doctors', 'Doctors'],
+            ['/gallery', 'Gallery'],
+            ['/category/health', 'Blogs'],
+            ['/contact-us', 'Contact Us'],
+        ] as $i => [$url, $label]) {
+            Menu::create([
+                'type' => 'footer_secondary',
+                'order' => $i + 1,
+                'parent_id' => null,
+                'url' => ['en' => $url],
+                'name' => ['en' => $label],
                 'is_active' => true,
                 'is_external' => false,
             ]);

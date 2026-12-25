@@ -231,7 +231,7 @@
         "block_name": "services",
         "name": "Services",
         "component": "Services.vue",
-        "description": "Insurance service cards with icons, media and actions.",
+        "description": "Service cards with icons, media and actions.",
         "category": "cards_data",
         "selector_icon": "squares-2x2",
         "fields": ["title", "description", "message", "button_text", "url", "image", "icon"],

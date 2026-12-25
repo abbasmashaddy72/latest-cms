@@ -12,7 +12,7 @@ return [
         'debuggers' => 'Debuggers',
         'emails' => 'Emails',
         'firewall' => 'Firewall',
-        'insure360_masters' => 'Insure360 Masters',
+        'platform_masters' => 'Platform Masters',
         'masters' => 'Masters',
         'overview' => 'Overview',
         'support_center' => 'Support Center',

@@ -33,7 +33,7 @@ class WebsiteSettingsForm
     public static function groups(): array
     {
         return [
-            'website' => ['title', 'description', 'logo_url', 'favicon_url'],
+            'website' => ['title', 'description', 'logo_url', 'logo_sizing', 'logo_height', 'logo_width', 'favicon_url'],
             'contact' => [
                 'contact_email',
                 'contact_phone',
@@ -41,6 +41,7 @@ class WebsiteSettingsForm
                 'contact_url',
                 'social_links',
                 'social_url',
+                'map_provider',
                 'location',
                 'map_zoom',
                 'map_height',
@@ -71,7 +72,7 @@ class WebsiteSettingsForm
             'footer' => ['footer_type', 'show_footer', 'footer_message', 'reusable_footer_id'],
             'navigation' => ['mobile_navigation', 'mobile_items', 'mobile_labels'],
             'seo' => ['indexable', 'seo_keywords'],
-            'advanced' => ['enabled', 'show_plans', 'timezone'],
+            'advanced' => ['timezone'],
         ];
     }
 
@@ -200,6 +201,34 @@ class WebsiteSettingsForm
                     ->image()
                     ->storeFiles(false)
                     ->maxSize(10240),
+                'logo_sizing' => ToggleButtons::make($key)
+                    ->options([
+                        'width_auto' => 'Height (Width Auto)',
+                        'height_auto' => 'Width (Height Auto)',
+                    ])
+                    ->inline()
+                    ->live()
+                    ->default('width_auto'),
+                'logo_height' => TextInput::make($key)
+                    ->numeric()
+                    ->minValue(16)
+                    ->maxValue(200)
+                    ->suffix('px')
+                    ->visible(fn (Get $get): bool => ($get('logo_sizing') ?? 'width_auto') !== 'height_auto'),
+                'logo_width' => TextInput::make($key)
+                    ->numeric()
+                    ->minValue(32)
+                    ->maxValue(400)
+                    ->suffix('px')
+                    ->visible(fn (Get $get): bool => ($get('logo_sizing') ?? 'width_auto') === 'height_auto'),
+                'map_provider' => ToggleButtons::make($key)
+                    ->options([
+                        'openstreetmap' => 'OpenStreetMap',
+                        'google_maps' => 'Google Maps (Free)',
+                        'none' => 'Hide Map',
+                    ])
+                    ->inline()
+                    ->default('openstreetmap'),
                 'theme_preset' => ViewField::make($key)
                     ->view('cms::filament.forms.theme-gallery')
                     ->viewData(['themes' => ThemePresets::gallery()])

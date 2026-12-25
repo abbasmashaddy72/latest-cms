@@ -15,9 +15,9 @@ const t = useText();
                 {{ item.title }}
             </h3>
             <p
-                v-if="item.message"
+                v-if="item.message || item.description"
                 class="flex-1 leading-relaxed whitespace-pre-line text-slate-600 dark:text-slate-300">
-                {{ item.message }}
+                {{ item.message || item.description }}
             </p>
             <a
                 v-if="safeUrl(item.url) !== '#'"

@@ -24,9 +24,13 @@ class WebsiteSettings extends Settings
 
     public string $logo_url = '';
 
-    public string $favicon_url = '';
+    public ?int $logo_height = 40;
 
-    public bool $show_plans = false;
+    public ?int $logo_width = null;
+
+    public string $logo_sizing = 'width_auto';
+
+    public string $favicon_url = '';
 
     public bool $indexable = true;
 
@@ -100,6 +104,8 @@ class WebsiteSettings extends Settings
 
     public array $location = [];
 
+    public string $map_provider = 'openstreetmap';
+
     public int $map_zoom = 14;
 
     public int $map_height = 360;
@@ -142,6 +148,8 @@ class WebsiteSettings extends Settings
             'background_preset' => array_keys(BackgroundPresets::STYLES),
             'header_type' => ['clean', 'colored'],
             'footer_type' => ['regular', 'dual_tone'],
+            'logo_sizing' => ['width_auto', 'height_auto'],
+            'map_provider' => ['openstreetmap', 'google_maps', 'none'],
             'mode' => ['light', 'dark', 'system'],
             'theme_preset' => array_keys(ThemePresets::PRESETS),
             'body_font' => array_keys(FontEnum::options()),
@@ -168,6 +176,10 @@ class WebsiteSettings extends Settings
                 $definition->rules(['required', 'timezone']);
             } elseif (in_array($key, ['reusable_header_id', 'reusable_footer_id'], true)) {
                 $definition->rules(['nullable', 'integer', 'min:1']);
+            } elseif ($key === 'logo_height') {
+                $definition->rules(['nullable', 'integer', 'min:16', 'max:200']);
+            } elseif ($key === 'logo_width') {
+                $definition->rules(['nullable', 'integer', 'min:32', 'max:400']);
             } elseif ($property->getType()?->getName() === 'string') {
                 $definition->max(in_array($key, ['description', 'footer_message', 'contact_address'], true) ? 2000 : 2048);
             }
@@ -179,10 +191,17 @@ class WebsiteSettings extends Settings
 
     public function fill(array $values): static
     {
-        foreach (['reusable_header_id', 'reusable_footer_id'] as $key) {
+        foreach (['reusable_header_id', 'reusable_footer_id', 'logo_height', 'logo_width'] as $key) {
             if (array_key_exists($key, $values) && ($values[$key] === '' || $values[$key] === 0 || $values[$key] === '0')) {
                 $values[$key] = null;
             }
+        }
+
+        $sizing = $values['logo_sizing'] ?? $this->logo_sizing;
+        if ($sizing === 'height_auto') {
+            $values['logo_height'] = null;
+        } elseif ($sizing === 'width_auto') {
+            $values['logo_width'] = null;
         }
 
         foreach (['logo_url', 'favicon_url', 'background_image'] as $key) {

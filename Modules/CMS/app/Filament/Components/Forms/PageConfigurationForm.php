@@ -79,11 +79,15 @@ class PageConfigurationForm
                         DateTimePicker::make('publish_at')
                             ->label(__('cms::labels.publish_at'))
                             ->timezone(fn (): string => app(WebsiteSettings::class)->timezone)
+                            ->displayFormat(\Modules\Base\Support\LocalizedDateTimeFormats::dateTime())
+                            ->native(false)
                             ->helperText(fn (): string => __('cms::messages.dates_shown_in', ['value_1' => app(WebsiteSettings::class)->timezone]))
                             ->seconds(false),
                         DateTimePicker::make('unpublish_at')
                             ->label(__('cms::labels.unpublish_at'))
                             ->timezone(fn (): string => app(WebsiteSettings::class)->timezone)
+                            ->displayFormat(\Modules\Base\Support\LocalizedDateTimeFormats::dateTime())
+                            ->native(false)
                             ->helperText(fn (): string => __('cms::messages.dates_shown_in', ['value_1' => app(WebsiteSettings::class)->timezone]))
                             ->seconds(false)
                             ->after('publish_at'),

@@ -64,12 +64,12 @@
                             class="relative mx-auto h-full w-full max-w-xs overflow-hidden rounded-lg border border-current/10 shadow-lg"
                             :style="{backgroundColor: displayMode === 'dark' ? '#0f172acc' : '#ffffffdd', borderRadius: {{ \Illuminate\Support\Js::from($theme['radius']) }} + 'px'}">
                             <div class="flex h-7 items-center justify-between border-b border-current/10 px-3 text-[8px] font-semibold">
-                                <span class="flex items-center gap-1"><span class="inline-block h-2 w-2 rounded-sm" style="background-color:{{ $theme['primary'] }}"></span>Insure360</span>
+                                <span class="flex items-center gap-1"><span class="inline-block h-2 w-2 rounded-sm" style="background-color:{{ $theme['primary'] }}"></span>CMS</span>
                                 <span class="opacity-70">Home &nbsp; About &nbsp; Contact</span>
                             </div>
                             <div class="px-4 pt-4">
-                                <span class="text-[8px] font-bold tracking-widest uppercase" style="color:{{ $theme['primary'] }}">Insurance platform</span>
-                                <div class="mt-1 text-lg leading-tight font-bold">Better coverage.<br />Clearer decisions.</div>
+                                <span class="text-[8px] font-bold tracking-widest uppercase" style="color:{{ $theme['primary'] }}">CMS platform</span>
+                                <div class="mt-1 text-lg leading-tight font-bold">Better content.<br />Clearer design.</div>
                                 <div class="mt-1.5 h-1 w-3/4 rounded bg-current opacity-20"></div>
                                 <div class="mt-1 h-1 w-1/2 rounded bg-current opacity-15"></div>
                                 @php

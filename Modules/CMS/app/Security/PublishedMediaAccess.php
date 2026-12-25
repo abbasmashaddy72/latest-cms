@@ -15,7 +15,6 @@ use Modules\CMS\Models\ReusableSection;
 use Modules\CMS\Models\Section;
 use Modules\CMS\Models\SeoMeta;
 use Modules\CMS\Services\PublicCollectionMedia;
-use Modules\Tenant\Models\Tenant;
 
 class PublishedMediaAccess implements PublicMediaAccess
 {
@@ -27,7 +26,7 @@ class PublishedMediaAccess implements PublicMediaAccess
             'image/webp',
         ], true);
 
-        if ($owner instanceof SettingAsset || $owner instanceof Tenant) {
+        if ($owner instanceof SettingAsset) {
             return $image && in_array($collection, [
                 'light_logo',
                 'dark_logo',

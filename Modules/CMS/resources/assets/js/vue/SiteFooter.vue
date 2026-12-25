@@ -1,8 +1,20 @@
 <script setup>
+import { computed } from 'vue';
 import { useText, safeUrl } from '../composables/website.js';
 import MapView from './MapView.vue';
 const props = defineProps({ site: Object });
 const t = useText();
+const logoStyle = computed(() => {
+    const s = props.site.settings || {};
+    if (s.logo_sizing === 'height_auto') {
+        return { width: `${s.logo_width || 160}px`, height: 'auto' };
+    }
+
+    return { height: `${s.logo_height || 40}px`, width: 'auto' };
+});
+const primaryFooter = computed(() => props.site.menus?.footer_primary || props.site.menus?.footer || []);
+const secondaryFooter = computed(() => props.site.menus?.footer_secondary || []);
+const showMap = computed(() => props.site.settings?.map_provider !== 'none' && props.site.contact?.location?.latitude != null);
 </script>
 <template>
     <footer
@@ -27,8 +39,18 @@ const t = useText();
             </div>
         </div>
         <div class="site-container grid gap-10 py-16 md:grid-cols-12">
-            <div class="md:col-span-5">
-                <h2 class="font-heading text-2xl font-bold text-white">{{ site.title }}</h2>
+            <div :class="showMap ? 'md:col-span-4' : 'md:col-span-6'">
+                <img
+                    v-if="site.logo"
+                    :src="site.logo"
+                    :alt="site.title"
+                    :style="logoStyle"
+                    class="mb-4 object-contain" />
+                <h2
+                    v-else
+                    class="font-heading text-2xl font-bold text-white">
+                    {{ site.title }}
+                </h2>
                 <p class="mt-5 max-w-md leading-relaxed text-slate-400">{{ site.description }}</p>
                 <p
                     v-if="site.footer === 'regular' && site.settings?.footer_message"
@@ -75,10 +97,36 @@ const t = useText();
                 </div>
             </div>
             <nav
-                class="grid content-start gap-3 text-sm md:col-span-3"
+                v-if="primaryFooter.length"
+                class="grid content-start gap-3 text-sm"
+                :class="secondaryFooter.length ? (showMap ? 'md:col-span-2' : 'md:col-span-3') : (showMap ? 'md:col-span-4' : 'md:col-span-6')"
                 :aria-label="t('footer_navigation')">
                 <template
-                    v-for="(item, index) in site.menus?.footer || []"
+                    v-for="(item, index) in primaryFooter"
+                    :key="index">
+                    <a
+                        :href="safeUrl(item.url)"
+                        :target="item.external ? '_blank' : undefined"
+                        :rel="item.external ? 'noopener noreferrer' : undefined"
+                        class="font-medium text-white hover:underline">
+                        {{ item.label }}
+                    </a>
+                    <a
+                        v-for="(child, j) in item.children || []"
+                        :key="j"
+                        :href="safeUrl(child.url)"
+                        class="ps-3 text-slate-400">
+                        {{ child.label }}
+                    </a>
+                </template>
+            </nav>
+            <nav
+                v-if="secondaryFooter.length"
+                class="grid content-start gap-3 text-sm"
+                :class="showMap ? 'md:col-span-2' : 'md:col-span-3'"
+                aria-label="Secondary footer navigation">
+                <template
+                    v-for="(item, index) in secondaryFooter"
                     :key="index">
                     <a
                         :href="safeUrl(item.url)"
@@ -97,11 +145,12 @@ const t = useText();
                 </template>
             </nav>
             <div
-                v-if="site.contact?.location?.latitude != null"
+                v-if="showMap"
                 class="md:col-span-4">
                 <h3 class="mb-4 font-semibold text-white">{{ t('our_location') }}</h3>
                 <MapView
                     :location="site.contact.location"
+                    :provider="site.settings?.map_provider || 'openstreetmap'"
                     :height="220"
                     :zoom="site.settings?.map_zoom" />
             </div>
@@ -109,7 +158,6 @@ const t = useText();
         <div class="border-t border-white/10">
             <div class="site-container flex flex-wrap justify-between gap-3 py-6 text-xs text-slate-400">
                 <span>© {{ new Date().getFullYear() }} {{ site.title }}. {{ t('rights_reserved') }}</span>
-                <span>{{ t('insurance_notice') }}</span>
             </div>
         </div>
     </footer>

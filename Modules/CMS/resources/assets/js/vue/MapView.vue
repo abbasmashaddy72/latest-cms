@@ -5,6 +5,7 @@ import '../../../../../Filament/resources/assets/leaflet/leaflet.css';
 const props = defineProps({
     location: Object,
     embedUrl: String,
+    provider: { type: String, default: 'openstreetmap' },
     height: { type: Number, default: 360 },
     zoom: { type: Number, default: 14 },
 });
@@ -21,6 +22,14 @@ const validLocation = computed(
         Math.abs(Number(props.location.latitude)) <= 90 &&
         Math.abs(Number(props.location.longitude)) <= 180,
 );
+const googleEmbedUrl = computed(() => {
+    if (props.provider !== 'google_maps' || !validLocation.value) return null;
+    const lat = Number(props.location.latitude);
+    const lng = Number(props.location.longitude);
+    const z = Math.max(1, Math.min(19, props.zoom || 14));
+
+    return `https://maps.google.com/maps?q=${lat},${lng}&z=${z}&output=embed`;
+});
 let map,
     generation = 0;
 async function draw() {
@@ -88,8 +97,16 @@ const validEmbed = (value) => {
         class="relative overflow-hidden rounded-[var(--radius)] bg-slate-200 text-slate-900"
         :style="{ minHeight: `${Math.max(200, Math.min(700, height))}px` }"
         data-map-view>
+        <iframe
+            v-if="googleEmbedUrl"
+            :src="googleEmbedUrl"
+            :title="t('our_location')"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="w-full border-0"
+            :style="{ height: `${Math.max(200, Math.min(700, height))}px` }"></iframe>
         <div
-            v-if="validLocation"
+            v-else-if="validLocation"
             ref="root"
             class="w-full"
             :style="{ height: `${Math.max(200, Math.min(700, height))}px` }"

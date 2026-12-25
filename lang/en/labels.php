@@ -81,7 +81,7 @@ return [
         'central' => 'Central Login',
         'cms' => 'CMS Login',
         'customer' => 'Customer Login',
-        'insurance_panel' => 'Sign in to :app Insurance Panel',
+        'cms_panel' => 'Sign in to :app CMS Panel',
         'sub_agent' => 'Sub-Agent Login',
         'tenant' => 'Admin Login',
     ],

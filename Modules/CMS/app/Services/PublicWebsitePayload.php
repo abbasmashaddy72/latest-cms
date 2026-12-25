@@ -112,6 +112,16 @@ class PublicWebsitePayload
                     ->map(fn (Menu $m): array => $this->menu($m))
                     ->values()
                     ->all(),
+                'footer_primary' => $menus
+                    ->filter(fn (Menu $m): bool => $m->type->value === 'footer_primary')
+                    ->map(fn (Menu $m): array => $this->menu($m))
+                    ->values()
+                    ->all(),
+                'footer_secondary' => $menus
+                    ->filter(fn (Menu $m): bool => $m->type->value === 'footer_secondary')
+                    ->map(fn (Menu $m): array => $this->menu($m))
+                    ->values()
+                    ->all(),
                 'mobile' => $menus
                     ->filter(fn (Menu $m): bool => $m->type->value === 'header')
                     ->map(fn (Menu $m): array => $this->menu($m))

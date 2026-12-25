@@ -13,8 +13,10 @@ const t = useText();
             class="surface overflow-hidden p-5 md:p-7">
             <h3 class="font-heading mb-4 text-xl font-bold">{{ item.title || t('our_location') }}</h3>
             <MapView
+                v-if="context.site.settings?.map_provider !== 'none'"
                 :location="item.map ? undefined : context.site.contact?.location"
                 :embed-url="item.map"
+                :provider="context.site.settings?.map_provider || 'openstreetmap'"
                 :height="context.site.settings?.map_height"
                 :zoom="context.site.settings?.map_zoom" />
             <p

@@ -6,6 +6,14 @@ const props = defineProps({ site: Object, dark: Boolean, menuOpen: Boolean });
 defineEmits(['toggle-menu', 'toggle-mode']);
 const t = useText();
 const menus = computed(() => props.site.menus?.header || []);
+const logoStyle = computed(() => {
+    const s = props.site.settings || {};
+    if (s.logo_sizing === 'height_auto') {
+        return { width: `${s.logo_width || 160}px`, height: 'auto' };
+    }
+
+    return { height: `${s.logo_height || 40}px`, width: 'auto' };
+});
 </script>
 <template>
     <header
@@ -28,7 +36,8 @@ const menus = computed(() => props.site.menus?.header || []);
                     v-if="site.logo"
                     :src="site.logo"
                     :alt="site.title"
-                    class="max-h-11 max-w-[10rem] object-contain" />
+                    :style="logoStyle"
+                    class="object-contain" />
                 <span
                     v-else
                     class="brand-badge flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
@@ -36,7 +45,7 @@ const menus = computed(() => props.site.menus?.header || []);
                         class="ri-shield-check-line"
                         aria-hidden="true"></i>
                 </span>
-                <span>{{ site.title }}</span>
+                <span v-if="!site.logo">{{ site.title }}</span>
             </a>
             <nav
                 class="site-nav hidden items-center gap-1 lg:flex xl:gap-2"

@@ -26,6 +26,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        date_default_timezone_set((string) config('app.timezone', 'UTC'));
+        config([
+            'platform.localization.date_format' => config('platform.localization.date_format') ?: 'd M Y',
+            'platform.localization.date_time_format' => config('platform.localization.date_time_format') ?: 'd M Y h:i A',
+            'platform.localization.time_format' => config('platform.localization.time_format') ?: 'h:i A',
+        ]);
     }
 }

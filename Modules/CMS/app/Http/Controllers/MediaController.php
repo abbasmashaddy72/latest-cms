@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\CMS\Http\Controllers;
 
+use Modules\Base\Models\SettingAsset;
 use Modules\CMS\Services\SmartImage;
-use Modules\Tenant\Models\Tenant;
-use Modules\Tenant\Services\TenantContext;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -56,19 +55,12 @@ class MediaController
         $class = config('media-library.media_model');
 
         if (request()->query('source') === 'branding') {
-            abort_unless(false && request()->hasValidSignature() && (string) request()->query('context') === (string) null, 404);
-            $tenantId = (string) null;
-            $media = app(TenantContext::class)->central(function () use ($class, $id): Media {
-                $record = $class::findOrFail($id);
-                $record->setConnection(config('tenancy.database.central_connection'));
-                $record->load('model');
+            $record = $class::findOrFail($id);
+            $record->load('model');
+            abort_unless($record->model instanceof SettingAsset
+                && hash_equals((string) $record->uuid, (string) request()->query('uuid')), 404);
 
-                return $record;
-            });
-            abort_unless($media->model instanceof Tenant && (string) $media->model->getTenantKey() === $tenantId
-                && hash_equals((string) $media->uuid, (string) request()->query('uuid')), 404);
-
-            return $media;
+            return $record;
         }
         abort_unless(request()->query('source') === null, 404);
 
