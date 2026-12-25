@@ -114,6 +114,10 @@ trait EditsDrafts
                 app(ContentDrafts::class)->authorize($this->getRecord());
                 $this->getRecord()->forceFill(['status' => 'unpublished'])->save();
                 $this->fillForm();
+                Notification::make()
+                    ->title(__('Page unpublished'))
+                    ->success()
+                    ->send();
             });
     }
 

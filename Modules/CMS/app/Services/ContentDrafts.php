@@ -58,7 +58,7 @@ class ContentDrafts
     {
         $creating = ! $content->exists;
         $this->authorize($content, $creating ? 'create' : 'update');
-        $state = app(DraftMedia::class)->stage($state);
+        $state = $this->normalizeVisualControls(app(DraftMedia::class)->stage($state));
         $this->validateState($state);
 
         return $content->getConnection()->transaction(function () use ($content, $state, $revision, $locale, $creating): Model {
@@ -132,7 +132,11 @@ class ContentDrafts
             foreach (['seoMeta', ...($record instanceof Page ? ['hero'] : [])] as $relation) {
                 $data = $state[$relation] ?? [];
 
-                if ($data === [] || ! array_filter($data, fn ($value) => $value !== null && $value !== '')) {
+                if ($data === [] || ! array_filter($data, fn ($value) => $value !== null && $value !== '' && $value !== [])) {
+                    continue;
+                }
+
+                if ($relation === 'hero' && empty($data['collection_ids'])) {
                     continue;
                 }
 
@@ -157,21 +161,7 @@ class ContentDrafts
         $this->authorize($record, $record->exists ? 'update' : 'create');
         $state = $this->translate($record, app(DraftMedia::class)->stage($state), $record->exists ? $this->state($record) : [], $locale);
 
-        // Livewire repeater fields may not have emitted slider values when a preview opens.
-        // Normalize a copy for preview; persisted drafts still use strict validation.
-        foreach ($state['sections'] ?? [] as $sectionKey => $section) {
-            $state['sections'][$sectionKey]['appearance'] = VisualControls::forPreview((array) ($section['appearance'] ?? []));
-
-            foreach ($section['blocks'] ?? [] as $blockKey => $block) {
-                $state['sections'][$sectionKey]['blocks'][$blockKey]['appearance'] = VisualControls::forPreview((array) ($block['appearance'] ?? []));
-
-                foreach (['items_per_row', 'limit'] as $field) {
-                    if (array_key_exists($field, $block) && ! is_numeric($block[$field])) {
-                        unset($state['sections'][$sectionKey]['blocks'][$blockKey][$field]);
-                    }
-                }
-            }
-        }
+        $state = $this->normalizeVisualControls($state);
         $this->validateState($state);
         $copy = clone $record;
         $copy->fill(array_intersect_key($state, array_flip($copy->getFillable())));
@@ -202,6 +192,25 @@ class ContentDrafts
         }
 
         return $copy;
+    }
+
+    private function normalizeVisualControls(array $state): array
+    {
+        foreach ($state['sections'] ?? [] as $sectionKey => $section) {
+            $state['sections'][$sectionKey]['appearance'] = VisualControls::forPreview((array) ($section['appearance'] ?? []));
+
+            foreach ($section['blocks'] ?? [] as $blockKey => $block) {
+                $state['sections'][$sectionKey]['blocks'][$blockKey]['appearance'] = VisualControls::forPreview((array) ($block['appearance'] ?? []));
+
+                foreach (['items_per_row', 'limit'] as $field) {
+                    if (array_key_exists($field, $block) && ! is_numeric($block[$field])) {
+                        unset($state['sections'][$sectionKey]['blocks'][$blockKey][$field]);
+                    }
+                }
+            }
+        }
+
+        return $state;
     }
 
     public function validateState(array $state): void

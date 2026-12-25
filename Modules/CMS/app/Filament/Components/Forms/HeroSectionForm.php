@@ -32,7 +32,7 @@ class HeroSectionForm
                             ->searchable(false)
                             ->default('image')
                             ->reactive()
-                            ->required(),
+                            ->required(fn (Get $get): bool => filled($get('collection_ids'))),
                         TextInput::make('video_url')
                             ->label(__('cms::labels.video_url'))
                             ->maxLength(2048)
@@ -57,7 +57,8 @@ class HeroSectionForm
                             ->options(fn (): array => Collection::where('is_active', true)->pluck('name', 'id')->all())
                             ->multiple()
                             ->maxItems(5)
-                            ->required(),
+                            ->live()
+                            ->nullable(),
                     ]),
             ])->columnSpanFull();
     }
