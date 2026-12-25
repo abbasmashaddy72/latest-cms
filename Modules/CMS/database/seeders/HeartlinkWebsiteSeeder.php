@@ -165,7 +165,7 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'description' => ['en' => $svc['excerpt']],
                     'button_text' => ['en' => 'View More'],
                     'url' => ['en' => '/' . $svc['slug']],
-                    'icon' => 'ri-heart-pulse-line',
+                    'icon' => null,
                     'order' => $i + 1,
                     'is_active' => true,
                 ]
@@ -196,7 +196,7 @@ class HeartlinkWebsiteSeeder extends Seeder
             $col = Collection::updateOrCreate(
                 ['name' => 'Doctor: ' . $name],
                 [
-                    'block_type_id' => $blockId('card.icon'),
+                    'block_type_id' => $blockId('card.left'),
                     'title' => ['en' => $name],
                     'message' => ['en' => $role],
                     'description' => ['en' => $bio],
@@ -325,7 +325,7 @@ class HeartlinkWebsiteSeeder extends Seeder
                 'subtitle' => 'Trusted cardiology expertise combining precision with compassionate care.',
                 'block' => [
                     'schema_version' => 1,
-                    'block_type_id' => $blockId('card.icon'),
+                    'block_type_id' => $blockId('card.left'),
                     'data_source' => 'collection',
                     'collection_ids' => $doctorIds,
                     'items_per_row' => 2,
@@ -415,7 +415,7 @@ class HeartlinkWebsiteSeeder extends Seeder
                 'subtitle' => 'Experienced interventional and clinical cardiologists in Hyderabad.',
                 'block' => [
                     'schema_version' => 1,
-                    'block_type_id' => $blockId('card.icon'),
+                    'block_type_id' => $blockId('card.left'),
                     'data_source' => 'collection',
                     'collection_ids' => $doctorIds,
                     'items_per_row' => 2,

@@ -17,7 +17,9 @@ defineProps({ block: { type: Object, required: true } });
                 loading="lazy"
                 class="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
             <div class="p-7">
-                <BlockIcon :icon="item.icon || block.icon" />
+                <BlockIcon
+                    v-if="!item.image"
+                    :icon="item.icon || block.icon" />
                 <CardContent :item="item" />
             </div>
         </article>

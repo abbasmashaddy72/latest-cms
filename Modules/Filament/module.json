@@ -175,7 +175,11 @@
                         "page"
                     ],
                     "underscored": []
-                }
+                },
+                "contexts": [
+                    "central",
+                    "tenant"
+                ]
             },
             {
                 "key": "filament_central_changelog",
