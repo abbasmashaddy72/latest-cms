@@ -19,7 +19,6 @@ use Modules\CMS\Models\Page;
 use Modules\CMS\Models\Post;
 use Modules\CMS\Services\DraftMedia;
 use Modules\CMS\Settings\WebsiteSettings;
-use Modules\Filament\Settings\GeneralSettings;
 use Modules\Filament\Settings\LocalizationSettings;
 use Modules\IAM\Models\CentralUser;
 use Modules\IAM\Models\Role;
@@ -73,10 +72,6 @@ class HeartlinkWebsiteSeeder extends Seeder
                 ->toMediaCollection($collection, PrivateStorage::disk());
         };
 
-        app(GeneralSettings::class)->fill([
-            'company_display_name' => 'Heartlink Cardiac Centre',
-        ])->save();
-
         app(LocalizationSettings::class)->fill([
             'timezone' => 'Asia/Kolkata',
         ])->save();
@@ -92,6 +87,12 @@ class HeartlinkWebsiteSeeder extends Seeder
             Storage::disk(PrivateStorage::disk())->put($logoPath, file_get_contents($assetsDir . '/HLCC Logo.png'));
             $logoUrl = $logoPath;
         }
+        $darkLogoUrl = null;
+        if (is_file($assetsDir . '/HLCC W Logo.png')) {
+            $darkLogoPath = $draftMedia->prefix() . '/hlcc-w-logo.png';
+            Storage::disk(PrivateStorage::disk())->put($darkLogoPath, file_get_contents($assetsDir . '/HLCC W Logo.png'));
+            $darkLogoUrl = $darkLogoPath;
+        }
 
         $settings = app(WebsiteSettings::class);
         $settings->fill([
@@ -99,6 +100,7 @@ class HeartlinkWebsiteSeeder extends Seeder
             'title' => 'Heartlink Cardiac Centre',
             'description' => 'Expert Cardiac Care You Can Trust — Interventional and non-interventional cardiology in Toli Chowki, Hyderabad.',
             'logo_url' => $logoUrl,
+            'dark_logo_url' => $darkLogoUrl,
             'logo_sizing' => 'height_auto',
             'logo_height' => 44,
             'primary_color' => '#18256E',

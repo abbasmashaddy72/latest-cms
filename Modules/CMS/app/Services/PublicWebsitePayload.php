@@ -48,6 +48,7 @@ class PublicWebsitePayload
             'reference' => request()->routeIs('cms.reference'),
             'description' => $settings->description,
             'logo' => app(DraftMedia::class)->url($settings->logo_url, $preview) ?: $this->mediaUrl($logo),
+            'dark_logo' => app(DraftMedia::class)->url($settings->dark_logo_url, $preview) ?: $this->mediaUrl($branding?->getFirstMedia('dark_logo')),
             'favicon' => app(DraftMedia::class)->url($settings->favicon_url, $preview) ?: $this->mediaUrl($branding?->getFirstMedia('favicon')),
             'home' => route('welcome'),
             'authenticated' => auth('web')->check(),
@@ -78,7 +79,7 @@ class PublicWebsitePayload
             'settings' => array_diff_key(array_replace($settings->toArray(), collect(VisualControls::RANGES)
                 ->filter(fn ($range, $key) => property_exists($settings, $key))
                 ->map(fn ($range, $key) => VisualControls::value($key, $settings->$key))
-                ->all()), array_flip(['logo_url', 'favicon_url', 'background_image'])),
+                ->all()), array_flip(['logo_url', 'dark_logo_url', 'favicon_url', 'background_image'])),
             'reusable_header' => $this->reusable($settings->reusable_header_id),
             'reusable_footer' => $this->reusable($settings->reusable_footer_id),
             'background_image_url' => app(DraftMedia::class)->url($settings->background_image, $preview),

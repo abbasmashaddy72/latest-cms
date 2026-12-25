@@ -21,7 +21,7 @@ const logoStyle = computed(() => {
         class="site-header-shell z-40 border-b border-slate-200/70 dark:border-slate-800"
         :class="[
             site.settings?.sticky_header ? 'sticky top-0' : 'relative',
-            site.header === 'colored' ? 'bg-[var(--brand)] text-[var(--brand-contrast)]' : 'surface rounded-none',
+            site.header === 'colored' ? 'site-header--colored bg-[var(--brand)] text-[var(--brand-contrast)]' : 'surface rounded-none',
         ]">
         <div
             v-if="site.header === 'colored'"
@@ -33,8 +33,8 @@ const logoStyle = computed(() => {
                 :href="safeUrl(site.home)"
                 class="brand-lockup font-heading flex shrink-0 items-center gap-2.5 text-lg font-bold whitespace-nowrap xl:text-xl">
                 <img
-                    v-if="site.logo"
-                    :src="site.logo"
+                    v-if="site.logo || site.dark_logo"
+                    :src="dark || site.header === 'colored' ? (site.dark_logo || site.logo) : (site.logo || site.dark_logo)"
                     :alt="site.title"
                     :style="logoStyle"
                     class="object-contain" />
@@ -45,7 +45,7 @@ const logoStyle = computed(() => {
                         class="ri-shield-check-line"
                         aria-hidden="true"></i>
                 </span>
-                <span v-if="!site.logo">{{ site.title }}</span>
+                <span v-if="!site.logo && !site.dark_logo">{{ site.title }}</span>
             </a>
             <nav
                 class="site-nav hidden items-center gap-1 lg:flex xl:gap-2"

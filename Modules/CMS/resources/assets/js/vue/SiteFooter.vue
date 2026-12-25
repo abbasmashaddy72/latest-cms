@@ -41,8 +41,8 @@ const showMap = computed(() => props.site.settings?.map_provider !== 'none' && p
         <div class="site-container grid gap-10 py-16 md:grid-cols-12">
             <div :class="showMap ? 'md:col-span-4' : 'md:col-span-6'">
                 <img
-                    v-if="site.logo"
-                    :src="site.logo"
+                    v-if="site.dark_logo || site.logo"
+                    :src="site.dark_logo || site.logo"
                     :alt="site.title"
                     :style="logoStyle"
                     class="mb-4 object-contain" />

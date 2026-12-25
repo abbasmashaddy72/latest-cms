@@ -133,7 +133,15 @@ class FilamentServiceProvider extends ModuleServiceProvider
                 $brandName = config('app.name');
                 try {
                     $themeKey = app(ThemeSettings::class)->theme_key ?: 'professional_blue';
-                    $brandName = app(GeneralSettings::class)->company_display_name ?: $brandName;
+                    $brandName = app(\Modules\CMS\Settings\WebsiteSettings::class)->title ?: $brandName;
+                    $brandingSettings = app(BrandingSettings::class);
+                    app(\Modules\Filament\Panel\PanelMedia::class)->configure(
+                        $panel,
+                        SettingAsset::branding(true),
+                        $brandingSettings->logo_height,
+                        $brandingSettings->logo_width,
+                        $brandingSettings->logo_sizing,
+                    );
                 } catch (\Throwable) {
                 }
                 $theme = app(ThemeService::class)->resolve($themeKey);
@@ -209,7 +217,6 @@ class FilamentServiceProvider extends ModuleServiceProvider
         $factory = app(SettingsFieldFactory::class);
 
         foreach ([
-            'General' => ['label' => 'General', 'icon' => 'heroicon-o-cog-6-tooth', 'class' => GeneralSettings::class],
             'Branding' => ['label' => 'Branding', 'icon' => 'heroicon-o-building-office-2', 'class' => BrandingSettings::class],
             'Theme' => ['label' => 'Color Palette', 'icon' => 'heroicon-o-paint-brush', 'class' => ThemeSettings::class],
             'Localization' => ['label' => 'Localization', 'icon' => 'heroicon-o-language', 'class' => LocalizationSettings::class],

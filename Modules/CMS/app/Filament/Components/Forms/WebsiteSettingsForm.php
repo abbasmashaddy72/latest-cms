@@ -33,7 +33,7 @@ class WebsiteSettingsForm
     public static function groups(): array
     {
         return [
-            'website' => ['title', 'description', 'logo_url', 'logo_sizing', 'logo_height', 'logo_width', 'favicon_url'],
+            'website' => ['title', 'description', 'logo_url', 'dark_logo_url', 'logo_sizing', 'logo_height', 'logo_width', 'favicon_url'],
             'contact' => [
                 'contact_email',
                 'contact_phone',
@@ -72,7 +72,6 @@ class WebsiteSettingsForm
             'footer' => ['footer_type', 'show_footer', 'footer_message', 'reusable_footer_id'],
             'navigation' => ['mobile_navigation', 'mobile_items', 'mobile_labels'],
             'seo' => ['indexable', 'seo_keywords'],
-            'advanced' => ['timezone'],
         ];
     }
 
@@ -197,7 +196,7 @@ class WebsiteSettingsForm
                     ->storeFiles(false)
                     ->maxSize(10240)
                     ->visible(fn (Get $get): bool => $get('background_type') === 'image'),
-                'logo_url', 'favicon_url' => DraftUpload::make($key)
+                'logo_url', 'dark_logo_url', 'favicon_url' => DraftUpload::make($key)
                     ->image()
                     ->storeFiles(false)
                     ->maxSize(10240),

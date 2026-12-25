@@ -253,6 +253,7 @@ return [
         'cosmos' => 'Cosmos',
         'created' => 'Created',
         'dark' => 'Dark',
+        'dark_logo_url' => 'Website logo (Dark mode)',
         'data_source' => 'Data source',
         'database' => 'Database',
         'date' => 'Date',

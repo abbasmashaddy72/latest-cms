@@ -24,6 +24,8 @@ class WebsiteSettings extends Settings
 
     public string $logo_url = '';
 
+    public string $dark_logo_url = '';
+
     public ?int $logo_height = 40;
 
     public ?int $logo_width = null;
