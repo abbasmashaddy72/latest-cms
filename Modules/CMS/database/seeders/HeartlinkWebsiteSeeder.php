@@ -451,7 +451,7 @@ class HeartlinkWebsiteSeeder extends Seeder
             ['/services', 'Services', 'ri-heart-pulse-line'],
             ['/doctors', 'Doctors', 'ri-stethoscope-line'],
             ['/gallery', 'Gallery', 'ri-image-line'],
-            ['/category/cardiology', 'Blogs', 'ri-article-line'],
+            ['/category/health', 'Blogs', 'ri-article-line'],
             ['/contact-us', 'Contact Us', 'ri-mail-line'],
         ] as $i => [$url, $label, $icon]) {
             Menu::create([
