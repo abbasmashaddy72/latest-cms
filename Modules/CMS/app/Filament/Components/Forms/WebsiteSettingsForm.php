@@ -165,8 +165,9 @@ class WebsiteSettingsForm
             }
             $field = match ($key) {
                 'reusable_header_id', 'reusable_footer_id' => Select::make($key)
-                    ->options(fn () => [0 => __('None (Default)')] + ReusableSection::published()->pluck('title', 'id')->all())
-                    ->default(0),
+                    ->options(fn () => ReusableSection::published()->pluck('title', 'id')->all())
+                    ->nullable()
+                    ->placeholder(__('None (Default)')),
                 'location' => OpenStreetMapPicker::make($key)->height(380),
                 'background_type' => Select::make($key)
                     ->options([

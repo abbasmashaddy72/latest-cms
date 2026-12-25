@@ -394,9 +394,9 @@ class PublicWebsitePayload
             ->all();
     }
 
-    private function reusable(int $id): array
+    private function reusable(?int $id): array
     {
-        if ($id <= 0) {
+        if (! $id || $id <= 0) {
             return [];
         }
         $content = ReusableSection::published()->find($id);

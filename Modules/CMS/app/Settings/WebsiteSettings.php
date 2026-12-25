@@ -124,9 +124,9 @@ class WebsiteSettings extends Settings
 
     public string $seo_keywords = '';
 
-    public int $reusable_header_id = 0;
+    public ?int $reusable_header_id = null;
 
-    public int $reusable_footer_id = 0;
+    public ?int $reusable_footer_id = null;
 
     public static function group(): string
     {
@@ -167,7 +167,7 @@ class WebsiteSettings extends Settings
             } elseif ($key === 'timezone') {
                 $definition->rules(['required', 'timezone']);
             } elseif (in_array($key, ['reusable_header_id', 'reusable_footer_id'], true)) {
-                $definition->min(0);
+                $definition->rules(['nullable', 'integer', 'min:1']);
             } elseif ($property->getType()?->getName() === 'string') {
                 $definition->max(in_array($key, ['description', 'footer_message', 'contact_address'], true) ? 2000 : 2048);
             }
@@ -180,8 +180,8 @@ class WebsiteSettings extends Settings
     public function fill(array $values): static
     {
         foreach (['reusable_header_id', 'reusable_footer_id'] as $key) {
-            if (array_key_exists($key, $values) && $values[$key] === null) {
-                $values[$key] = 0;
+            if (array_key_exists($key, $values) && ($values[$key] === '' || $values[$key] === 0 || $values[$key] === '0')) {
+                $values[$key] = null;
             }
         }
 
