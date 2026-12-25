@@ -169,6 +169,7 @@
                     "central",
                     "cms"
                 ],
+                "registry": false,
                 "permissions": {
                     "identifier": "PlatformSettings",
                     "prefixes": [
