@@ -20,40 +20,46 @@ const menus = computed(() => props.site.menus?.header || []);
             class="border-b border-white/15 px-6 py-2 text-center text-xs tracking-wide">
             {{ site.description }}
         </div>
-        <div class="site-container flex min-h-20 items-center justify-between gap-5">
+        <div class="site-container flex min-h-20 items-center justify-between gap-4">
             <a
                 :href="safeUrl(site.home)"
-                class="brand-lockup font-heading flex min-w-0 items-center gap-3 text-xl font-bold">
+                class="brand-lockup font-heading flex shrink-0 items-center gap-2.5 text-lg font-bold whitespace-nowrap xl:text-xl">
                 <img
                     v-if="site.logo"
                     :src="site.logo"
                     :alt="site.title"
-                    class="max-h-12 max-w-[10rem] object-contain" />
+                    class="max-h-11 max-w-[10rem] object-contain" />
                 <span
                     v-else
-                    class="brand-badge flex size-11 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
+                    class="brand-badge flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
                     <i
                         class="ri-shield-check-line"
                         aria-hidden="true"></i>
                 </span>
-                <span class="truncate">{{ site.title }}</span>
+                <span>{{ site.title }}</span>
             </a>
             <nav
-                class="site-nav hidden items-center gap-3 lg:flex"
+                class="site-nav hidden items-center gap-1 lg:flex xl:gap-2"
                 :aria-label="t('main_navigation')">
                 <NavigationLink
                     v-for="(item, index) in menus"
                     :key="index"
                     :item="item" />
             </nav>
-            <div class="flex items-center gap-2">
+            <div class="flex shrink-0 items-center gap-2">
                 <a
                     v-for="(button, index) in site.settings?.header_buttons || []"
                     :key="index"
                     :href="safeUrl(button.url)"
-                    class="button-primary button-elevated hidden text-sm md:inline-flex"
+                    class="button-primary hidden !min-h-10 !px-4 !py-2 text-xs whitespace-nowrap md:inline-flex xl:text-sm"
                     :class="site.header === 'colored' ? '!bg-white !text-slate-900' : ''">
                     {{ button.label }}
+                </a>
+                <a
+                    :href="site.authenticated ? (site.admin_url || '/admin') : (site.login_url || '/admin/login')"
+                    class="button-secondary hidden !min-h-10 !px-4 !py-2 text-xs whitespace-nowrap md:inline-flex xl:text-sm"
+                    :class="site.header === 'colored' ? '!border-white/40 !text-white hover:!bg-white/10' : ''">
+                    {{ site.authenticated ? 'CMS Admin' : 'Login' }}
                 </a>
                 <details
                     v-if="site.locales?.length > 1"

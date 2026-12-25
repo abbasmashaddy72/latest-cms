@@ -50,6 +50,9 @@ class PublicWebsitePayload
             'logo' => app(DraftMedia::class)->url($settings->logo_url, $preview) ?: $this->mediaUrl($logo),
             'favicon' => app(DraftMedia::class)->url($settings->favicon_url, $preview) ?: $this->mediaUrl($branding?->getFirstMedia('favicon')),
             'home' => route('welcome'),
+            'authenticated' => auth('web')->check(),
+            'admin_url' => '/admin',
+            'login_url' => '/admin/login',
             'locale' => app()->getLocale(),
             'locales' => collect(config('laravellocalization.supportedLocales', []))
                 ->map(fn (array $item, string $code): array => [

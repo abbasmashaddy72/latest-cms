@@ -12,11 +12,11 @@ const t = useText();
     </h3>
     <div
         v-if="item.html"
-        class="content-body prose mt-4 max-w-none text-sm text-slate-600 dark:text-slate-300 dark:prose-invert"
+        class="content-body prose mt-4 max-w-none text-sm text-slate-700 dark:text-slate-300 dark:prose-invert"
         v-html="item.html"></div>
     <p
         v-if="item.message"
-        class="content-body mt-4 text-sm leading-relaxed whitespace-pre-line text-slate-600 dark:text-slate-300">
+        class="content-body mt-4 text-sm leading-relaxed whitespace-pre-line text-slate-700 dark:text-slate-300">
         {{ item.message }}
     </p>
     <a

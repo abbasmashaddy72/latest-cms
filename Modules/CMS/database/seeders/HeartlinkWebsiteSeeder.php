@@ -65,7 +65,6 @@ class HeartlinkWebsiteSeeder extends Seeder
             'contact_url' => '/contact-us',
             'header_buttons' => [
                 ['label' => 'Book An Appointment', 'url' => 'tel:+918988801222'],
-                ['label' => 'CMS Admin', 'url' => '/admin'],
             ],
             'seo_keywords' => 'Heartlink Cardiac Centre, Cardiology Hyderabad, Interventional Cardiologist Tolichowki, Angioplasty, Pacemaker',
             'footer_description' => 'Heartlink Cardiac Centre delivers advanced interventional cardiology, diagnostics, and compassionate preventive heart care in Hyderabad.',

@@ -38,8 +38,8 @@ const active = (url) => {
         :target="item.external ? '_blank' : undefined"
         :rel="item.external ? 'noopener noreferrer' : undefined"
         :aria-current="active(item.url) ? 'page' : undefined"
-        class="nav-link rounded-xl py-2 font-medium transition"
-        :class="[mobile ? 'nav-link--mobile block px-2 py-3' : 'px-3', active(item.url) ? 'nav-link--active' : '']">
+        class="nav-link rounded-xl py-2 text-sm font-medium whitespace-nowrap transition"
+        :class="[mobile ? 'nav-link--mobile block px-2 py-3' : 'px-2.5 xl:px-3', active(item.url) ? 'nav-link--active' : '']">
         <i
             v-if="item.icon"
             :class="safeIcon(item.icon)"
