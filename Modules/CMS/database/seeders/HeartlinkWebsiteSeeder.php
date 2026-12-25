@@ -359,9 +359,9 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'data_source' => 'manual',
                     'items_per_row' => 3,
                     'items' => [
-                        ['title' => 'Cardiac Consultation Suite', 'description' => 'Toli Chowki Clinic', 'icon' => 'ri-hospital-line'],
+                        ['title' => 'Cardiac Consultation Suite', 'description' => 'Toli Chowki Clinic', 'icon' => 'ri-building-line'],
                         ['title' => 'ECG & Echocardiography Lab', 'description' => 'Non-Invasive Diagnostics', 'icon' => 'ri-heart-pulse-line'],
-                        ['title' => 'Interventional Cardiology Unit', 'description' => 'Advanced Heart Care', 'icon' => 'ri-pulse-line'],
+                        ['title' => 'Interventional Cardiology Unit', 'description' => 'Advanced Heart Care', 'icon' => 'ri-heart-pulse-line'],
                     ],
                 ],
             ],
