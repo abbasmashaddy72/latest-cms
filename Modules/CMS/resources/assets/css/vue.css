@@ -485,13 +485,13 @@
     .accordion-toggle {
         min-height: 2.6rem;
     }
-    .website[data-animation='fade'] .section-reveal:not([data-section-animation]),
-    .website[data-animation='fade_up'] .section-reveal:not([data-section-animation]),
-    .website[data-animation='zoom'] .section-reveal:not([data-section-animation]),
-    .website[data-animation='blur_reveal'] .section-reveal:not([data-section-animation]),
-    .website[data-animation='slide_left'] .section-reveal:not([data-section-animation]),
-    .website[data-animation='slide_right'] .section-reveal:not([data-section-animation]),
-    .website .section-reveal[data-section-animation]:not([data-section-animation='none']) {
+    .website[data-animation='fade'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website[data-animation='fade_up'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website[data-animation='zoom'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website[data-animation='blur_reveal'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website[data-animation='slide_left'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website[data-animation='slide_right'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website .section-reveal[data-section-animation]:not([data-section-animation='none']):not(.is-visible) {
         opacity: 0;
         transition:
             opacity max(320ms, calc(var(--section-duration, var(--duration, 250ms)) * 1.8)) cubic-bezier(0.22, 1, 0.36, 1),
@@ -499,29 +499,29 @@
             filter max(360ms, calc(var(--section-duration, var(--duration, 250ms)) * 2)) cubic-bezier(0.22, 1, 0.36, 1);
         will-change: opacity, transform;
     }
-    .website[data-animation='fade_up'] .section-reveal:not([data-section-animation]),
-    .website .section-reveal[data-section-animation='fade_up'] {
+    .website[data-animation='fade_up'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website .section-reveal[data-section-animation='fade_up']:not(.is-visible) {
         transform: translateY(24px);
     }
-    .website[data-animation='zoom'] .section-reveal:not([data-section-animation]),
-    .website .section-reveal[data-section-animation='zoom'] {
+    .website[data-animation='zoom'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website .section-reveal[data-section-animation='zoom']:not(.is-visible) {
         transform: scale(0.965);
     }
-    .website[data-animation='blur_reveal'] .section-reveal:not([data-section-animation]),
-    .website .section-reveal[data-section-animation='blur_reveal'] {
+    .website[data-animation='blur_reveal'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website .section-reveal[data-section-animation='blur_reveal']:not(.is-visible) {
         transform: translateY(18px) scale(0.985);
         filter: blur(8px);
     }
-    .website[data-animation='slide_left'] .section-reveal:not([data-section-animation]),
-    .website .section-reveal[data-section-animation='slide_left'] {
+    .website[data-animation='slide_left'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website .section-reveal[data-section-animation='slide_left']:not(.is-visible) {
         transform: translateX(-28px);
     }
-    .website[data-animation='slide_right'] .section-reveal:not([data-section-animation]),
-    .website .section-reveal[data-section-animation='slide_right'] {
+    .website[data-animation='slide_right'] .section-reveal:not([data-section-animation]):not(.is-visible),
+    .website .section-reveal[data-section-animation='slide_right']:not(.is-visible) {
         transform: translateX(28px);
     }
     /* Staggered Apple/Samsung-style cascade for cards inside each revealed section */
-    .website .section-reveal .grid > * {
+    .website .section-reveal:not(.is-visible) .grid > * {
         opacity: 0;
         transform: translateY(14px);
         transition:
@@ -533,6 +533,9 @@
     .website .section-reveal[data-section-animation='none'] .grid > * {
         opacity: 1;
         transform: none;
+        transition:
+            opacity max(280ms, calc(var(--section-duration, var(--duration, 250ms)) * 1.5)) cubic-bezier(0.22, 1, 0.36, 1),
+            transform max(320ms, calc(var(--section-duration, var(--duration, 250ms)) * 1.7)) cubic-bezier(0.22, 1, 0.36, 1);
     }
     .website .section-reveal.is-visible .grid > *:nth-child(1) { transition-delay: 40ms; }
     .website .section-reveal.is-visible .grid > *:nth-child(2) { transition-delay: 100ms; }
@@ -541,12 +544,16 @@
     .website .section-reveal.is-visible .grid > *:nth-child(5) { transition-delay: 280ms; }
     .website .section-reveal.is-visible .grid > *:nth-child(6) { transition-delay: 340ms; }
     .website .section-reveal.is-visible .grid > *:nth-child(n + 7) { transition-delay: 380ms; }
-    .website .section-reveal.is-visible,
+    .website .section-reveal.is-visible[class],
     .website[data-animation='none'] .section-reveal:not([data-section-animation]),
     .website .section-reveal[data-section-animation='none'] {
         opacity: 1;
         transform: none;
         filter: none;
+        transition:
+            opacity max(320ms, calc(var(--section-duration, var(--duration, 250ms)) * 1.8)) cubic-bezier(0.22, 1, 0.36, 1),
+            transform max(360ms, calc(var(--section-duration, var(--duration, 250ms)) * 2)) cubic-bezier(0.22, 1, 0.36, 1),
+            filter max(360ms, calc(var(--section-duration, var(--duration, 250ms)) * 2)) cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
 @media (prefers-reduced-motion: reduce) {
