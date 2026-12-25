@@ -1,0 +1,27 @@
+{
+    "name": "zephyr-it/user-management",
+    "description": "Shared central and tenant user management module",
+    "authors": [
+        {
+            "name": "Zephyr IT",
+            "email": "abbasmashaddy72@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\IAM\\": "app/",
+            "Modules\\IAM\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\IAM\\Tests\\": "tests/"
+        }
+    }
+}

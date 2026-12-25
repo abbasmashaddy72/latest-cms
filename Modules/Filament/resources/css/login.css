@@ -1,0 +1,13 @@
+.fi-simple-layout {
+    > .fi-simple-main-ctn {
+        @apply bg-primary-600 dark:bg-primary-950 bg-[url(/images/login.svg)] bg-cover bg-no-repeat;
+
+        > .fi-simple-main {
+            @apply rounded-3xl bg-white dark:bg-gray-950;
+
+            > .fi-simple-header-heading {
+                @apply text-2xl;
+            }
+        }
+    }
+}

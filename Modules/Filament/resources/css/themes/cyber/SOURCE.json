@@ -1,0 +1,13 @@
+{
+    "id": "cyber",
+    "repository": "hellozedofficial/cyber-theme-filament",
+    "commit": "4f6df337ac63542becabc658232b0764ce688158",
+    "license": "MIT",
+    "copied_files": ["LICENSE.md", "composer.json", "resources/css/filament-liquid-glass.css"],
+    "adaptations": [
+        "Shared Filament base import omitted",
+        "Upstream source scan directives omitted",
+        "Legacy secondary alpha placeholder normalized where present",
+        "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted"
+    ]
+}

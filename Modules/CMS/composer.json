@@ -1,0 +1,27 @@
+{
+    "name": "zephyr-it/cms",
+    "description": "Tenant and central website content, page building, and publishing",
+    "authors": [
+        {
+            "name": "Zephyr IT",
+            "email": "abbasmashaddy72@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\CMS\\": "app/",
+            "Modules\\CMS\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\CMS\\Tests\\": "tests/"
+        }
+    }
+}

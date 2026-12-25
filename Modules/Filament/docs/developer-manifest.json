@@ -1,0 +1,71 @@
+{
+    "schema_version": 1,
+    "pages": [
+        {
+            "key": "filament-overview",
+            "source": "Modules/Filament/docs/overview.md",
+            "title": "Filament overview",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "filament-flows",
+            "source": "Modules/Filament/docs/flows.md",
+            "title": "Filament flows",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "filament-developer-kt",
+            "source": "resources/docs/kt/modules/filament/developer-kt.md",
+            "title": "Filament developer kt",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "filament-operations",
+            "source": "Modules/Filament/docs/operations.md",
+            "title": "Filament operations",
+            "audience": "operations",
+            "permission": "view_documentation_operations"
+        },
+        {
+            "key": "filament-configuration",
+            "source": "resources/docs/kt/modules/filament/configuration.md",
+            "title": "Filament configuration",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "filament-permissions",
+            "source": "Modules/Filament/docs/permissions.md",
+            "title": "Filament permissions",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "filament-widgets",
+            "source": "Modules/Filament/docs/widgets.md",
+            "title": "Filament widgets",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "filament-testing",
+            "source": "resources/docs/kt/modules/filament/testing.md",
+            "title": "Filament testing",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "filament-source-reference",
+            "source": "resources/docs/kt/modules/filament/source-reference.md",
+            "title": "Filament — source reference"
+        },
+        {
+            "key": "filament-commands",
+            "source": "resources/docs/kt/modules/filament/commands.md",
+            "title": "Filament — commands"
+        }
+    ]
+}

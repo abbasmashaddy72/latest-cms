@@ -1,0 +1,13 @@
+{
+    "id": "sleek",
+    "repository": "hansenmakangiras/filament-sleek-theme",
+    "commit": "6b18b81a488a9fd1300c0f99e8e10e719b3391a5",
+    "license": "MIT",
+    "copied_files": ["LICENSE.md", "composer.json"],
+    "adaptations": [
+        "Shared Filament base import omitted",
+        "Upstream source scan directives omitted",
+        "Legacy secondary alpha placeholder normalized where present",
+        "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted"
+    ]
+}

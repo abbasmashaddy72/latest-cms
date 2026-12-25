@@ -1,0 +1,282 @@
+{
+    "name": "CMS",
+    "alias": "cms",
+    "display_name": "Website & Content",
+    "icon": "heroicon-o-globe-alt",
+    "description": "Tenant and central website content, page building, and publishing",
+    "keywords": [],
+    "priority": 0,
+    "providers": ["Modules\\CMS\\Providers\\CMSServiceProvider"],
+    "files": [],
+    "key": "cms",
+    "version": "1.0.0",
+    "type": "business",
+    "dependencies": ["iam"],
+    "requires": ["base", "filament", "tenant"],
+    "optional": ["security"],
+    "conflicts": [],
+    "provides": [],
+    "contexts": ["central", "tenant"],
+    "commercial": true,
+    "aliases": [],
+    "configuration": [],
+    "migration_context": "both",
+    "surfaces": {
+        "resources": [
+            {
+                "key": "cms_block_type_resource",
+                "class": "Modules\\CMS\\Filament\\Resources\\BlockTypeResource",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "block::type",
+                    "prefixes": ["update", "view", "view_any"],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "cms_category_resource",
+                "class": "Modules\\CMS\\Filament\\Resources\\CategoryResource",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "category",
+                    "prefixes": [
+                        "create",
+                        "delete",
+                        "delete_any",
+                        "force_delete",
+                        "force_delete_any",
+                        "reorder",
+                        "replicate",
+                        "restore",
+                        "restore_any",
+                        "update",
+                        "view",
+                        "view_any"
+                    ],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "cms_collection_resource",
+                "class": "Modules\\CMS\\Filament\\Resources\\CollectionResource",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "collection",
+                    "prefixes": [
+                        "create",
+                        "delete",
+                        "delete_any",
+                        "force_delete",
+                        "force_delete_any",
+                        "reorder",
+                        "replicate",
+                        "restore",
+                        "restore_any",
+                        "update",
+                        "view",
+                        "view_any"
+                    ],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "cms_menu_resource",
+                "class": "Modules\\CMS\\Filament\\Resources\\MenuResource",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "menu",
+                    "prefixes": [
+                        "create",
+                        "delete",
+                        "delete_any",
+                        "force_delete",
+                        "force_delete_any",
+                        "reorder",
+                        "replicate",
+                        "restore",
+                        "restore_any",
+                        "update",
+                        "view",
+                        "view_any"
+                    ],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "cms_newsletter_subscriber_resource",
+                "class": "Modules\\CMS\\Filament\\Resources\\NewsletterSubscriberResource",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "newsletter::subscriber",
+                    "prefixes": [
+                        "create",
+                        "delete",
+                        "delete_any",
+                        "force_delete",
+                        "force_delete_any",
+                        "reorder",
+                        "replicate",
+                        "restore",
+                        "restore_any",
+                        "update",
+                        "view",
+                        "view_any"
+                    ],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "cms_page_resource",
+                "class": "Modules\\CMS\\Filament\\Resources\\PageResource",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "page",
+                    "prefixes": [
+                        "create",
+                        "delete",
+                        "delete_any",
+                        "force_delete",
+                        "force_delete_any",
+                        "reorder",
+                        "replicate",
+                        "restore",
+                        "restore_any",
+                        "update",
+                        "view",
+                        "view_any"
+                    ],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "cms_post_resource",
+                "class": "Modules\\CMS\\Filament\\Resources\\PostResource",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "post",
+                    "prefixes": [
+                        "create",
+                        "delete",
+                        "delete_any",
+                        "force_delete",
+                        "force_delete_any",
+                        "reorder",
+                        "replicate",
+                        "restore",
+                        "restore_any",
+                        "update",
+                        "view",
+                        "view_any"
+                    ],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "cms_reusable_section_resource",
+                "class": "Modules\\CMS\\Filament\\Resources\\ReusableSectionResource",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "reusable::section",
+                    "prefixes": [
+                        "create",
+                        "delete",
+                        "delete_any",
+                        "force_delete",
+                        "force_delete_any",
+                        "reorder",
+                        "replicate",
+                        "restore",
+                        "restore_any",
+                        "update",
+                        "view",
+                        "view_any"
+                    ],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "cms_form_definition_resource",
+                "class": "Modules\\CMS\\Filament\\Resources\\FormDefinitionResource",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "form::definition",
+                    "prefixes": ["create", "update", "view", "view_any"],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "cms_form_submission_resource",
+                "class": "Modules\\CMS\\Filament\\Resources\\FormSubmissionResource",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "form::submission",
+                    "prefixes": ["update", "view", "view_any"],
+                    "underscored": []
+                },
+                "registry": false
+            }
+        ],
+        "pages": [
+            {
+                "key": "cms.website_settings_page",
+                "class": "Modules\\CMS\\Filament\\Pages\\WebsiteSettingsPage",
+                "panels": ["cms"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "WebsiteSettingsPage",
+                    "prefixes": ["page"],
+                    "underscored": [],
+                    "actions": [
+                        {
+                            "prefix": "manage",
+                            "identifier": "website_settings",
+                            "label": "Manage Website Settings",
+                            "group": "Website Settings"
+                        }
+                    ]
+                }
+            }
+        ],
+        "widgets": [
+            {
+                "key": "cms_publishing_health_widget",
+                "class": "Modules\\CMS\\Filament\\Widgets\\PublishingHealth",
+                "panels": ["cms"],
+                "permissions": {
+                    "identifier": "PublishingHealth",
+                    "prefixes": ["widget"],
+                    "underscored": []
+                },
+                "registry": false
+            }
+        ],
+        "other": []
+    },
+    "custom_permissions": [],
+    "demo": {
+        "tenant": {
+            "cms_website": {
+                "label": "Vue website blocks, draft pages and enquiry form",
+                "kind": "website",
+                "seeders": ["Modules\\CMS\\Database\\Seeders\\Demo\\WebsiteSeeder"],
+                "sort": 17
+            },
+            "cms_reference": {
+                "label": "Published CMS component reference (explicit reference mode)",
+                "kind": "reference",
+                "requires_config": "cms.references.enabled",
+                "seeders": ["Modules\\CMS\\Database\\Seeders\\Demo\\ReferenceWebsiteSeeder"],
+                "sort": 18
+            }
+        }
+    }
+}

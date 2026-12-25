@@ -1,0 +1,20 @@
+{
+    "id": "press",
+    "repository": "elemind/press-filament-theme",
+    "commit": "598f1353077529b1a7e41f400691e537a5113c6c",
+    "license": "MIT",
+    "copied_files": [
+        "LICENSE.md",
+        "composer.json",
+        "resources/css/engine/engine.css",
+        "resources/css/engine/rail.css",
+        "resources/css/presets/vellum.css",
+        "resources/css/press-vellum.css"
+    ],
+    "adaptations": [
+        "Shared Filament base import omitted",
+        "Upstream source scan directives omitted",
+        "Legacy secondary alpha placeholder normalized where present",
+        "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted"
+    ]
+}

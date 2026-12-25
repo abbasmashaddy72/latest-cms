@@ -1,0 +1,91 @@
+[
+    {
+        "id": "aberdeen",
+        "repository": "SpykApp/theme-aberdeen",
+        "commit": "43a88ecc36954b61af7f9daf85af7f6b50e874dc",
+        "license": "MIT",
+        "copied_files": ["LICENSE.md", "composer.json", "resources/css/aberdeen.css"],
+        "adaptations": [
+            "Shared Filament base import omitted",
+            "Upstream source scan directives omitted",
+            "Legacy secondary alpha placeholder normalized where present",
+            "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted"
+        ]
+    },
+    {
+        "id": "cyber",
+        "repository": "hellozedofficial/cyber-theme-filament",
+        "commit": "4f6df337ac63542becabc658232b0764ce688158",
+        "license": "MIT",
+        "copied_files": ["LICENSE.md", "composer.json", "resources/css/filament-liquid-glass.css"],
+        "adaptations": [
+            "Shared Filament base import omitted",
+            "Upstream source scan directives omitted",
+            "Legacy secondary alpha placeholder normalized where present",
+            "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted"
+        ]
+    },
+    {
+        "id": "kinetics",
+        "repository": "otatechie/filament-kinetics",
+        "commit": "cebe2918d23f8bc8a734b5b81689947213a3f4b8",
+        "license": "MIT",
+        "copied_files": ["LICENSE.md", "composer.json"],
+        "adaptations": [
+            "Shared Filament base import omitted",
+            "Upstream source scan directives omitted",
+            "Legacy secondary alpha placeholder normalized where present",
+            "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted",
+            "Type sizes and spacing moved into the single shared compact.css layer",
+            "Visual appearance and fonts retired; attribution retained for shared compact.css only"
+        ]
+    },
+    {
+        "id": "noreviq",
+        "repository": "Y-Jallad/noreviq-filament-theme",
+        "commit": "5e40f816d738f1df59c1ac01b460c101502b4892",
+        "license": "MIT",
+        "copied_files": ["LICENSE.md", "composer.json", "resources/dist/noreviq.css"],
+        "adaptations": [
+            "Shared Filament base import omitted",
+            "Upstream source scan directives omitted",
+            "Legacy secondary alpha placeholder normalized where present",
+            "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted",
+            "Consolidated the single imported upstream CSS into the registered noreviq.css Vite entrypoint; theme-specific colors continue to reference Filament palette"
+        ]
+    },
+    {
+        "id": "press",
+        "repository": "elemind/press-filament-theme",
+        "commit": "598f1353077529b1a7e41f400691e537a5113c6c",
+        "license": "MIT",
+        "copied_files": [
+            "LICENSE.md",
+            "composer.json",
+            "resources/css/engine/engine.css",
+            "resources/css/engine/rail.css",
+            "resources/css/presets/vellum.css",
+            "resources/css/press-vellum.css"
+        ],
+        "adaptations": [
+            "Shared Filament base import omitted",
+            "Upstream source scan directives omitted",
+            "Legacy secondary alpha placeholder normalized where present",
+            "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted",
+            "Collapsed the redundant entrypoint shim, retaining engine / rail / preset sources under the registered Vellum stylesheet"
+        ]
+    },
+    {
+        "id": "sleek",
+        "repository": "hansenmakangiras/filament-sleek-theme",
+        "commit": "6b18b81a488a9fd1300c0f99e8e10e719b3391a5",
+        "license": "MIT",
+        "copied_files": ["LICENSE.md", "composer.json"],
+        "adaptations": [
+            "Shared Filament base import omitted",
+            "Upstream source scan directives omitted",
+            "Legacy secondary alpha placeholder normalized where present",
+            "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted"
+        ]
+    }
+]

@@ -1,0 +1,152 @@
+{
+    "name": "IAM",
+    "alias": "iam",
+    "display_name": "Identity & Access Management",
+    "icon": "heroicon-o-shield-check",
+    "description": "Shared central and tenant user, role, profile and access management.",
+    "keywords": ["users", "roles", "permissions", "tenant", "central"],
+    "priority": 0,
+    "providers": ["Modules\\IAM\\Providers\\IAMServiceProvider"],
+    "files": [],
+    "key": "iam",
+    "version": "1.0.0",
+    "type": "core",
+    "dependencies": [],
+    "requires": ["base", "filament", "tenant"],
+    "optional": [],
+    "conflicts": [],
+    "provides": [],
+    "contexts": ["central", "tenant"],
+    "commercial": true,
+    "aliases": [],
+    "configuration": [],
+    "migration_context": "both",
+    "surfaces": {
+        "resources": [
+            {
+                "key": "iam_role_resource",
+                "class": "Modules\\IAM\\Filament\\Resources\\RoleResource",
+                "panels": ["central", "insure360"],
+                "permissions": {
+                    "identifier": "role",
+                    "prefixes": ["create", "delete", "delete_any", "update", "view", "view_any"],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "iam_user_resource",
+                "class": "Modules\\IAM\\Filament\\Resources\\UserResource",
+                "panels": ["central", "insure360"],
+                "permissions": {
+                    "identifier": "user",
+                    "prefixes": [
+                        "assign_roles",
+                        "assign_scope",
+                        "create",
+                        "delete",
+                        "delete_any",
+                        "force_delete",
+                        "force_delete_any",
+                        "reorder",
+                        "replicate",
+                        "restore",
+                        "restore_any",
+                        "update",
+                        "view",
+                        "view_all",
+                        "view_any"
+                    ],
+                    "underscored": []
+                },
+                "registry": false
+            }
+        ],
+        "pages": [
+            {
+                "key": "iam.my_profile_page",
+                "class": "Jeffgreco13\\FilamentBreezy\\Pages\\MyProfilePage",
+                "panels": ["cms", "central", "customer", "insure360", "sub-agent"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "MyProfilePage",
+                    "prefixes": ["page"],
+                    "underscored": []
+                }
+            },
+            {
+                "key": "iam.tenant_authorization_inspector",
+                "class": "Modules\\IAM\\Filament\\Pages\\TenantAuthorizationInspector",
+                "panels": ["insure360"],
+                "registry": false,
+                "permissions": {
+                    "requires": ["page_AuthorizationInspector"]
+                }
+            }
+        ],
+        "widgets": [],
+        "other": []
+    },
+    "custom_permissions": [
+        {
+            "name": "assign_super_admin",
+            "label": "Assign Super Admin Role",
+            "group": "Role Administration",
+            "panels": ["central"]
+        },
+        {
+            "name": "page_AuthorizationInspector",
+            "label": "Authorization Inspector",
+            "group": "Role Administration",
+            "panels": ["central", "insure360"]
+        },
+        {
+            "name": "inspect_authorization",
+            "label": "Inspect Authorization",
+            "group": "Role Administration",
+            "panels": ["central", "insure360"]
+        },
+        {
+            "name": "manage_external_access",
+            "label": "Manage External Access",
+            "group": "Access Control",
+            "panels": ["central", "insure360"]
+        },
+        {
+            "name": "manage_tenant_settings",
+            "label": "Manage Tenant Settings",
+            "group": "Tenant Administration",
+            "panels": ["central", "insure360"]
+        },
+        {
+            "name": "retry_account_setup",
+            "label": "Retry Account Setup",
+            "group": "Tenant Administration",
+            "panels": ["central", "insure360"]
+        },
+        {
+            "name": "scope_all_records",
+            "label": "Access All Records",
+            "group": "Access Control",
+            "panels": ["central", "insure360"]
+        },
+        {
+            "name": "view_private_documentation",
+            "label": "View Private Documentation",
+            "group": "Documentation",
+            "panels": ["central"]
+        }
+    ],
+    "permission_baselines": {
+        "tenant": [
+            "create_role",
+            "delete_any_role",
+            "delete_role",
+            "manage_tenant_settings",
+            "page_MyProfilePage",
+            "update_role",
+            "view_any_role",
+            "view_role"
+        ]
+    }
+}

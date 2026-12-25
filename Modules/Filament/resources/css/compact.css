@@ -1,0 +1,203 @@
+/*
+ * Insure360 shared compact layout (Tailwind CSS 4).
+ * Theme colors, fonts, surfaces, and sidebar geometry remain theme/Filament owned.
+ * Keep the upstream attribution in themes/kinetics/SOURCE.json.
+ * ThemeRegistry loads this after the active appearance; it is not a standalone theme.
+ */
+@reference 'tailwindcss';
+
+/* Compact only the expanded sidebar; Filament owns collapsed positioning. */
+:is(
+    body:not(.fi-body-has-sidebar-collapsible-on-desktop) .fi-sidebar,
+    body.fi-body-has-sidebar-collapsible-on-desktop .fi-sidebar.fi-sidebar-open
+) {
+    .fi-sidebar-nav {
+        @apply gap-y-3! px-3! py-3!;
+    }
+
+    .fi-sidebar-nav-groups {
+        @apply gap-y-3!;
+    }
+
+    .fi-sidebar-group,
+    .fi-sidebar-group-items {
+        @apply gap-y-0.5!;
+    }
+
+    .fi-sidebar-group-label {
+        @apply text-xs! leading-4!;
+    }
+
+    .fi-sidebar-group-btn {
+        @apply py-0.5!;
+    }
+
+    .fi-sidebar-item-btn,
+    .fi-sidebar-database-notifications-btn {
+        @apply gap-2! py-1.5! ps-3! pe-2.5!;
+    }
+
+    .fi-sidebar-item-label,
+    .fi-sidebar-database-notifications-btn-label {
+        @apply text-sm! leading-5!;
+    }
+
+    .fi-sidebar-footer {
+        @apply gap-y-1! p-3!;
+    }
+
+    .fi-user-menu-trigger {
+        @apply gap-1.5! py-1.5!;
+    }
+}
+
+/* Page headings and sections. */
+.fi-header {
+    @apply gap-3! py-2!;
+}
+
+.fi-header-heading {
+    @apply text-base! leading-6!;
+}
+
+.fi-section-header {
+    @apply px-4! py-3!;
+}
+
+/* Tables: reduce row height without changing special action-column geometry. */
+.fi-ta-header-cell {
+    @apply py-2!;
+}
+
+.fi-ta-header-toolbar,
+.fi-ta-ctn .fi-pagination {
+    @apply px-3!;
+}
+
+.fi-ta-cell
+    :is(
+        .fi-ta-text,
+        .fi-ta-icon,
+        .fi-ta-toggle,
+        .fi-ta-select,
+        .fi-ta-text-input,
+        .fi-ta-checkbox,
+        .fi-ta-color,
+        .fi-ta-image
+    ):not(.fi-inline),
+.fi-ta-cell:has(.fi-ta-actions),
+.fi-ta-cell:has(.fi-ta-record-checkbox) {
+    @apply py-2!;
+}
+
+.fi-ta-filter-indicators {
+    @apply gap-2! px-3! py-1.5!;
+}
+
+/* Pagination keeps its native wrapping and alignment. */
+.fi-pagination {
+    @apply gap-2!;
+}
+
+.fi-pagination-items {
+    @apply gap-0.5!;
+}
+
+.fi-pagination-item-btn {
+    @apply px-2! py-1!;
+}
+
+/* Forms and field labels. Leave native input widths, heights and validation intact. */
+.fi-fo-field {
+    @apply gap-y-1.5!;
+}
+
+.fi-fo-field-label-content,
+.fi-in-entry-label {
+    @apply text-sm! leading-5!;
+}
+
+.fi-fo-date-time-picker-panel {
+    @apply p-3!;
+}
+
+/* Tabs and segmented controls. */
+.fi-tabs:not(.fi-contained) {
+    @apply gap-1!;
+}
+
+.fi-tabs:not(.fi-contained) .fi-tabs-item {
+    @apply px-3! py-1.5!;
+}
+
+.fi-tabs.fi-contained .fi-tabs-item {
+    @apply px-2! py-2.5!;
+}
+
+.fi-fo-toggle-buttons.fi-inline:not(.fi-btn-group) {
+    @apply gap-1!;
+}
+
+.fi-fo-toggle-buttons.fi-inline:not(.fi-btn-group) .fi-btn {
+    @apply px-3!;
+}
+
+/* Dropdowns, empty states and small supporting content. */
+.fi-select-input-option {
+    @apply px-2.5! py-1.5!;
+}
+
+.fi-empty-state {
+    @apply py-10!;
+}
+
+.fi-empty-state .fi-empty-state-icon-bg {
+    @apply p-2.5!;
+}
+
+.tippy-box .tippy-content {
+    @apply px-2! py-1!;
+}
+
+/* Statistics and modal copy; retain each theme's color and surface treatment. */
+.fi-wi-stats-overview-stat {
+    @apply p-4! pb-8!;
+}
+
+.fi-wi-stats-overview-stat-value {
+    @apply text-2xl! leading-tight!;
+}
+
+.fi-modal-heading {
+    @apply text-base! leading-5!;
+}
+
+.fi-modal-description {
+    @apply text-sm!;
+}
+
+/* A compact visual layout must still provide accessible touch targets. */
+@media (pointer: coarse) {
+    .fi-btn,
+    .fi-icon-btn,
+    .fi-sidebar-item-btn,
+    .fi-pagination-item-btn,
+    .fi-dropdown-list-item,
+    .fi-tabs-item {
+        @apply min-h-11!;
+    }
+
+    .fi-icon-btn,
+    .fi-pagination-item-btn {
+        @apply min-w-11!;
+    }
+}
+
+/* Safari otherwise zooms the viewport when a compact field gains focus. */
+@media (max-width: 40rem) {
+    .fi-input,
+    .fi-select-input,
+    .fi-fo-textarea {
+        @apply text-base!;
+    }
+}

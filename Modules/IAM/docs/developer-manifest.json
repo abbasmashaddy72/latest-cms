@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "pages": [
+        {
+            "key": "iam-overview",
+            "source": "Modules/IAM/docs/overview.md",
+            "title": "IAM identity and authorization"
+        },
+        {
+            "key": "iam-flows",
+            "source": "Modules/IAM/docs/flows.md",
+            "title": "IAM authorization flows"
+        },
+        {
+            "key": "iam-developer-kt",
+            "source": "resources/docs/kt/modules/iam/developer-kt.md",
+            "title": "IAM public contracts"
+        },
+        {
+            "key": "iam-configuration",
+            "source": "resources/docs/kt/modules/iam/configuration.md",
+            "title": "IAM configuration and schema"
+        },
+        {
+            "key": "iam-permissions",
+            "source": "Modules/IAM/docs/permissions.md",
+            "title": "IAM capabilities and Shield"
+        },
+        {
+            "key": "iam-widgets",
+            "source": "Modules/IAM/docs/widgets.md",
+            "title": "IAM surfaces and authorization"
+        },
+        {
+            "key": "iam-operations",
+            "source": "Modules/IAM/docs/operations.md",
+            "title": "IAM migration and recovery"
+        },
+        {
+            "key": "iam-testing",
+            "source": "resources/docs/kt/modules/iam/testing.md",
+            "title": "IAM verification contracts"
+        },
+        {
+            "key": "iam-source-reference",
+            "source": "resources/docs/kt/modules/iam/source-reference.md",
+            "title": "IAM — source reference"
+        },
+        {
+            "key": "iam-commands",
+            "source": "resources/docs/kt/modules/iam/commands.md",
+            "title": "IAM — commands"
+        }
+    ]
+}

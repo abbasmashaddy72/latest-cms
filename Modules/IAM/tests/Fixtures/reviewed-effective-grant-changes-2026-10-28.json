@@ -1,0 +1,179 @@
+{
+    "ai": {
+        "reason": "Credit-plan restoration follows soft deletes. The monitoring, provider management, scoped usage and Profit & Loss surfaces declare separate grants.",
+        "added": [
+            "restore_any_central::ai::credit::plan",
+            "restore_central::ai::credit::plan",
+            "manage_ai_provider",
+            "page_CreditProfitLossReport",
+            "view_ai_monitor",
+            "view_ai_profit_loss",
+            "view_ai_usage"
+        ],
+        "removed": []
+    },
+    "cms": {
+        "reason": "Block types are system-owned and form submissions are append-only; retired write/delete permissions must not be regenerated.",
+        "added": [],
+        "removed": [
+            "create_block::type",
+            "create_form::submission",
+            "delete_any_block::type",
+            "delete_any_form::definition",
+            "delete_any_form::submission",
+            "delete_block::type",
+            "delete_form::definition",
+            "delete_form::submission",
+            "force_delete_any_block::type",
+            "force_delete_any_form::definition",
+            "force_delete_any_form::submission",
+            "force_delete_block::type",
+            "force_delete_form::definition",
+            "force_delete_form::submission",
+            "reorder_block::type",
+            "reorder_form::definition",
+            "reorder_form::submission",
+            "replicate_block::type",
+            "replicate_form::definition",
+            "replicate_form::submission",
+            "restore_any_block::type",
+            "restore_any_form::definition",
+            "restore_any_form::submission",
+            "restore_block::type",
+            "restore_form::definition",
+            "restore_form::submission"
+        ]
+    },
+    "comms": {
+        "reason": "Current scoped Campaign/Template grants replace legacy identifiers without broadening record access; unsupported bulk, permanent-delete, restore-only, reorder and replicate grants are retired.",
+        "added": [
+            "create_event_campaign",
+            "delete_event_campaign",
+            "update_event_campaign",
+            "view_event_campaign",
+            "view_any_event_campaign",
+            "trigger_event_campaign",
+            "create_dlt_template",
+            "delete_dlt_template",
+            "update_dlt_template",
+            "view_dlt_template",
+            "view_any_dlt_template"
+        ],
+        "removed": [
+            "create_message::automation",
+            "create_sms_header",
+            "create_sms_template",
+            "delete_any_campaign",
+            "delete_any_message::automation",
+            "delete_any_sms_header",
+            "delete_any_sms_template",
+            "delete_any_template",
+            "delete_message::automation",
+            "delete_sms_header",
+            "delete_sms_template",
+            "force_delete_any_message::automation",
+            "force_delete_any_sms_header",
+            "force_delete_message::automation",
+            "force_delete_sms_header",
+            "reorder_message::automation",
+            "replicate_message::automation",
+            "restore_any_message::automation",
+            "restore_any_sms_header",
+            "restore_message::automation",
+            "restore_sms_header",
+            "trigger_message::automation",
+            "update_message::automation",
+            "update_sms_header",
+            "update_sms_template",
+            "view_any_message::automation",
+            "view_any_sms_header",
+            "view_any_sms_template",
+            "view_message::automation",
+            "view_sms_header",
+            "view_sms_template"
+        ]
+    },
+    "crm": {
+        "reason": "Lead Performance Report declares its own page grant.",
+        "added": ["page_LeadPerformanceReport"],
+        "removed": []
+    },
+    "incore": {
+        "reason": "Dashboard consolidation replaces the old page grants. Intermediary Code, Historical Policy export and the new report pages and widgets declare their own grants.",
+        "added": [
+            "widget_TableTdsOverview",
+            "create_intermediary::code",
+            "delete_intermediary::code",
+            "export_old::policy",
+            "page_Dashboard",
+            "page_LobComparisonReport",
+            "page_PolicyBusinessReport",
+            "restore_intermediary::code",
+            "update_intermediary::code",
+            "view_any_intermediary::code",
+            "view_intermediary::code",
+            "widget_LobCollectionsComparisonChart",
+            "widget_LobCommissionComparisonChart",
+            "widget_LobComparisonChart",
+            "widget_LobComparisonStats",
+            "widget_LobComparisonTable",
+            "widget_LobPolicyComparisonChart",
+            "widget_LobPremiumShareChart",
+            "widget_LobRenewalComparisonChart",
+            "widget_PolicyBusinessTrend"
+        ],
+        "removed": [
+            "page_BasePolicyDashboard",
+            "page_OverallDashboard",
+            "widget_StatPoliciesRenewalWidget",
+            "widget_StatsOldPolicyRenewalsWidget"
+        ]
+    },
+    "health": {
+        "reason": "Retired duplicate renewal widgets and moved dashboard access to InCore's page_Dashboard grant.",
+        "added": [],
+        "removed": ["page_HealthDashboard", "widget_StatPoliciesRenewalWidget", "widget_StatsOldPolicyRenewalsWidget"]
+    },
+    "life": {
+        "reason": "Retired duplicate renewal widgets and moved dashboard access to InCore's page_Dashboard grant.",
+        "added": [],
+        "removed": ["page_LifeDashboard", "widget_StatPoliciesRenewalWidget", "widget_StatsOldPolicyRenewalsWidget"]
+    },
+    "motor": {
+        "reason": "Retired duplicate renewal widgets and moved dashboard access to InCore's page_Dashboard grant.",
+        "added": [],
+        "removed": ["page_MotorDashboard", "widget_StatPoliciesRenewalWidget", "widget_StatsOldPolicyRenewalsWidget"]
+    },
+    "sme": {
+        "reason": "Retired duplicate renewal widgets and moved dashboard access to InCore's page_Dashboard grant.",
+        "added": [],
+        "removed": ["page_SmeDashboard", "widget_StatPoliciesRenewalWidget", "widget_StatsOldPolicyRenewalsWidget"]
+    },
+    "tenant": {
+        "reason": "Tenant destructive CRUD is retired. Database, demo and workbook administration use explicit operation grants.",
+        "added": [
+            "approve_production_data_operations",
+            "backup_databases",
+            "export_tenant_data",
+            "fresh_setup_databases",
+            "import_tenant_data",
+            "manage_central_demo_data",
+            "manage_database_backup_schedules",
+            "restore_databases",
+            "view_database_management"
+        ],
+        "removed": [
+            "delete_any_tenant",
+            "delete_tenant",
+            "force_delete_any_tenant",
+            "force_delete_tenant",
+            "restore_any_tenant",
+            "restore_tenant"
+        ]
+    },
+    "hrm": {
+        "reason": "Declare the existing independently scoped reporting-manager operation used by OrganizationMembershipService; preserve its existing scope keys and assignments.",
+        "added": ["assign_reporting_manager"],
+        "removed": []
+    }
+}

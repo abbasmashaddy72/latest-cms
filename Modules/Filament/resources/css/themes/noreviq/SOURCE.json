@@ -1,0 +1,13 @@
+{
+    "id": "noreviq",
+    "repository": "Y-Jallad/noreviq-filament-theme",
+    "commit": "5e40f816d738f1df59c1ac01b460c101502b4892",
+    "license": "MIT",
+    "copied_files": ["LICENSE.md", "composer.json", "resources/dist/noreviq.css"],
+    "adaptations": [
+        "Shared Filament base import omitted",
+        "Upstream source scan directives omitted",
+        "Legacy secondary alpha placeholder normalized where present",
+        "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted"
+    ]
+}

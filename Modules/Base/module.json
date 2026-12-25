@@ -1,0 +1,90 @@
+{
+    "name": "Base",
+    "alias": "base",
+    "display_name": "Platform Foundation",
+    "icon": "heroicon-o-cube-transparent",
+    "description": "Reusable Base infrastructure",
+    "priority": 100,
+    "providers": ["Modules\\Base\\Providers\\BaseServiceProvider"],
+    "files": [],
+    "key": "base",
+    "version": "1.0.0",
+    "type": "infrastructure",
+    "dependencies": [],
+    "requires": [],
+    "optional": [],
+    "conflicts": [],
+    "provides": [
+        "module.metadata",
+        "module.graph",
+        "settings.typed",
+        "diagnostics.lazy",
+        "audit.mandatory",
+        "reports.primitives"
+    ],
+    "contexts": ["central", "tenant"],
+    "commercial": false,
+    "aliases": [],
+    "configuration": [
+        {
+            "key": "diagnostics.enabled",
+            "category": "diagnostics",
+            "type": "bool",
+            "default": false,
+            "scope": "runtime"
+        }
+    ],
+    "schema_version": "fresh-1",
+    "migration_context": "central",
+    "surfaces": {
+        "resources": [],
+        "pages": [],
+        "widgets": [],
+        "other": [
+            {
+                "key": "foundation_make_module",
+                "class": null,
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "foundation_check",
+                "class": null,
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "foundation_docs",
+                "class": null,
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "infrastructure_format",
+                "class": null,
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "base_geography_init",
+                "class": null,
+                "contexts": ["central"],
+                "kind": "command"
+            }
+        ]
+    },
+    "custom_permissions": [
+        {
+            "name": "view_documentation",
+            "label": "View Documentation",
+            "group": "Documentation",
+            "panels": ["central", "insure360"]
+        },
+        {
+            "name": "view_documentation_operations",
+            "label": "View Operations Documentation",
+            "group": "Documentation",
+            "panels": ["central", "insure360"]
+        }
+    ]
+}

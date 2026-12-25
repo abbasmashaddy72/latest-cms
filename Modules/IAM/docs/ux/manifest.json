@@ -1,0 +1,106 @@
+{
+    "schema_version": 1,
+    "topics": [
+        {
+            "id": "users",
+            "class": "Modules\\IAM\\Filament\\Resources\\UserResource",
+            "panels": ["central", "cms", "insure360"],
+            "md": "users.md",
+            "title": "Users",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "view": "viewing",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "broker: 4 passed; central: 4 passed; cms-tenant: 4 passed; cms-central: 4 passed",
+                "sources": [
+                    "Modules/IAM/app/Filament/Resources/UserResource.php",
+                    "Modules/IAM/app/Filament/Resources/UserResource/Pages/CreateUser.php"
+                ]
+            },
+            "images": [],
+            "related": ["IAM:roles", "IAM:profile"],
+            "operation_permissions": {
+                "edit": ["update_user"],
+                "view": ["view_user"]
+            }
+        },
+        {
+            "id": "roles",
+            "class": "Modules\\IAM\\Filament\\Resources\\RoleResource",
+            "panels": ["central", "cms", "insure360"],
+            "md": "roles.md",
+            "title": "Roles and permissions",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "view": "viewing",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "broker: 4 passed; central: 4 passed; cms-tenant: 4 passed; cms-central: 4 passed",
+                "sources": ["Modules/IAM/app/Filament/Resources/RoleResource.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_role"],
+                "view": ["view_role"]
+            }
+        },
+        {
+            "id": "profile",
+            "class": "Jeffgreco13\\FilamentBreezy\\Pages\\MyProfilePage",
+            "panels": ["central", "cms", "insure360", "customer", "sub-agent"],
+            "md": "profile.md",
+            "title": "My profile and account security",
+            "operations": {
+                "overview": "overview",
+                "profile": "personal-information",
+                "security": "account-security",
+                "sessions": "browser-sessions"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "broker: 1 passed; central: 1 passed; cms-tenant: 1 passed; cms-central: 1 passed; customer: 1 passed; sub-agent: 1 passed",
+                "sources": [
+                    "Modules/IAM/app/Plugins/IAMPlugin.php",
+                    "Modules/IAM/app/Livewire/CustomPersonalInfo.php",
+                    "Modules/IAM/app/Livewire/CustomSessionComponent.php",
+                    "Modules/IAM/resources/views/vendor/filament-breezy/filament/pages/my-profile.blade.php",
+                    "Modules/IAM/app/Providers/IAMServiceProvider.php"
+                ]
+            },
+            "images": []
+        },
+        {
+            "id": "authorization-inspector",
+            "class": "Modules\\IAM\\Filament\\Pages\\TenantAuthorizationInspector",
+            "panels": ["insure360"],
+            "md": "authorization-inspector.md",
+            "title": "Permission inspection",
+            "operations": {
+                "overview": "overview",
+                "inspect": "inspect-access",
+                "recovery": "resolve-a-denial"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "broker: 1 blocked",
+                "sources": [
+                    "Modules/IAM/app/Filament/Pages/TenantAuthorizationInspector.php",
+                    "Modules/IAM/app/Filament/Pages/AuthorizationInspector.php"
+                ]
+            },
+            "images": []
+        }
+    ],
+    "images": []
+}

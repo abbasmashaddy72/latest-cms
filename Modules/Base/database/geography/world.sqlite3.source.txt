@@ -1,0 +1,1 @@
+Source: https://github.com/dr5hn/countries-states-cities-database/releases/download/v5.0.0-export.1/sqlite-world.sqlite3.gz

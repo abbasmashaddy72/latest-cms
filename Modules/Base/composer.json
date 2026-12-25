@@ -1,0 +1,25 @@
+{
+    "name": "insure360/base",
+    "description": "Shared domain contracts and modular infrastructure",
+    "type": "library",
+    "require": {
+        "php": "^8.3",
+        "maatwebsite/excel": "^4.0",
+        "spatie/laravel-activitylog": "^5.1",
+        "laravel/framework": "^13.0",
+        "guzzlehttp/guzzle": "^7.0",
+        "nikic/php-parser": "^5.4",
+        "brick/math": "^0.14 || ^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Base\\": "app/",
+            "Modules\\Base\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Base\\Tests\\": "tests/"
+        }
+    }
+}

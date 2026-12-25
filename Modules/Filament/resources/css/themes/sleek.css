@@ -1,0 +1,2931 @@
+/*! hansenmakangiras/filament-sleek-theme @ 6b18b81a488a9fd1300c0f99e8e10e719b3391a5
+The MIT License (MIT)
+
+Copyright (c) Resma <rebwar.mustafa@outlook.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+*/
+@reference '../theme.css';
+
+/* Upstream source: sleek/resources/css/theme.css */
+
+/* Upstream source: sleek/resources/css/panel/index.css */
+
+/* Upstream source: sleek/resources/css/panel/colors.css */
+@theme inline {
+    --color-gray-50: var(--color-slate-50);
+    --color-gray-100: var(--color-slate-100);
+    --color-gray-200: var(--color-slate-200);
+    --color-gray-300: var(--color-slate-300);
+    --color-gray-400: var(--color-slate-400);
+    --color-gray-500: var(--color-slate-500);
+    --color-gray-600: var(--color-slate-600);
+    --color-gray-700: var(--color-slate-700);
+    --color-gray-800: var(--color-slate-800);
+    --color-gray-900: var(--color-slate-900);
+    --color-gray-950: var(--color-slate-950);
+}
+
+/* Upstream source: sleek/resources/css/panel/layout.css */
+.fi-body {
+    @apply bg-white dark:bg-gray-800;
+}
+
+.fi-simple-main-ctn:not(:has(.custom-auth-wrapper)) {
+    @apply bg-gray-100 dark:bg-gray-900;
+}
+
+.fi-simple-main:not(:has(.custom-auth-wrapper)) {
+    @apply relative rounded-2xl border border-gray-300 bg-gray-50 p-6 shadow-none ring-0 before:absolute before:inset-1 before:rounded-[calc(var(--radius-2xl)-var(--spacing))] before:border before:border-gray-300 before:bg-white dark:border-gray-700 dark:bg-gray-800 dark:before:border-gray-700 dark:before:bg-gray-800;
+}
+
+.fi-simple-page-content:not(:has(.custom-auth-wrapper)) {
+    @apply relative z-10;
+}
+
+/* Auth Enhancer Plugins Isolation */
+.fi-simple-main-ctn:has(.custom-auth-wrapper),
+.fi-simple-main:has(.custom-auth-wrapper) {
+    @apply border-0 bg-transparent p-0 shadow-none ring-0 before:hidden;
+}
+
+/* Main Layout Container */
+.fi-main-ctn {
+    @apply relative h-[calc(100vh-4rem)] justify-between overflow-y-auto border-s border-t border-gray-300 bg-gray-100 lg:rounded-ss-4xl dark:border-gray-700 dark:bg-gray-900;
+}
+
+/* Ensure container pops above sidebar when a modal is active */
+.fi-main-ctn:has(.fi-modal-open) {
+    z-index: 50;
+}
+
+.fi-body.fi-body-has-sidebar-fully-collapsible-on-desktop .fi-main-ctn:not(.fi-main-ctn-sidebar-open) {
+    @apply rounded-ss-none;
+}
+
+.fi-body:not(.fi-body-has-topbar) .fi-main-ctn,
+.fi-body.fi-body-has-top-navigation .fi-main-ctn {
+    @apply rounded-ss-none;
+}
+
+.fi-main {
+    @apply block h-auto min-h-auto;
+}
+
+/* Universal Pill Badges */
+.fi-badge {
+    @apply rounded-full;
+}
+
+/* Modern Rounded Buttons & Button Groups */
+.fi-btn {
+    @apply rounded-xl;
+}
+
+.fi-btn-group {
+    @apply rounded-xl;
+
+    & > .fi-btn {
+        @apply rounded-none;
+
+        &:nth-child(1 of .fi-btn) {
+            @apply rounded-s-xl;
+        }
+
+        &:nth-last-child(1 of .fi-btn) {
+            @apply rounded-e-xl;
+        }
+    }
+}
+
+/* Toggle Buttons (Segmented Controls) */
+.fi-fo-toggle-buttons.fi-btn-group {
+    @apply rounded-xl;
+}
+
+.fi-fo-toggle-buttons:not(.fi-btn-group) .fi-btn {
+    @apply rounded-xl;
+}
+
+/* Tooltip Modern Rounded Finish */
+.tippy-box {
+    @apply rounded-xl font-medium;
+}
+
+/* Upstream source: sleek/resources/css/panel/global-search.css */
+.fi-global-search-results-ctn {
+    @apply overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl ring-0 dark:border-gray-700 dark:bg-gray-800;
+}
+
+.fi-global-search-result-group-header {
+    @apply border-b border-gray-200 bg-gray-50 px-4 py-2.5 text-xs font-semibold tracking-wider text-gray-500 dark:border-gray-700/60 dark:bg-gray-800/90 dark:text-gray-400;
+}
+
+.fi-global-search-result-group-results {
+    @apply divide-y divide-gray-100 bg-white dark:divide-white/5 dark:bg-gray-800;
+}
+
+.fi-global-search-result {
+    @apply transition-colors duration-150;
+}
+
+/* Upstream source: sleek/resources/css/panel/sidebar.css */
+.fi-tenant-menu-trigger {
+    @apply rounded-full px-4;
+}
+
+.fi-sidebar-open .fi-sidebar-item .fi-sidebar-item-btn {
+    @apply rounded-full px-4;
+}
+
+/* Prevent Sidebar Menu Items from bleeding wide across the screen */
+.fi-sidebar-item {
+    position: relative;
+    max-width: 100%;
+}
+
+.fi-sidebar-item .fi-sidebar-item-btn {
+    max-width: 100%;
+    width: 100%;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    @apply bg-primary-600 dark:bg-primary-500 rounded-full shadow-sm transition-all duration-300;
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-grouped-border-part {
+    @apply bg-gray-50 transition-all duration-300 dark:bg-gray-800;
+}
+
+/* Ensure Active items have high contrast pure white text and icon in both light & dark mode */
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-icon,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn svg {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 9999px !important;
+}
+
+.fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+.fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn {
+    background-color: var(--color-gray-100, #f3f4f6);
+    border-radius: 9999px !important;
+}
+
+.dark .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+html.dark .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+html.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+body.dark .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+body.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 9999px !important;
+}
+
+.fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-sidebar-item-label {
+    color: #111827;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-sidebar-item-label,
+html.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-sidebar-item-label,
+body.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-sidebar-item-label {
+    color: #ffffff !important;
+}
+
+.fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-icon,
+.fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn svg {
+    color: #374151;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-icon,
+.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn svg,
+html.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-icon,
+html.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn svg,
+body.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-icon,
+body.dark .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn svg {
+    color: #f1f5f9 !important;
+}
+
+.fi-sidebar-item:hover.fi-active > .fi-sidebar-item-btn {
+    @apply bg-primary-500 dark:bg-primary-600;
+}
+
+.fi-sidebar-item:hover.fi-active .fi-sidebar-item-grouped-border-part {
+    @apply bg-gray-50 transition-all duration-300 dark:bg-gray-800;
+}
+
+.fi-sidebar-item:hover.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar-item:hover.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item:hover.fi-active > .fi-sidebar-item-btn .fi-icon,
+.fi-sidebar-item:hover.fi-active > .fi-sidebar-item-btn svg {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.fi-sidebar-item .fi-sidebar-item-badge-ctn .fi-badge {
+    @apply bg-primary-600 dark:bg-primary-500 rounded-full text-white;
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-badge-ctn .fi-badge {
+    @apply bg-primary-50 text-primary-900;
+}
+
+/* Upstream source: sleek/resources/css/panel/topbar.css */
+/* Topbar */
+.fi-topbar {
+    @apply relative bg-white shadow-none ring-0 dark:bg-gray-800;
+}
+
+/* Topbar items */
+.fi-topbar-item .fi-topbar-item-btn {
+    @apply rounded-full px-4;
+}
+
+.fi-topbar-item.fi-active .fi-topbar-item-btn {
+    @apply bg-primary-600 dark:bg-primary-500 rounded-full shadow-sm transition-all duration-300;
+}
+
+.fi-topbar-item.fi-active .fi-topbar-item-label,
+.fi-topbar-item.fi-active .fi-topbar-item-icon,
+.fi-topbar-item.fi-active .fi-topbar-group-toggle-icon {
+    @apply text-primary-50;
+}
+
+.fi-topbar-item .fi-topbar-item-btn .fi-badge {
+    @apply bg-primary-600 dark:bg-primary-500 rounded-full text-white;
+}
+
+.fi-topbar-item.fi-active .fi-topbar-item-btn .fi-badge {
+    @apply bg-primary-50 text-primary-900;
+}
+
+.fi-topbar-nav-groups .fi-dropdown .fi-badge {
+    @apply bg-primary-600 dark:bg-primary-500 rounded-full text-white;
+}
+
+/* Upstream source: sleek/resources/css/panel/section.css */
+/* Contained Sections (Standard Cards) */
+.fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *) {
+    @apply rounded-[calc(var(--radius-2xl)-var(--spacing))] border border-gray-300 bg-white p-1 shadow-none ring-0 dark:border-gray-700 dark:bg-gray-800;
+}
+
+/* Aside Sections (e.g. Profile Page & Aside Forms) */
+.fi-section.fi-aside {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 0.5rem;
+}
+
+.fi-section.fi-aside > .fi-section-header {
+    @apply pe-4 pt-2;
+}
+
+.fi-section.fi-aside > .fi-section-content-ctn {
+    @apply overflow-hidden rounded-2xl border border-gray-300 bg-white shadow-none ring-0 dark:border-gray-700 dark:bg-gray-800;
+}
+
+/* Preserve Filament's schema grid display on ancestors of aside sections.
+ * The old div:has() rules changed grid containers into flex columns and
+ * stripped card padding across nested forms and infolists.
+ */
+
+/* Uncontained Sections & Stats Overview Container: eliminate outer background plates between stat items */
+.fi-section-not-contained,
+.fi-sc-section-not-contained,
+.fi-wi-stats-overview,
+.fi-wi-stats-overview .fi-section,
+.fi-wi-stats-overview .fi-sc-section {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* Callouts & Notice Cards */
+.fi-callout {
+    @apply rounded-2xl border border-gray-300 bg-white shadow-none ring-0 dark:border-gray-700 dark:bg-gray-800;
+}
+
+/* Contained Empty States */
+.fi-empty-state:not(.fi-empty-state-not-contained) {
+    @apply rounded-2xl border border-gray-300 bg-white shadow-none ring-0 dark:border-gray-700 dark:bg-gray-800;
+}
+
+/* Upstream source: sleek/resources/css/panel/modal.css */
+.fi-modal-window {
+    @apply rounded-2xl;
+}
+
+/* Slide-over Drawers: Keep inner curved edge while making screen edge flush */
+.fi-modal.fi-modal-slide-over-from-end .fi-modal-window {
+    @apply rounded-s-2xl rounded-e-none;
+}
+
+.fi-modal.fi-modal-slide-over-from-start .fi-modal-window {
+    @apply rounded-s-none rounded-e-2xl;
+}
+
+/* Cinematic Modal Backdrop Blur */
+.fi-modal-close-overlay {
+    backdrop-filter: blur(8px) saturate(130%);
+    -webkit-backdrop-filter: blur(8px) saturate(130%);
+}
+
+/* Sticky Modal Header and Footer Rounded Boundaries */
+.fi-modal.fi-modal-has-sticky-header > .fi-modal-window-ctn > .fi-modal-window > .fi-modal-header {
+    @apply rounded-t-2xl;
+}
+
+.fi-modal.fi-modal-has-sticky-footer > .fi-modal-window-ctn > .fi-modal-window > .fi-modal-footer {
+    @apply rounded-b-2xl;
+}
+
+/* Slide-over Drawers Sticky Header and Footer: keep screen edge flush */
+.fi-modal.fi-modal-slide-over-from-end.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header {
+    @apply rounded-ss-2xl rounded-se-none;
+}
+
+.fi-modal.fi-modal-slide-over-from-end.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer {
+    @apply rounded-ee-none rounded-es-2xl;
+}
+
+.fi-modal.fi-modal-slide-over-from-start.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header {
+    @apply rounded-ss-none rounded-se-2xl;
+}
+
+.fi-modal.fi-modal-slide-over-from-start.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer {
+    @apply rounded-ee-2xl rounded-es-none;
+}
+
+/* Ensure modal dialog appears safely on top of headers */
+div.fi-modal {
+    z-index: 9999;
+}
+
+/* Upstream source: sleek/resources/css/panel/notification.css */
+.fi-no-database .fi-no-notification-unread-ctn::before {
+    @apply inset-1 -z-10 h-[calc(100%-0.5rem)] w-[calc(100%-0.5rem)] rounded-[calc(var(--radius-2xl)-var(--spacing))] border border-gray-300 bg-white;
+}
+
+.dark .fi-no-database .fi-no-notification-unread-ctn::before {
+    @apply border-gray-700 bg-gray-800;
+}
+
+.fi-no-database .fi-no-notification-unread-ctn {
+    @apply relative z-0 mx-3 my-1.5 rounded-2xl border border-gray-300 bg-gray-50 dark:border-gray-700 dark:bg-gray-800;
+}
+
+/* Upstream source: sleek/resources/css/panel/dropdown.css */
+.fi-dropdown-panel {
+    @apply overflow-hidden rounded-2xl shadow-xl dark:bg-gray-800;
+    z-index: 50 !important;
+}
+
+.fi-dropdown-list {
+    @apply flex flex-col gap-0.5 p-1.5;
+}
+
+.fi-dropdown-list-item {
+    @apply rounded-xl transition-all duration-150;
+}
+
+.fi-dropdown-header {
+    @apply rounded-xl;
+}
+
+/* Ensure active dropdown within table cells or rows floats above siblings only when actively open */
+.fi-ta-row:has([aria-expanded='true']),
+.fi-ta-cell:has([aria-expanded='true']),
+.fi-ta-row:has(.fi-dropdown-open),
+.fi-ta-cell:has(.fi-dropdown-open),
+.fi-ta-row:has(.fi-dropdown-panel:not([style*='display: none']):not([hidden])),
+.fi-ta-cell:has(.fi-dropdown-panel:not([style*='display: none']):not([hidden])) {
+    position: relative;
+    z-index: 30;
+}
+
+.fi-topbar .fi-user-menu-trigger {
+    @apply overflow-hidden rounded-full;
+}
+
+.fi-theme-switcher {
+    @apply rounded-xl p-0.5;
+}
+
+.fi-theme-switcher button {
+    @apply rounded-lg transition-all duration-150;
+}
+
+/* Upstream source: sleek/resources/css/panel/tabs.css */
+.fi-tabs {
+    @apply relative z-10 rounded-2xl border border-gray-300 bg-gray-50 p-3 shadow-none ring-0 before:absolute before:inset-1 before:-z-10 before:rounded-[calc(var(--radius-2xl)-var(--spacing))] before:border before:border-gray-300 before:bg-white dark:border-gray-700 dark:bg-gray-800 dark:before:border-gray-700 dark:before:bg-gray-800;
+}
+
+/* Upstream source: sleek/resources/css/panel/modes.css */
+/* =========================================
+   OLED / Pure Black Dark Mode
+   ========================================= */
+/* OLED Gray Palette Neutralization (Eliminate Slate Blue in Dark Mode) */
+.dark.sleek-oled,
+html.dark.sleek-oled,
+body.dark.sleek-oled {
+    --color-gray-950: #000000 !important;
+    --color-gray-900: #09090b !important;
+    --color-gray-800: #121215 !important;
+    --color-gray-700: #27272a !important;
+    --color-gray-600: #3f3f46 !important;
+    --gray-950: 0, 0, 0 !important;
+    --gray-900: 9, 9, 11 !important;
+    --gray-800: 18, 18, 21 !important;
+    --gray-700: 39, 39, 42 !important;
+    --gray-600: 63, 63, 70 !important;
+}
+
+/* Force All Tailwind Slate/Gray Dark Containers in OLED Mode to Pure Dark */
+.dark.sleek-oled [class*='dark:bg-gray-900'],
+.dark.sleek-oled [class*='dark:bg-gray-800'],
+html.dark.sleek-oled [class*='dark:bg-gray-900'],
+html.dark.sleek-oled [class*='dark:bg-gray-800'],
+body.dark.sleek-oled [class*='dark:bg-gray-900'],
+body.dark.sleek-oled [class*='dark:bg-gray-800'] {
+    background-color: #09090b !important;
+}
+
+.dark.sleek-oled [class*='dark:border-gray-800'],
+.dark.sleek-oled [class*='dark:border-gray-700'],
+html.dark.sleek-oled [class*='dark:border-gray-800'],
+html.dark.sleek-oled [class*='dark:border-gray-700'],
+body.dark.sleek-oled [class*='dark:border-gray-800'],
+body.dark.sleek-oled [class*='dark:border-gray-700'] {
+    border-color: #27272a !important;
+}
+
+.dark.sleek-oled .fi-body,
+.dark .sleek-oled.fi-body,
+.dark body.sleek-oled,
+.dark.sleek-oled,
+html.dark.sleek-oled,
+html.dark.sleek-oled body,
+.dark body.sleek-oled .fi-topbar,
+.dark body.sleek-oled .fi-simple-main-ctn:not(:has(.custom-auth-wrapper)) {
+    background-color: #000000 !important;
+}
+
+/* Sidebar in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-sidebar,
+.dark .sleek-oled .fi-sidebar,
+.dark body.sleek-oled .fi-sidebar,
+html.dark.sleek-oled .fi-sidebar,
+body.dark.sleek-oled .fi-sidebar {
+    background-color: #000000 !important;
+    border-inline-end-color: #27272a !important;
+    border-right-color: #27272a !important;
+}
+
+.dark.sleek-oled .fi-sidebar-header,
+.dark.sleek-oled .fi-sidebar-footer,
+.dark.sleek-oled .fi-sidebar-header-ctn,
+html.dark.sleek-oled .fi-sidebar-header,
+html.dark.sleek-oled .fi-sidebar-footer,
+html.dark.sleek-oled .fi-sidebar-header-ctn,
+body.dark.sleek-oled .fi-sidebar-header,
+body.dark.sleek-oled .fi-sidebar-footer {
+    background-color: #000000 !important;
+    border-color: #27272a !important;
+}
+
+/* Main Container in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-main-ctn,
+.dark body.sleek-oled .fi-main-ctn,
+html.dark.sleek-oled .fi-main-ctn,
+body.dark.sleek-oled .fi-main-ctn {
+    background-color: #000000 !important;
+    border-color: #27272a !important;
+}
+
+/* Cards, Tables, Widgets, and Sections in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-ta,
+.dark body.sleek-oled .fi-ta,
+.dark.sleek-oled .fi-ta-ctn,
+.dark body.sleek-oled .fi-ta-ctn,
+.dark.sleek-oled .fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+.dark body.sleek-oled .fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+.dark.sleek-oled .fi-section.fi-aside > .fi-section-content-ctn,
+.dark body.sleek-oled .fi-section.fi-aside > .fi-section-content-ctn,
+.dark.sleek-oled .fi-sc-section:not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+.dark body.sleek-oled .fi-sc-section:not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+.dark.sleek-oled .fi-wi-widget:not(.fi-wi-stats-overview),
+.dark body.sleek-oled .fi-wi-widget:not(.fi-wi-stats-overview),
+.dark.sleek-oled .fi-wi-stats-overview-stat,
+.dark body.sleek-oled .fi-wi-stats-overview-stat,
+.dark.sleek-oled .fi-simple-main:not(:has(.custom-auth-wrapper)),
+.dark body.sleek-oled .fi-simple-main:not(:has(.custom-auth-wrapper)),
+html.dark.sleek-oled .fi-ta,
+html.dark.sleek-oled .fi-ta-ctn,
+html.dark.sleek-oled .fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+html.dark.sleek-oled .fi-section.fi-aside > .fi-section-content-ctn,
+html.dark.sleek-oled .fi-sc-section:not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+html.dark.sleek-oled .fi-wi-widget:not(.fi-wi-stats-overview),
+html.dark.sleek-oled .fi-wi-stats-overview-stat,
+body.dark.sleek-oled .fi-ta,
+body.dark.sleek-oled .fi-ta-ctn,
+body.dark.sleek-oled .fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+body.dark.sleek-oled .fi-section.fi-aside > .fi-section-content-ctn,
+body.dark.sleek-oled .fi-sc-section:not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+body.dark.sleek-oled .fi-wi-widget:not(.fi-wi-stats-overview),
+body.dark.sleek-oled .fi-wi-stats-overview-stat {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+/* Individual Stats Overview Stat Cards in OLED Mode (Ensure crisp 1px border) */
+.dark.sleek-oled .fi-wi-stats-overview-stat,
+.dark body.sleek-oled .fi-wi-stats-overview-stat,
+html.dark.sleek-oled .fi-wi-stats-overview-stat,
+body.dark.sleek-oled .fi-wi-stats-overview-stat {
+    background-color: #09090b !important;
+    border: 1px solid #27272a !important;
+    box-shadow: none !important;
+}
+
+/* Ensure Aside Sections and Stats Overview Containers in OLED Mode Have No Enclosing Box */
+.dark.sleek-oled .fi-section.fi-aside,
+html.dark.sleek-oled .fi-section.fi-aside,
+body.dark.sleek-oled .fi-section.fi-aside,
+.dark.sleek-oled .fi-wi-stats-overview,
+.dark.sleek-oled .fi-wi-stats-overview .fi-section,
+.dark.sleek-oled .fi-wi-stats-overview .fi-sc-section,
+.dark.sleek-oled .fi-section-not-contained,
+.dark.sleek-oled .fi-sc-section-not-contained,
+html.dark.sleek-oled .fi-wi-stats-overview,
+html.dark.sleek-oled .fi-wi-stats-overview .fi-section,
+html.dark.sleek-oled .fi-wi-stats-overview .fi-sc-section,
+html.dark.sleek-oled .fi-section-not-contained,
+html.dark.sleek-oled .fi-sc-section-not-contained,
+body.dark.sleek-oled .fi-wi-stats-overview,
+body.dark.sleek-oled .fi-wi-stats-overview .fi-section,
+body.dark.sleek-oled .fi-wi-stats-overview .fi-sc-section,
+body.dark.sleek-oled .fi-section-not-contained,
+body.dark.sleek-oled .fi-sc-section-not-contained {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* Table Rows & Dividers in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-ta-header,
+.dark.sleek-oled .fi-ta-header-toolbar,
+.dark.sleek-oled .fi-ta-header-cell,
+.dark.sleek-oled .fi-ta-actions-header-cell,
+.dark.sleek-oled .fi-ta-empty-header-cell,
+.dark.sleek-oled .fi-ta-cell,
+.dark.sleek-oled .fi-ta-row,
+.dark.sleek-oled .fi-ta-summary-row,
+.dark.sleek-oled .fi-ta-pagination,
+html.dark.sleek-oled .fi-ta-header,
+html.dark.sleek-oled .fi-ta-header-toolbar,
+html.dark.sleek-oled .fi-ta-header-cell,
+html.dark.sleek-oled .fi-ta-actions-header-cell,
+html.dark.sleek-oled .fi-ta-empty-header-cell,
+html.dark.sleek-oled .fi-ta-cell,
+html.dark.sleek-oled .fi-ta-row,
+html.dark.sleek-oled .fi-ta-summary-row,
+html.dark.sleek-oled .fi-ta-pagination,
+body.dark.sleek-oled .fi-ta-row,
+body.dark.sleek-oled .fi-ta-header-cell,
+body.dark.sleek-oled .fi-ta-actions-header-cell,
+body.dark.sleek-oled .fi-ta-empty-header-cell {
+    border-color: #222225 !important;
+}
+
+.dark.sleek-oled .fi-ta-row:hover,
+html.dark.sleek-oled .fi-ta-row:hover,
+body.dark.sleek-oled .fi-ta-row:hover {
+    background-color: #121215 !important;
+}
+
+/* Inputs and Form Wrappers in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-input-wrp,
+html.dark.sleek-oled .fi-input-wrp,
+body.dark.sleek-oled .fi-input-wrp,
+.dark body.sleek-oled .fi-input-wrp {
+    background-color: #0c0c0e !important;
+    border-color: #27272a !important;
+}
+
+/* Dropdown Panels & Popovers in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-dropdown-panel,
+.dark .sleek-oled .fi-dropdown-panel,
+.dark body.sleek-oled .fi-dropdown-panel,
+html.dark.sleek-oled .fi-dropdown-panel,
+body.dark.sleek-oled .fi-dropdown-panel {
+    background-color: #0c0c0e !important;
+    border: 1px solid #27272a !important;
+    box-shadow:
+        0 16px 36px -8px rgba(0, 0, 0, 0.9),
+        0 0 0 1px #27272a !important;
+}
+
+.dark.sleek-oled .fi-dropdown-list-item:hover,
+.dark .sleek-oled .fi-dropdown-list-item:hover,
+html.dark.sleek-oled .fi-dropdown-list-item:hover,
+body.dark.sleek-oled .fi-dropdown-list-item:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark.sleek-oled .fi-dropdown-header,
+html.dark.sleek-oled .fi-dropdown-header,
+body.dark.sleek-oled .fi-dropdown-header {
+    border-bottom-color: #222225 !important;
+}
+
+/* Theme Switcher in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-theme-switcher,
+.dark .sleek-oled .fi-theme-switcher,
+html.dark.sleek-oled .fi-theme-switcher,
+body.dark.sleek-oled .fi-theme-switcher {
+    background-color: #141416 !important;
+    border: 1px solid #27272a !important;
+}
+
+.dark.sleek-oled .fi-theme-switcher button.fi-active,
+.dark .sleek-oled .fi-theme-switcher button.fi-active,
+html.dark.sleek-oled .fi-theme-switcher button.fi-active,
+body.dark.sleek-oled .fi-theme-switcher button.fi-active {
+    background-color: #27272a !important;
+    color: #ffffff !important;
+}
+
+/* Modals in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-modal-window,
+.dark .sleek-oled .fi-modal-window,
+.dark body.sleek-oled .fi-modal-window,
+html.dark.sleek-oled .fi-modal-window,
+body.dark.sleek-oled .fi-modal-window {
+    background-color: #0c0c0e !important;
+    border: 1px solid #27272a !important;
+    box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.95),
+        0 0 0 1px #27272a !important;
+}
+
+.dark.sleek-oled .fi-modal-header,
+.dark.sleek-oled .fi-modal-footer,
+html.dark.sleek-oled .fi-modal-header,
+html.dark.sleek-oled .fi-modal-footer,
+body.dark.sleek-oled .fi-modal-header,
+body.dark.sleek-oled .fi-modal-footer {
+    border-color: #222225 !important;
+}
+
+/* Notifications in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-no-notification,
+.dark .sleek-oled .fi-no-notification,
+.dark body.sleek-oled .fi-no-notification,
+html.dark.sleek-oled .fi-no-notification,
+body.dark.sleek-oled .fi-no-notification {
+    background-color: #0c0c0e !important;
+    border: 1px solid #27272a !important;
+    box-shadow:
+        0 16px 36px -8px rgba(0, 0, 0, 0.9),
+        0 0 0 1px #27272a !important;
+}
+
+/* Tabs in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-tabs,
+.dark .sleek-oled .fi-tabs,
+html.dark.sleek-oled .fi-tabs,
+body.dark.sleek-oled .fi-tabs,
+.dark.sleek-oled .fi-sc-tabs-tablist,
+html.dark.sleek-oled .fi-sc-tabs-tablist,
+body.dark.sleek-oled .fi-sc-tabs-tablist {
+    background-color: #000000 !important;
+    border-color: #27272a !important;
+}
+
+.dark.sleek-oled .fi-tabs::before,
+.dark .sleek-oled .fi-tabs::before,
+html.dark.sleek-oled .fi-tabs::before,
+body.dark.sleek-oled .fi-tabs::before {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+/* Contained Schema & Form Tabs (like Transaction Edit & Shield Roles) in OLED Mode */
+.dark.sleek-oled .fi-sc-tabs,
+.dark.sleek-oled .fi-sc-tabs.fi-contained,
+.dark.sleek-oled .fi-tabs.fi-contained,
+.dark.sleek-oled .fi-sc-tabs-tab,
+.dark.sleek-oled .fi-tabs-tab,
+html.dark.sleek-oled .fi-sc-tabs,
+html.dark.sleek-oled .fi-sc-tabs.fi-contained,
+html.dark.sleek-oled .fi-tabs.fi-contained,
+html.dark.sleek-oled .fi-sc-tabs-tab,
+html.dark.sleek-oled .fi-tabs-tab,
+body.dark.sleek-oled .fi-sc-tabs,
+body.dark.sleek-oled .fi-sc-tabs.fi-contained,
+body.dark.sleek-oled .fi-tabs.fi-contained,
+body.dark.sleek-oled .fi-sc-tabs-tab,
+body.dark.sleek-oled .fi-tabs-tab {
+    background-color: #09090b !important;
+    border: 1px solid #27272a !important;
+    box-shadow: none !important;
+}
+
+.dark.sleek-oled .fi-sc-tabs.fi-contained > .fi-tabs,
+html.dark.sleek-oled .fi-sc-tabs.fi-contained > .fi-tabs,
+body.dark.sleek-oled .fi-sc-tabs.fi-contained > .fi-tabs {
+    background-color: #0c0c0e !important;
+    border-bottom: 1px solid #27272a !important;
+}
+
+/* Global Search in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-global-search-results-ctn,
+html.dark.sleek-oled .fi-global-search-results-ctn,
+body.dark.sleek-oled .fi-global-search-results-ctn {
+    background-color: #0c0c0e !important;
+    border: 1px solid #27272a !important;
+    box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.95),
+        0 0 0 1px #27272a !important;
+}
+
+.dark.sleek-oled .fi-global-search-result-group-header,
+html.dark.sleek-oled .fi-global-search-result-group-header,
+body.dark.sleek-oled .fi-global-search-result-group-header {
+    background-color: #09090b !important;
+    border-color: #222225 !important;
+}
+
+.dark.sleek-oled .fi-global-search-result-group-results,
+html.dark.sleek-oled .fi-global-search-result-group-results,
+body.dark.sleek-oled .fi-global-search-result-group-results {
+    background-color: #0c0c0e !important;
+}
+
+/* Table Selection Indicator in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-ta-selection-indicator,
+html.dark.sleek-oled .fi-ta-selection-indicator,
+body.dark.sleek-oled .fi-ta-selection-indicator {
+    background-color: #0c0c0e !important;
+    border-color: #222225 !important;
+}
+
+/* Repeaters, Builders & Key-Value in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-fo-repeater-item,
+.dark.sleek-oled .fi-fo-builder-item,
+.dark.sleek-oled .fi-fo-key-value,
+html.dark.sleek-oled .fi-fo-repeater-item,
+html.dark.sleek-oled .fi-fo-builder-item,
+html.dark.sleek-oled .fi-fo-key-value,
+body.dark.sleek-oled .fi-fo-repeater-item,
+body.dark.sleek-oled .fi-fo-builder-item,
+body.dark.sleek-oled .fi-fo-key-value {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+.dark.sleek-oled .fi-fo-repeater-item-header,
+.dark.sleek-oled .fi-fo-builder-item-header,
+html.dark.sleek-oled .fi-fo-repeater-item-header,
+html.dark.sleek-oled .fi-fo-builder-item-header,
+body.dark.sleek-oled .fi-fo-repeater-item-header,
+body.dark.sleek-oled .fi-fo-builder-item-header {
+    background-color: #0c0c0e !important;
+    border-color: #222225 !important;
+}
+
+/* Rich Editor & Markdown Editor in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-fo-rich-editor,
+.dark.sleek-oled .fi-fo-markdown-editor,
+html.dark.sleek-oled .fi-fo-rich-editor,
+html.dark.sleek-oled .fi-fo-markdown-editor,
+body.dark.sleek-oled .fi-fo-rich-editor,
+body.dark.sleek-oled .fi-fo-markdown-editor {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+.dark.sleek-oled .fi-fo-rich-editor-toolbar,
+.dark.sleek-oled .fi-fo-markdown-editor-toolbar,
+html.dark.sleek-oled .fi-fo-rich-editor-toolbar,
+html.dark.sleek-oled .fi-fo-markdown-editor-toolbar,
+body.dark.sleek-oled .fi-fo-rich-editor-toolbar,
+body.dark.sleek-oled .fi-fo-markdown-editor-toolbar {
+    background-color: #0c0c0e !important;
+    border-color: #222225 !important;
+}
+
+/* Wizard in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-sc-wizard.fi-contained,
+.dark.sleek-oled .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header,
+html.dark.sleek-oled .fi-sc-wizard.fi-contained,
+html.dark.sleek-oled .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header,
+body.dark.sleek-oled .fi-sc-wizard.fi-contained,
+body.dark.sleek-oled .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+.dark.sleek-oled .fi-sc-wizard-header,
+html.dark.sleek-oled .fi-sc-wizard-header,
+body.dark.sleek-oled .fi-sc-wizard-header {
+    border-color: #222225 !important;
+}
+
+/* Popover Panels: Date/Time Picker & Color Picker in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-fo-date-time-picker-panel,
+.dark.sleek-oled .fi-fo-color-picker-panel,
+html.dark.sleek-oled .fi-fo-date-time-picker-panel,
+html.dark.sleek-oled .fi-fo-color-picker-panel,
+body.dark.sleek-oled .fi-fo-date-time-picker-panel,
+body.dark.sleek-oled .fi-fo-color-picker-panel {
+    background-color: #09090b !important;
+    border: 1px solid #27272a !important;
+    box-shadow:
+        0 20px 45px -10px rgba(0, 0, 0, 0.95),
+        0 0 0 1px #27272a !important;
+}
+
+/* Infolist Repeatables, Tables & Key-Value in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-in-repeatable.fi-contained > .fi-in-repeatable-item,
+.dark.sleek-oled .fi-in-table-repeatable > table,
+.dark.sleek-oled .fi-in-key-value,
+html.dark.sleek-oled .fi-in-repeatable.fi-contained > .fi-in-repeatable-item,
+html.dark.sleek-oled .fi-in-table-repeatable > table,
+html.dark.sleek-oled .fi-in-key-value,
+body.dark.sleek-oled .fi-in-repeatable.fi-contained > .fi-in-repeatable-item,
+body.dark.sleek-oled .fi-in-table-repeatable > table,
+body.dark.sleek-oled .fi-in-key-value {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+/* Sticky Modal Header and Footer in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-modal.fi-modal-has-sticky-header > .fi-modal-window-ctn > .fi-modal-window > .fi-modal-header,
+.dark.sleek-oled .fi-modal.fi-modal-has-sticky-footer > .fi-modal-window-ctn > .fi-modal-window > .fi-modal-footer,
+html.dark.sleek-oled .fi-modal.fi-modal-has-sticky-header > .fi-modal-window-ctn > .fi-modal-window > .fi-modal-header,
+html.dark.sleek-oled .fi-modal.fi-modal-has-sticky-footer > .fi-modal-window-ctn > .fi-modal-window > .fi-modal-footer,
+body.dark.sleek-oled .fi-modal.fi-modal-has-sticky-header > .fi-modal-window-ctn > .fi-modal-window > .fi-modal-header,
+body.dark.sleek-oled .fi-modal.fi-modal-has-sticky-footer > .fi-modal-window-ctn > .fi-modal-window > .fi-modal-footer {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+/* Table Grouping Header Row in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-ta-group-header-row > td,
+html.dark.sleek-oled .fi-ta-group-header-row > td,
+body.dark.sleek-oled .fi-ta-group-header-row > td {
+    background-color: #0c0c0e !important;
+    border-color: #222225 !important;
+}
+
+/* Fieldset in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-fieldset:not(.fi-fieldset-not-contained),
+html.dark.sleek-oled .fi-fieldset:not(.fi-fieldset-not-contained),
+body.dark.sleek-oled .fi-fieldset:not(.fi-fieldset-not-contained) {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+/* File Upload & FilePond in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-fo-file-upload .filepond--root:not([data-style-panel-layout='compact circle']),
+.dark.sleek-oled .fi-fo-file-upload-editor-window,
+html.dark.sleek-oled .fi-fo-file-upload .filepond--root:not([data-style-panel-layout='compact circle']),
+html.dark.sleek-oled .fi-fo-file-upload-editor-window,
+body.dark.sleek-oled .fi-fo-file-upload .filepond--root:not([data-style-panel-layout='compact circle']),
+body.dark.sleek-oled .fi-fo-file-upload-editor-window {
+    background-color: #0c0c0e !important;
+    border: 1px solid #27272a !important;
+}
+
+/* Callouts & Contained Empty States in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-callout,
+.dark.sleek-oled .fi-empty-state:not(.fi-empty-state-not-contained),
+html.dark.sleek-oled .fi-callout,
+html.dark.sleek-oled .fi-empty-state:not(.fi-empty-state-not-contained),
+body.dark.sleek-oled .fi-callout,
+body.dark.sleek-oled .fi-empty-state:not(.fi-empty-state-not-contained) {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+/* Table Column Layout Panels in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-ta-panel,
+html.dark.sleek-oled .fi-ta-panel,
+body.dark.sleek-oled .fi-ta-panel {
+    background-color: #0c0c0e !important;
+    border-color: #27272a !important;
+}
+
+/* Database Notification Unread Container in OLED Mode (Dark Only) */
+.dark.sleek-oled .fi-no-database .fi-no-notification-unread-ctn,
+html.dark.sleek-oled .fi-no-database .fi-no-notification-unread-ctn,
+body.dark.sleek-oled .fi-no-database .fi-no-notification-unread-ctn {
+    background-color: #0c0c0e !important;
+    border-color: #27272a !important;
+}
+
+.dark.sleek-oled .fi-no-database .fi-no-notification-unread-ctn::before,
+html.dark.sleek-oled .fi-no-database .fi-no-notification-unread-ctn::before,
+body.dark.sleek-oled .fi-no-database .fi-no-notification-unread-ctn::before {
+    background-color: #09090b !important;
+    border-color: #27272a !important;
+}
+
+/* Tooltips in OLED Mode (Dark Only) */
+.dark.sleek-oled .tippy-box,
+html.dark.sleek-oled .tippy-box,
+body.dark.sleek-oled .tippy-box {
+    background-color: #0c0c0e !important;
+    border: 1px solid #27272a !important;
+    border-radius: 0.75rem !important;
+    box-shadow:
+        0 10px 25px -4px rgba(0, 0, 0, 0.95),
+        0 0 0 1px #27272a !important;
+    color: #f4f4f5 !important;
+}
+
+.dark.sleek-oled .tippy-arrow,
+html.dark.sleek-oled .tippy-arrow,
+body.dark.sleek-oled .tippy-arrow {
+    color: #0c0c0e !important;
+}
+
+/* =========================================
+   Subtle Radius Mode
+   ========================================= */
+.sleek-radius-subtle .fi-main-ctn,
+html.sleek-radius-subtle .fi-main-ctn {
+    border-radius: 1rem !important;
+}
+
+.sleek-radius-subtle .fi-simple-main:not(:has(.custom-auth-wrapper)),
+.sleek-radius-subtle .fi-ta,
+.sleek-radius-subtle .fi-ta-ctn,
+.sleek-radius-subtle .fi-section,
+.sleek-radius-subtle .fi-section.fi-aside > .fi-section-content-ctn,
+.sleek-radius-subtle .fi-sc-section,
+.sleek-radius-subtle .fi-wi-stats-overview-stat,
+.sleek-radius-subtle .fi-wi-widget,
+.sleek-radius-subtle .fi-modal-window,
+.sleek-radius-subtle .fi-dropdown-panel,
+.sleek-radius-subtle .fi-no-notification,
+.sleek-radius-subtle .fi-tabs,
+.sleek-radius-subtle .fi-global-search-results-ctn,
+.sleek-radius-subtle .fi-fo-repeater-item,
+.sleek-radius-subtle .fi-fo-builder-item,
+.sleek-radius-subtle .fi-fo-key-value,
+.sleek-radius-subtle .fi-fo-rich-editor,
+.sleek-radius-subtle .fi-fo-markdown-editor,
+.sleek-radius-subtle .fi-sc-wizard.fi-contained,
+.sleek-radius-subtle .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header,
+.sleek-radius-subtle .fi-fo-date-time-picker-panel,
+.sleek-radius-subtle .fi-fo-color-picker-panel,
+.sleek-radius-subtle .fi-in-repeatable.fi-contained > .fi-in-repeatable-item,
+.sleek-radius-subtle .fi-in-table-repeatable > table,
+.sleek-radius-subtle .fi-in-key-value,
+.sleek-radius-subtle .fi-fieldset:not(.fi-fieldset-not-contained),
+.sleek-radius-subtle .fi-fo-file-upload .filepond--root:not([data-style-panel-layout='compact circle']),
+.sleek-radius-subtle .fi-fo-file-upload-editor-window,
+.sleek-radius-subtle .fi-callout,
+.sleek-radius-subtle .fi-empty-state:not(.fi-empty-state-not-contained),
+.sleek-radius-subtle .fi-ta-panel,
+html.sleek-radius-subtle .fi-simple-main:not(:has(.custom-auth-wrapper)),
+html.sleek-radius-subtle .fi-ta,
+html.sleek-radius-subtle .fi-ta-ctn,
+html.sleek-radius-subtle .fi-section,
+html.sleek-radius-subtle .fi-section.fi-aside > .fi-section-content-ctn,
+html.sleek-radius-subtle .fi-sc-section,
+html.sleek-radius-subtle .fi-wi-stats-overview-stat,
+html.sleek-radius-subtle .fi-wi-widget,
+html.sleek-radius-subtle .fi-modal-window,
+html.sleek-radius-subtle .fi-dropdown-panel,
+html.sleek-radius-subtle .fi-no-notification,
+html.sleek-radius-subtle .fi-tabs,
+html.sleek-radius-subtle .fi-global-search-results-ctn,
+html.sleek-radius-subtle .fi-fo-repeater-item,
+html.sleek-radius-subtle .fi-fo-builder-item,
+html.sleek-radius-subtle .fi-fo-key-value,
+html.sleek-radius-subtle .fi-fo-rich-editor,
+html.sleek-radius-subtle .fi-fo-markdown-editor,
+html.sleek-radius-subtle .fi-sc-wizard.fi-contained,
+html.sleek-radius-subtle .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header,
+html.sleek-radius-subtle .fi-fo-date-time-picker-panel,
+html.sleek-radius-subtle .fi-fo-color-picker-panel,
+html.sleek-radius-subtle .fi-in-repeatable.fi-contained > .fi-in-repeatable-item,
+html.sleek-radius-subtle .fi-in-table-repeatable > table,
+html.sleek-radius-subtle .fi-in-key-value,
+html.sleek-radius-subtle .fi-fieldset:not(.fi-fieldset-not-contained),
+html.sleek-radius-subtle .fi-fo-file-upload .filepond--root:not([data-style-panel-layout='compact circle']),
+html.sleek-radius-subtle .fi-fo-file-upload-editor-window,
+html.sleek-radius-subtle .fi-callout,
+html.sleek-radius-subtle .fi-empty-state:not(.fi-empty-state-not-contained),
+html.sleek-radius-subtle .fi-ta-panel,
+body.sleek-radius-subtle .fi-tabs {
+    border-radius: 0.75rem !important;
+}
+
+.sleek-radius-subtle .fi-btn,
+.sleek-radius-subtle .fi-btn-group,
+html.sleek-radius-subtle .fi-btn,
+html.sleek-radius-subtle .fi-btn-group,
+body.sleek-radius-subtle .fi-btn,
+body.sleek-radius-subtle .fi-btn-group {
+    border-radius: 0.5rem !important;
+}
+
+.sleek-radius-subtle .fi-btn-group > .fi-btn:nth-child(1 of .fi-btn),
+html.sleek-radius-subtle .fi-btn-group > .fi-btn:nth-child(1 of .fi-btn),
+body.sleek-radius-subtle .fi-btn-group > .fi-btn:nth-child(1 of .fi-btn) {
+    border-top-left-radius: 0.5rem !important;
+    border-bottom-left-radius: 0.5rem !important;
+}
+
+.sleek-radius-subtle .fi-btn-group > .fi-btn:nth-last-child(1 of .fi-btn),
+html.sleek-radius-subtle .fi-btn-group > .fi-btn:nth-last-child(1 of .fi-btn),
+body.sleek-radius-subtle .fi-btn-group > .fi-btn:nth-last-child(1 of .fi-btn) {
+    border-top-right-radius: 0.5rem !important;
+    border-bottom-right-radius: 0.5rem !important;
+}
+
+.sleek-radius-subtle .fi-modal.fi-modal-slide-over-from-end .fi-modal-window,
+html.sleek-radius-subtle .fi-modal.fi-modal-slide-over-from-end .fi-modal-window,
+body.sleek-radius-subtle .fi-modal.fi-modal-slide-over-from-end .fi-modal-window {
+    border-top-left-radius: 0.75rem !important;
+    border-bottom-left-radius: 0.75rem !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-end.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header,
+html.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-end.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header,
+body.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-end.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header {
+    border-top-left-radius: 0.75rem !important;
+    border-top-right-radius: 0 !important;
+}
+
+.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-end.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer,
+html.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-end.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer,
+body.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-end.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer {
+    border-bottom-left-radius: 0.75rem !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.sleek-radius-subtle .fi-modal.fi-modal-slide-over-from-start .fi-modal-window,
+html.sleek-radius-subtle .fi-modal.fi-modal-slide-over-from-start .fi-modal-window,
+body.sleek-radius-subtle .fi-modal.fi-modal-slide-over-from-start .fi-modal-window {
+    border-top-right-radius: 0.75rem !important;
+    border-bottom-right-radius: 0.75rem !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-start.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header,
+html.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-start.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header,
+body.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-start.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header {
+    border-top-right-radius: 0.75rem !important;
+    border-top-left-radius: 0 !important;
+}
+
+.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-start.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer,
+html.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-start.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer,
+body.sleek-radius-subtle
+    .fi-modal.fi-modal-slide-over-from-start.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer {
+    border-bottom-right-radius: 0.75rem !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+.sleek-radius-subtle .fi-tabs::before,
+html.sleek-radius-subtle .fi-tabs::before,
+body.sleek-radius-subtle .fi-tabs::before {
+    border-radius: 0.5rem !important;
+}
+
+/* =========================================
+   Native Thin / Sleek Scrollbars Mode
+   ========================================= */
+.sleek-scrollbars *,
+html.sleek-scrollbars *,
+body.sleek-scrollbars * {
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(156, 163, 175, 0.45) transparent !important;
+}
+
+.sleek-scrollbars *::-webkit-scrollbar,
+html.sleek-scrollbars *::-webkit-scrollbar,
+body.sleek-scrollbars *::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+
+.sleek-scrollbars *::-webkit-scrollbar-track,
+html.sleek-scrollbars *::-webkit-scrollbar-track,
+body.sleek-scrollbars *::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+.sleek-scrollbars *::-webkit-scrollbar-thumb,
+html.sleek-scrollbars *::-webkit-scrollbar-thumb,
+body.sleek-scrollbars *::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.4) !important;
+    border-radius: 9999px !important;
+}
+
+.sleek-scrollbars *::-webkit-scrollbar-thumb:hover,
+html.sleek-scrollbars *::-webkit-scrollbar-thumb:hover,
+body.sleek-scrollbars *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.7) !important;
+}
+
+.dark.sleek-scrollbars *,
+.dark .sleek-scrollbars *,
+.dark body.sleek-scrollbars *,
+html.dark.sleek-scrollbars * {
+    scrollbar-color: rgba(107, 114, 128, 0.5) transparent !important;
+}
+
+.dark.sleek-scrollbars *::-webkit-scrollbar-thumb,
+.dark .sleek-scrollbars *::-webkit-scrollbar-thumb,
+.dark body.sleek-scrollbars *::-webkit-scrollbar-thumb,
+html.dark.sleek-scrollbars *::-webkit-scrollbar-thumb {
+    background-color: rgba(107, 114, 128, 0.4) !important;
+}
+
+.dark.sleek-scrollbars *::-webkit-scrollbar-thumb:hover,
+.dark .sleek-scrollbars *::-webkit-scrollbar-thumb:hover,
+.dark body.sleek-scrollbars *::-webkit-scrollbar-thumb:hover,
+html.dark.sleek-scrollbars *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.7) !important;
+}
+
+/* =========================================
+   Compact / High Density Mode
+   ========================================= */
+/* Table Header Cells */
+.sleek-compact .fi-ta-header-cell,
+.sleek-compact .fi-ta-actions-header-cell,
+.sleek-compact .fi-ta-empty-header-cell,
+html.sleek-compact .fi-ta-header-cell,
+html.sleek-compact .fi-ta-actions-header-cell,
+html.sleek-compact .fi-ta-empty-header-cell,
+body.sleek-compact .fi-ta-header-cell,
+body.sleek-compact .fi-ta-actions-header-cell,
+body.sleek-compact .fi-ta-empty-header-cell {
+    padding-top: 0.375rem !important;
+    padding-bottom: 0.375rem !important;
+    padding-block: 0.375rem !important;
+    font-size: 0.8125rem !important;
+}
+
+/* Table Column Cells & All Contents */
+.sleek-compact .fi-ta-cell,
+html.sleek-compact .fi-ta-cell,
+body.sleek-compact .fi-ta-cell,
+.sleek-compact .fi-ta-col,
+html.sleek-compact .fi-ta-col,
+body.sleek-compact .fi-ta-col,
+.sleek-compact .fi-ta-text,
+html.sleek-compact .fi-ta-text,
+body.sleek-compact .fi-ta-text,
+.sleek-compact .fi-ta-text-item,
+html.sleek-compact .fi-ta-text-item,
+body.sleek-compact .fi-ta-text-item,
+.sleek-compact .fi-ta-icon,
+html.sleek-compact .fi-ta-icon,
+body.sleek-compact .fi-ta-icon,
+.sleek-compact .fi-ta-image,
+html.sleek-compact .fi-ta-image,
+body.sleek-compact .fi-ta-image,
+.sleek-compact .fi-ta-checkbox,
+html.sleek-compact .fi-ta-checkbox,
+body.sleek-compact .fi-ta-checkbox,
+.sleek-compact .fi-ta-color,
+html.sleek-compact .fi-ta-color,
+body.sleek-compact .fi-ta-color,
+.sleek-compact .fi-ta-select,
+html.sleek-compact .fi-ta-select,
+body.sleek-compact .fi-ta-select,
+.sleek-compact .fi-ta-text-input,
+html.sleek-compact .fi-ta-text-input,
+body.sleek-compact .fi-ta-text-input,
+.sleek-compact .fi-ta-toggle,
+html.sleek-compact .fi-ta-toggle,
+body.sleek-compact .fi-ta-toggle,
+.sleek-compact .fi-ta-selection-cell,
+html.sleek-compact .fi-ta-selection-cell,
+body.sleek-compact .fi-ta-selection-cell,
+.sleek-compact .fi-ta-actions,
+html.sleek-compact .fi-ta-actions,
+body.sleek-compact .fi-ta-actions,
+.sleek-compact .fi-ta-cell.fi-ta-summary-row-heading-cell,
+html.sleek-compact .fi-ta-cell.fi-ta-summary-row-heading-cell,
+.sleek-compact .fi-ta-summary-header-cell,
+html.sleek-compact .fi-ta-summary-header-cell {
+    padding-top: 0.3125rem !important;
+    padding-bottom: 0.3125rem !important;
+    padding-block: 0.3125rem !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.25rem !important;
+}
+
+/* Compact Table Rows */
+.sleek-compact .fi-ta-row,
+html.sleek-compact .fi-ta-row,
+body.sleek-compact .fi-ta-row {
+    height: auto !important;
+    min-height: 2.125rem !important;
+}
+
+/* Table Header & Toolbar */
+.sleek-compact .fi-ta-header,
+html.sleek-compact .fi-ta-header,
+body.sleek-compact .fi-ta-header {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    padding-block: 0.5rem !important;
+}
+
+.sleek-compact .fi-ta-header-toolbar,
+html.sleek-compact .fi-ta-header-toolbar,
+body.sleek-compact .fi-ta-header-toolbar {
+    gap: 0.375rem !important;
+}
+
+/* Page Layout Spacing */
+.sleek-compact .fi-page-header-main-ctn,
+html.sleek-compact .fi-page-header-main-ctn,
+body.sleek-compact .fi-page-header-main-ctn {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    padding-block: 1rem !important;
+    row-gap: 1rem !important;
+    gap: 1rem !important;
+}
+
+.sleek-compact .fi-page-content,
+html.sleek-compact .fi-page-content,
+body.sleek-compact .fi-page-content {
+    row-gap: 1rem !important;
+    gap: 1rem !important;
+}
+
+/* Page Header & Headings */
+.sleek-compact .fi-header,
+html.sleek-compact .fi-header,
+body.sleek-compact .fi-header {
+    gap: 0.75rem !important;
+}
+
+.sleek-compact .fi-header-heading,
+html.sleek-compact .fi-header-heading,
+body.sleek-compact .fi-header-heading {
+    font-size: 1.375rem !important;
+    line-height: 1.75rem !important;
+}
+
+/* Buttons */
+.sleek-compact .fi-btn,
+html.sleek-compact .fi-btn,
+body.sleek-compact .fi-btn {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    padding-inline: 0.75rem !important;
+    padding-block: 0.25rem !important;
+    min-height: 2rem !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.25rem !important;
+    gap: 0.375rem !important;
+}
+
+.sleek-compact .fi-btn .fi-icon,
+html.sleek-compact .fi-btn .fi-icon,
+body.sleek-compact .fi-btn .fi-icon {
+    width: 1rem !important;
+    height: 1rem !important;
+}
+
+/* Widgets & Grid Spacing */
+.sleek-compact .fi-wi,
+html.sleek-compact .fi-wi,
+body.sleek-compact .fi-wi {
+    gap: 0.875rem !important;
+}
+
+/* Stats Overview Widget */
+.sleek-compact .fi-wi-stats-overview,
+html.sleek-compact .fi-wi-stats-overview,
+body.sleek-compact .fi-wi-stats-overview {
+    gap: 0.75rem !important;
+}
+
+.sleek-compact .fi-wi-stats-overview-stat,
+html.sleek-compact .fi-wi-stats-overview-stat,
+body.sleek-compact .fi-wi-stats-overview-stat {
+    padding: 0.75rem 1rem !important;
+}
+
+.sleek-compact .fi-wi-stats-overview-stat-content,
+html.sleek-compact .fi-wi-stats-overview-stat-content,
+body.sleek-compact .fi-wi-stats-overview-stat-content {
+    gap: 0.25rem !important;
+    row-gap: 0.25rem !important;
+}
+
+.sleek-compact .fi-wi-stats-overview-stat-value,
+html.sleek-compact .fi-wi-stats-overview-stat-value,
+body.sleek-compact .fi-wi-stats-overview-stat-value {
+    font-size: 1.375rem !important;
+    line-height: 1.75rem !important;
+}
+
+.sleek-compact .fi-wi-stats-overview-stat-label,
+html.sleek-compact .fi-wi-stats-overview-stat-label,
+body.sleek-compact .fi-wi-stats-overview-stat-label {
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+}
+
+.sleek-compact .fi-wi-stats-overview-stat-description,
+html.sleek-compact .fi-wi-stats-overview-stat-description,
+body.sleek-compact .fi-wi-stats-overview-stat-description {
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+    margin-top: 0.125rem !important;
+}
+
+.sleek-compact .fi-wi-stats-overview-stat-label-ctn .fi-icon,
+html.sleek-compact .fi-wi-stats-overview-stat-label-ctn .fi-icon,
+body.sleek-compact .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+    width: 0.9375rem !important;
+    height: 0.9375rem !important;
+}
+
+/* Sections & Cards */
+.sleek-compact .fi-section > .fi-section-header,
+.sleek-compact .fi-section:not(.fi-aside) > .fi-section-header,
+html.sleek-compact .fi-section > .fi-section-header,
+body.sleek-compact .fi-section > .fi-section-header {
+    padding: 0.4375rem 0.875rem !important;
+}
+
+.sleek-compact .fi-section > .fi-section-content-ctn > .fi-section-content,
+.sleek-compact
+    .fi-section:not(.fi-section-not-contained):not(.fi-divided)
+    > .fi-section-content-ctn
+    > .fi-section-content,
+.sleek-compact .fi-section.fi-divided > .fi-section-content-ctn > .fi-section-content > *,
+html.sleek-compact .fi-section > .fi-section-content-ctn > .fi-section-content,
+body.sleek-compact .fi-section > .fi-section-content-ctn > .fi-section-content {
+    padding: 0.625rem 0.875rem !important;
+}
+
+.sleek-compact .fi-section-header-heading,
+html.sleek-compact .fi-section-header-heading,
+body.sleek-compact .fi-section-header-heading {
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+}
+
+/* Forms & Field Spacing */
+.sleek-compact .fi-fo-field-wrp,
+html.sleek-compact .fi-fo-field-wrp,
+body.sleek-compact .fi-fo-field-wrp,
+.sleek-compact .fi-sc-field-wrp,
+html.sleek-compact .fi-sc-field-wrp,
+body.sleek-compact .fi-sc-field-wrp {
+    gap: 0.125rem !important;
+    margin-bottom: 0.25rem !important;
+}
+
+.sleek-compact .fi-fo-field-wrp-label,
+html.sleek-compact .fi-fo-field-wrp-label,
+body.sleek-compact .fi-fo-field-wrp-label {
+    margin-bottom: 0 !important;
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+}
+
+.sleek-compact .fi-fo-field-wrp-hint,
+html.sleek-compact .fi-fo-field-wrp-hint,
+body.sleek-compact .fi-fo-field-wrp-hint {
+    font-size: 0.6875rem !important;
+}
+
+.sleek-compact .fi-grid,
+.sleek-compact .fi-sc-grid,
+.sleek-compact .fi-fo-grid,
+html.sleek-compact .fi-grid,
+html.sleek-compact .fi-sc-grid,
+html.sleek-compact .fi-fo-grid {
+    gap: 0.625rem 0.75rem !important;
+}
+
+/* Inputs & Form Controls */
+.sleek-compact .fi-input-wrp,
+html.sleek-compact .fi-input-wrp,
+body.sleek-compact .fi-input-wrp {
+    min-height: 2rem !important;
+}
+
+.sleek-compact input.fi-input,
+.sleek-compact select.fi-select-input,
+.sleek-compact .fi-select-input-btn,
+html.sleek-compact input.fi-input,
+html.sleek-compact select.fi-select-input,
+html.sleek-compact .fi-select-input-btn,
+body.sleek-compact input.fi-input,
+body.sleek-compact select.fi-select-input,
+body.sleek-compact .fi-select-input-btn {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+    padding-block: 0.25rem !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.25rem !important;
+}
+
+/* Modals & Dialogs */
+.sleek-compact .fi-modal-header,
+html.sleek-compact .fi-modal-header,
+body.sleek-compact .fi-modal-header {
+    padding: 0.75rem 1rem !important;
+}
+
+.sleek-compact .fi-modal-content,
+html.sleek-compact .fi-modal-content,
+body.sleek-compact .fi-modal-content {
+    padding: 0.75rem 1rem !important;
+}
+
+.sleek-compact .fi-modal-footer,
+html.sleek-compact .fi-modal-footer,
+body.sleek-compact .fi-modal-footer {
+    padding: 0.5rem 1rem !important;
+}
+
+/* Sidebar Navigation */
+.sleek-compact .fi-sidebar-item-btn,
+html.sleek-compact .fi-sidebar-item-btn,
+body.sleek-compact .fi-sidebar-item-btn {
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+    padding-block: 0.25rem !important;
+    min-height: 1.875rem !important;
+}
+
+.sleek-compact .fi-sidebar-item-label,
+html.sleek-compact .fi-sidebar-item-label,
+body.sleek-compact .fi-sidebar-item-label {
+    font-size: 0.8125rem !important;
+}
+
+.sleek-compact .fi-sidebar-nav,
+html.sleek-compact .fi-sidebar-nav,
+body.sleek-compact .fi-sidebar-nav {
+    row-gap: 0.75rem !important;
+    padding-block: 1rem !important;
+}
+
+.sleek-compact .fi-sidebar-nav-groups,
+html.sleek-compact .fi-sidebar-nav-groups,
+body.sleek-compact .fi-sidebar-nav-groups {
+    row-gap: 0.5rem !important;
+    gap: 0.5rem !important;
+}
+
+.sleek-compact .fi-sidebar-group-items,
+html.sleek-compact .fi-sidebar-group-items,
+body.sleek-compact .fi-sidebar-group-items {
+    row-gap: 0.125rem !important;
+    gap: 0.125rem !important;
+}
+
+/* Compact Tenant Menu */
+.sleek-compact .fi-sidebar .fi-tenant-menu,
+html.sleek-compact .fi-sidebar .fi-tenant-menu,
+body.sleek-compact .fi-sidebar .fi-tenant-menu {
+    margin-top: 0.5rem !important;
+    margin-inline: 0.75rem !important;
+}
+
+.sleek-compact .fi-tenant-menu-trigger,
+html.sleek-compact .fi-tenant-menu-trigger,
+body.sleek-compact .fi-tenant-menu-trigger {
+    padding: 0.25rem 0.625rem !important;
+    gap: 0.5rem !important;
+    min-height: 2rem !important;
+}
+
+.sleek-compact .fi-tenant-menu-trigger .fi-tenant-avatar,
+.sleek-compact .fi-tenant-menu-trigger .fi-avatar,
+html.sleek-compact .fi-tenant-menu-trigger .fi-tenant-avatar,
+html.sleek-compact .fi-tenant-menu-trigger .fi-avatar {
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+    font-size: 0.6875rem !important;
+}
+
+.sleek-compact .fi-tenant-menu-trigger-tenant-name,
+html.sleek-compact .fi-tenant-menu-trigger-tenant-name,
+body.sleek-compact .fi-tenant-menu-trigger-tenant-name {
+    font-size: 0.8125rem !important;
+    line-height: 1.125rem !important;
+}
+
+.sleek-compact .fi-tenant-menu-trigger-current-tenant-label,
+html.sleek-compact .fi-tenant-menu-trigger-current-tenant-label,
+body.sleek-compact .fi-tenant-menu-trigger-current-tenant-label {
+    font-size: 0.6875rem !important;
+    line-height: 0.875rem !important;
+}
+
+.sleek-compact .fi-tenant-menu-trigger .fi-icon,
+html.sleek-compact .fi-tenant-menu-trigger .fi-icon,
+body.sleek-compact .fi-tenant-menu-trigger .fi-icon {
+    width: 1rem !important;
+    height: 1rem !important;
+}
+
+/* =========================================
+   Frosted Glass / Glassmorphism Mode
+   ========================================= */
+/* Topbar Glass */
+.sleek-glass .fi-topbar,
+html.sleek-glass .fi-topbar,
+body.sleek-glass .fi-topbar {
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+}
+
+.dark.sleek-glass .fi-topbar,
+.dark .sleek-glass .fi-topbar,
+.dark body.sleek-glass .fi-topbar,
+html.dark.sleek-glass .fi-topbar {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark.sleek-glass.sleek-oled .fi-topbar,
+.dark.sleek-oled .sleek-glass .fi-topbar,
+.dark.sleek-oled body.sleek-glass .fi-topbar,
+html.dark.sleek-glass.sleek-oled .fi-topbar {
+    background-color: rgba(0, 0, 0, 0.85) !important;
+    border-bottom: 1px solid #27272a !important;
+}
+
+/* Ambient Canvas Mesh Gradient in Glass Mode */
+html.sleek-glass:not(.dark) .fi-main-ctn,
+body.sleek-glass:not(.dark) .fi-main-ctn {
+    background:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.07) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.06) 0px, transparent 50%), #f1f5f9 !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled) .fi-main-ctn,
+body.dark.sleek-glass:not(.sleek-oled) .fi-main-ctn {
+    background:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.09) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.08) 0px, transparent 50%), #090e17 !important;
+}
+
+html.dark.sleek-glass.sleek-oled .fi-main-ctn,
+body.dark.sleek-glass.sleek-oled .fi-main-ctn {
+    background:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.1) 0px, transparent 40%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.07) 0px, transparent 40%), #000000 !important;
+}
+
+/* Glassmorphism Cards, Stats Widgets, Sections & Table Containers */
+html.sleek-glass:not(.dark) .fi-wi-stats-overview-stat,
+html.sleek-glass:not(.dark) .fi-wi-stats-overview-stat,
+html.sleek-glass:not(.dark) .fi-wi-widget:not(.fi-wi-stats-overview),
+html.sleek-glass:not(.dark) .fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+html.sleek-glass:not(.dark) .fi-section.fi-aside > .fi-section-content-ctn,
+html.sleek-glass:not(.dark) .fi-sc-section:not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+html.sleek-glass:not(.dark) .fi-sc-tabs,
+html.sleek-glass:not(.dark) .fi-sc-tabs.fi-contained,
+html.sleek-glass:not(.dark) .fi-sc-tabs-tab,
+html.sleek-glass:not(.dark) .fi-sc-wizard.fi-contained,
+html.sleek-glass:not(.dark) .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header,
+html.sleek-glass:not(.dark) .fi-fieldset:not(.fi-fieldset-not-contained),
+html.sleek-glass:not(.dark) .fi-callout,
+html.sleek-glass:not(.dark) .fi-empty-state:not(.fi-empty-state-not-contained),
+html.sleek-glass:not(.dark) .fi-ta,
+html.sleek-glass:not(.dark) .fi-ta-ctn,
+body.sleek-glass:not(.dark) .fi-wi-stats-overview-stat,
+body.sleek-glass:not(.dark) .fi-wi-widget:not(.fi-wi-stats-overview),
+body.sleek-glass:not(.dark) .fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+body.sleek-glass:not(.dark) .fi-section.fi-aside > .fi-section-content-ctn,
+body.sleek-glass:not(.dark) .fi-sc-section:not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+body.sleek-glass:not(.dark) .fi-sc-tabs,
+body.sleek-glass:not(.dark) .fi-sc-tabs.fi-contained,
+body.sleek-glass:not(.dark) .fi-sc-tabs-tab,
+body.sleek-glass:not(.dark) .fi-sc-wizard.fi-contained,
+body.sleek-glass:not(.dark) .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header,
+body.sleek-glass:not(.dark) .fi-fieldset:not(.fi-fieldset-not-contained),
+body.sleek-glass:not(.dark) .fi-callout,
+body.sleek-glass:not(.dark) .fi-empty-state:not(.fi-empty-state-not-contained),
+body.sleek-glass:not(.dark) .fi-ta,
+body.sleek-glass:not(.dark) .fi-ta-ctn {
+    background-color: rgba(255, 255, 255, 0.72) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    box-shadow:
+        0 10px 30px -5px rgba(0, 0, 0, 0.04),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled) .fi-wi-stats-overview-stat,
+html.dark.sleek-glass:not(.sleek-oled) .fi-wi-widget:not(.fi-wi-stats-overview),
+html.dark.sleek-glass:not(.sleek-oled)
+    .fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+html.dark.sleek-glass:not(.sleek-oled) .fi-section.fi-aside > .fi-section-content-ctn,
+html.dark.sleek-glass:not(.sleek-oled) .fi-sc-section:not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+html.dark.sleek-glass:not(.sleek-oled) .fi-sc-tabs,
+html.dark.sleek-glass:not(.sleek-oled) .fi-sc-tabs.fi-contained,
+html.dark.sleek-glass:not(.sleek-oled) .fi-sc-tabs-tab,
+html.dark.sleek-glass:not(.sleek-oled) .fi-sc-wizard.fi-contained,
+html.dark.sleek-glass:not(.sleek-oled) .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header,
+html.dark.sleek-glass:not(.sleek-oled) .fi-fieldset:not(.fi-fieldset-not-contained),
+html.dark.sleek-glass:not(.sleek-oled) .fi-callout,
+html.dark.sleek-glass:not(.sleek-oled) .fi-empty-state:not(.fi-empty-state-not-contained),
+html.dark.sleek-glass:not(.sleek-oled) .fi-ta,
+html.dark.sleek-glass:not(.sleek-oled) .fi-ta-ctn,
+body.dark.sleek-glass:not(.sleek-oled) .fi-wi-stats-overview-stat,
+body.dark.sleek-glass:not(.sleek-oled) .fi-wi-widget:not(.fi-wi-stats-overview),
+body.dark.sleek-glass:not(.sleek-oled)
+    .fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+body.dark.sleek-glass:not(.sleek-oled) .fi-section.fi-aside > .fi-section-content-ctn,
+body.dark.sleek-glass:not(.sleek-oled) .fi-sc-section:not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+body.dark.sleek-glass:not(.sleek-oled) .fi-sc-tabs,
+body.dark.sleek-glass:not(.sleek-oled) .fi-sc-tabs.fi-contained,
+body.dark.sleek-glass:not(.sleek-oled) .fi-sc-tabs-tab,
+body.dark.sleek-glass:not(.sleek-oled) .fi-sc-wizard.fi-contained,
+body.dark.sleek-glass:not(.sleek-oled) .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header,
+body.dark.sleek-glass:not(.sleek-oled) .fi-fieldset:not(.fi-fieldset-not-contained),
+body.dark.sleek-glass:not(.sleek-oled) .fi-callout,
+body.dark.sleek-glass:not(.sleek-oled) .fi-empty-state:not(.fi-empty-state-not-contained),
+body.dark.sleek-glass:not(.sleek-oled) .fi-ta,
+body.dark.sleek-glass:not(.sleek-oled) .fi-ta-ctn {
+    background-color: rgba(15, 23, 42, 0.65) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow:
+        0 10px 30px -5px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset !important;
+}
+
+html.dark.sleek-glass.sleek-oled .fi-wi-stats-overview-stat,
+html.dark.sleek-glass.sleek-oled .fi-wi-widget:not(.fi-wi-stats-overview),
+html.dark.sleek-glass.sleek-oled .fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+html.dark.sleek-glass.sleek-oled .fi-section.fi-aside > .fi-section-content-ctn,
+html.dark.sleek-glass.sleek-oled .fi-sc-section:not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+html.dark.sleek-glass.sleek-oled .fi-sc-tabs,
+html.dark.sleek-glass.sleek-oled .fi-sc-tabs.fi-contained,
+html.dark.sleek-glass.sleek-oled .fi-sc-tabs-tab,
+html.dark.sleek-glass.sleek-oled .fi-sc-wizard.fi-contained,
+html.dark.sleek-glass.sleek-oled .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header,
+html.dark.sleek-glass.sleek-oled .fi-fieldset:not(.fi-fieldset-not-contained),
+html.dark.sleek-glass.sleek-oled .fi-callout,
+html.dark.sleek-glass.sleek-oled .fi-empty-state:not(.fi-empty-state-not-contained),
+html.dark.sleek-glass.sleek-oled .fi-ta,
+html.dark.sleek-glass.sleek-oled .fi-ta-ctn,
+body.dark.sleek-glass.sleek-oled .fi-wi-stats-overview-stat,
+body.dark.sleek-glass.sleek-oled .fi-wi-widget:not(.fi-wi-stats-overview),
+body.dark.sleek-glass.sleek-oled .fi-section:not(.fi-aside):not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+body.dark.sleek-glass.sleek-oled .fi-section.fi-aside > .fi-section-content-ctn,
+body.dark.sleek-glass.sleek-oled .fi-sc-section:not(.fi-section-not-contained):not(.fi-wi-stats-overview *),
+body.dark.sleek-glass.sleek-oled .fi-sc-tabs,
+body.dark.sleek-glass.sleek-oled .fi-sc-tabs.fi-contained,
+body.dark.sleek-glass.sleek-oled .fi-sc-tabs-tab,
+body.dark.sleek-glass.sleek-oled .fi-sc-wizard.fi-contained,
+body.dark.sleek-glass.sleek-oled .fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header,
+body.dark.sleek-glass.sleek-oled .fi-fieldset:not(.fi-fieldset-not-contained),
+body.dark.sleek-glass.sleek-oled .fi-callout,
+body.dark.sleek-glass.sleek-oled .fi-empty-state:not(.fi-empty-state-not-contained),
+body.dark.sleek-glass.sleek-oled .fi-ta,
+body.dark.sleek-glass.sleek-oled .fi-ta-ctn {
+    background-color: rgba(12, 12, 15, 0.75) !important;
+    backdrop-filter: blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow:
+        0 10px 30px -5px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset !important;
+}
+
+/* Ensure Aside Sections and Stats Overview Containers in Glass Mode Have No Enclosing Plate */
+.sleek-glass .fi-section.fi-aside,
+html.sleek-glass .fi-section.fi-aside,
+body.sleek-glass .fi-section.fi-aside,
+.sleek-glass .fi-wi-stats-overview,
+.sleek-glass .fi-wi-stats-overview .fi-section,
+.sleek-glass .fi-wi-stats-overview .fi-sc-section,
+.sleek-glass .fi-section-not-contained,
+.sleek-glass .fi-sc-section-not-contained,
+html.sleek-glass .fi-wi-stats-overview,
+html.sleek-glass .fi-wi-stats-overview .fi-section,
+html.sleek-glass .fi-wi-stats-overview .fi-sc-section,
+html.sleek-glass .fi-section-not-contained,
+html.sleek-glass .fi-sc-section-not-contained,
+body.sleek-glass .fi-wi-stats-overview,
+body.sleek-glass .fi-wi-stats-overview .fi-section,
+body.sleek-glass .fi-wi-stats-overview .fi-sc-section,
+body.sleek-glass .fi-section-not-contained,
+body.sleek-glass .fi-sc-section-not-contained {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+}
+
+/* Frosted Modal Dialogs */
+html.sleek-glass:not(.dark) .fi-modal-window,
+html.sleek-glass:not(.dark) .fi-fo-file-upload-editor-window,
+body.sleek-glass:not(.dark) .fi-modal-window,
+body.sleek-glass:not(.dark) .fi-fo-file-upload-editor-window {
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    background-color: rgba(255, 255, 255, 0.82) !important;
+    border: 1px solid rgba(255, 255, 255, 0.8) !important;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.18),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled) .fi-modal-window,
+html.dark.sleek-glass:not(.sleek-oled) .fi-fo-file-upload-editor-window,
+body.dark.sleek-glass:not(.sleek-oled) .fi-modal-window,
+body.dark.sleek-glass:not(.sleek-oled) .fi-fo-file-upload-editor-window {
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    background-color: rgba(15, 23, 42, 0.82) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset !important;
+}
+
+html.dark.sleek-glass.sleek-oled .fi-modal-window,
+html.dark.sleek-glass.sleek-oled .fi-fo-file-upload-editor-window,
+body.dark.sleek-glass.sleek-oled .fi-modal-window,
+body.dark.sleek-glass.sleek-oled .fi-fo-file-upload-editor-window {
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    background-color: rgba(12, 12, 15, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset !important;
+}
+
+/* Frosted Sticky Modal Header & Footer in Glass Mode */
+html.sleek-glass:not(.dark)
+    .fi-modal.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header,
+html.sleek-glass:not(.dark)
+    .fi-modal.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer,
+body.sleek-glass:not(.dark)
+    .fi-modal.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header,
+body.sleek-glass:not(.dark)
+    .fi-modal.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer {
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled)
+    .fi-modal.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header,
+html.dark.sleek-glass:not(.sleek-oled)
+    .fi-modal.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer,
+body.dark.sleek-glass:not(.sleek-oled)
+    .fi-modal.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header,
+body.dark.sleek-glass:not(.sleek-oled)
+    .fi-modal.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer {
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    background-color: rgba(15, 23, 42, 0.85) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark.sleek-glass.sleek-oled
+    .fi-modal.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header,
+html.dark.sleek-glass.sleek-oled
+    .fi-modal.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer,
+body.dark.sleek-glass.sleek-oled
+    .fi-modal.fi-modal-has-sticky-header
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-header,
+body.dark.sleek-glass.sleek-oled
+    .fi-modal.fi-modal-has-sticky-footer
+    > .fi-modal-window-ctn
+    > .fi-modal-window
+    > .fi-modal-footer {
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    background-color: rgba(12, 12, 15, 0.9) !important;
+    border-color: #27272a !important;
+}
+
+/* Frosted Dropdown & Popover Panels (Visible Glass over Tables & Cards) */
+html.sleek-glass:not(.dark) .fi-dropdown-panel,
+html.sleek-glass:not(.dark) .fi-fo-date-time-picker-panel,
+html.sleek-glass:not(.dark) .fi-fo-color-picker-panel,
+body.sleek-glass:not(.dark) .fi-dropdown-panel,
+body.sleek-glass:not(.dark) .fi-fo-date-time-picker-panel,
+body.sleek-glass:not(.dark) .fi-fo-color-picker-panel {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(20px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow:
+        0 20px 45px -10px rgba(0, 0, 0, 0.14),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset !important;
+    z-index: 50 !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled) .fi-dropdown-panel,
+html.dark.sleek-glass:not(.sleek-oled) .fi-fo-date-time-picker-panel,
+html.dark.sleek-glass:not(.sleek-oled) .fi-fo-color-picker-panel,
+body.dark.sleek-glass:not(.sleek-oled) .fi-dropdown-panel,
+body.dark.sleek-glass:not(.sleek-oled) .fi-fo-date-time-picker-panel,
+body.dark.sleek-glass:not(.sleek-oled) .fi-fo-color-picker-panel {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    backdrop-filter: blur(20px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow:
+        0 20px 45px -10px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset !important;
+    z-index: 50 !important;
+}
+
+html.dark.sleek-glass.sleek-oled .fi-dropdown-panel,
+html.dark.sleek-glass.sleek-oled .fi-fo-date-time-picker-panel,
+html.dark.sleek-glass.sleek-oled .fi-fo-color-picker-panel,
+body.dark.sleek-glass.sleek-oled .fi-dropdown-panel,
+body.dark.sleek-glass.sleek-oled .fi-fo-date-time-picker-panel,
+body.dark.sleek-glass.sleek-oled .fi-fo-color-picker-panel {
+    background-color: rgba(12, 12, 15, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+        0 20px 45px -10px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset !important;
+    z-index: 50 !important;
+}
+
+/* Form Inputs in Glass Mode */
+html.sleek-glass:not(.dark) .fi-input-wrp,
+body.sleek-glass:not(.dark) .fi-input-wrp {
+    background-color: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(203, 213, 225, 0.7) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+html.dark.sleek-glass .fi-input-wrp,
+body.dark.sleek-glass .fi-input-wrp {
+    background-color: rgba(15, 23, 42, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+/* Table Header, Toolbar, Rows, Summary & Pagination in Glass Mode */
+html.sleek-glass:not(.dark) .fi-ta-header,
+html.sleek-glass:not(.dark) .fi-ta-header-toolbar,
+html.sleek-glass:not(.dark) .fi-ta-header-cell,
+html.sleek-glass:not(.dark) .fi-ta-actions-header-cell,
+html.sleek-glass:not(.dark) .fi-ta-empty-header-cell {
+    background-color: rgba(248, 250, 252, 0.45) !important;
+}
+
+html.sleek-glass:not(.dark) .fi-ta-summary-row {
+    background-color: rgba(248, 250, 252, 0.5) !important;
+}
+
+html.sleek-glass:not(.dark) .fi-ta-group-header-row > td {
+    background-color: rgba(248, 250, 252, 0.55) !important;
+}
+
+html.sleek-glass:not(.dark) .fi-ta-pagination {
+    background-color: rgba(248, 250, 252, 0.45) !important;
+}
+
+html.sleek-glass:not(.dark) .fi-ta-row:hover {
+    background-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+html.dark.sleek-glass .fi-ta-header,
+html.dark.sleek-glass .fi-ta-header-toolbar,
+html.dark.sleek-glass .fi-ta-header-cell,
+html.dark.sleek-glass .fi-ta-actions-header-cell,
+html.dark.sleek-glass .fi-ta-empty-header-cell {
+    background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+html.dark.sleek-glass .fi-ta-summary-row {
+    background-color: rgba(15, 23, 42, 0.5) !important;
+}
+
+html.dark.sleek-glass .fi-ta-group-header-row > td {
+    background-color: rgba(15, 23, 42, 0.55) !important;
+}
+
+html.dark.sleek-glass .fi-ta-pagination {
+    background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+html.dark.sleek-glass .fi-ta-row:hover {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Ensure Table Toolbar and Header in Glass Mode Maintain High Stacking Context */
+.sleek-glass .fi-ta-header-ctn,
+.sleek-glass .fi-ta-header-toolbar,
+html.sleek-glass .fi-ta-header-ctn,
+html.sleek-glass .fi-ta-header-toolbar,
+body.sleek-glass .fi-ta-header-ctn,
+body.sleek-glass .fi-ta-header-toolbar {
+    position: relative !important;
+    z-index: 25 !important;
+}
+
+.sleek-glass .fi-ta-header-ctn:has([aria-expanded='true']),
+.sleek-glass .fi-ta-header-toolbar:has([aria-expanded='true']),
+.sleek-glass .fi-ta-header-ctn:has(.fi-dropdown-open),
+.sleek-glass .fi-ta-header-toolbar:has(.fi-dropdown-open),
+.sleek-glass .fi-ta-header-ctn:has(.fi-dropdown-panel:not([style*='display: none']):not([hidden])),
+.sleek-glass .fi-ta-header-toolbar:has(.fi-dropdown-panel:not([style*='display: none']):not([hidden])),
+html.sleek-glass .fi-ta-header-ctn:has([aria-expanded='true']),
+html.sleek-glass .fi-ta-header-toolbar:has([aria-expanded='true']),
+html.sleek-glass .fi-ta-header-ctn:has(.fi-dropdown-open),
+html.sleek-glass .fi-ta-header-toolbar:has(.fi-dropdown-open),
+html.sleek-glass .fi-ta-header-ctn:has(.fi-dropdown-panel:not([style*='display: none']):not([hidden])),
+html.sleek-glass .fi-ta-header-toolbar:has(.fi-dropdown-panel:not([style*='display: none']):not([hidden])),
+body.sleek-glass .fi-ta-header-ctn:has([aria-expanded='true']),
+body.sleek-glass .fi-ta-header-toolbar:has([aria-expanded='true']),
+body.sleek-glass .fi-ta-header-ctn:has(.fi-dropdown-open),
+body.sleek-glass .fi-ta-header-toolbar:has(.fi-dropdown-open),
+body.sleek-glass .fi-ta-header-ctn:has(.fi-dropdown-panel:not([style*='display: none']):not([hidden])),
+body.sleek-glass .fi-ta-header-toolbar:has(.fi-dropdown-panel:not([style*='display: none']):not([hidden])) {
+    position: relative !important;
+    z-index: 40 !important;
+}
+
+/* Frosted Notifications in Glass Mode */
+html.sleek-glass:not(.dark) .fi-no-notification,
+body.sleek-glass:not(.dark) .fi-no-notification {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow:
+        0 20px 45px -10px rgba(0, 0, 0, 0.12),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled) .fi-no-notification,
+body.dark.sleek-glass:not(.sleek-oled) .fi-no-notification {
+    background-color: rgba(15, 23, 42, 0.82) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow:
+        0 20px 45px -10px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset !important;
+}
+
+html.dark.sleek-glass.sleek-oled .fi-no-notification,
+body.dark.sleek-glass.sleek-oled .fi-no-notification {
+    background-color: rgba(12, 12, 15, 0.88) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+        0 20px 45px -10px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset !important;
+}
+
+/* Frosted Tabs in Glass Mode */
+html.sleek-glass:not(.dark) .fi-tabs,
+body.sleek-glass:not(.dark) .fi-tabs {
+    background-color: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+html.sleek-glass:not(.dark) .fi-tabs::before,
+body.sleek-glass:not(.dark) .fi-tabs::before {
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled) .fi-tabs,
+body.dark.sleek-glass:not(.sleek-oled) .fi-tabs {
+    background-color: rgba(15, 23, 42, 0.5) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled) .fi-tabs::before,
+body.dark.sleek-glass:not(.sleek-oled) .fi-tabs::before {
+    background-color: rgba(15, 23, 42, 0.65) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark.sleek-glass.sleek-oled .fi-tabs,
+body.dark.sleek-glass.sleek-oled .fi-tabs {
+    background-color: rgba(0, 0, 0, 0.65) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark.sleek-glass.sleek-oled .fi-tabs::before,
+body.dark.sleek-glass.sleek-oled .fi-tabs::before {
+    background-color: rgba(12, 12, 15, 0.75) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Frosted Global Search in Glass Mode */
+html.sleek-glass:not(.dark) .fi-global-search-results-ctn,
+body.sleek-glass:not(.dark) .fi-global-search-results-ctn {
+    background-color: rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.16),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset !important;
+}
+
+html.sleek-glass:not(.dark) .fi-global-search-result-group-header,
+body.sleek-glass:not(.dark) .fi-global-search-result-group-header {
+    background-color: rgba(248, 250, 252, 0.6) !important;
+    border-bottom-color: rgba(226, 232, 240, 0.6) !important;
+}
+
+html.sleek-glass:not(.dark) .fi-global-search-result-group-results,
+body.sleek-glass:not(.dark) .fi-global-search-result-group-results {
+    background-color: transparent !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled) .fi-global-search-results-ctn,
+body.dark.sleek-glass:not(.sleek-oled) .fi-global-search-results-ctn {
+    background-color: rgba(15, 23, 42, 0.82) !important;
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled) .fi-global-search-result-group-header,
+body.dark.sleek-glass:not(.sleek-oled) .fi-global-search-result-group-header {
+    background-color: rgba(15, 23, 42, 0.6) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark.sleek-glass:not(.sleek-oled) .fi-global-search-result-group-results,
+body.dark.sleek-glass:not(.sleek-oled) .fi-global-search-result-group-results {
+    background-color: transparent !important;
+}
+
+html.dark.sleek-glass.sleek-oled .fi-global-search-results-ctn,
+body.dark.sleek-glass.sleek-oled .fi-global-search-results-ctn {
+    background-color: rgba(12, 12, 15, 0.88) !important;
+    backdrop-filter: blur(24px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.08) inset !important;
+}
+
+html.dark.sleek-glass.sleek-oled .fi-global-search-result-group-header,
+body.dark.sleek-glass.sleek-oled .fi-global-search-result-group-header {
+    background-color: rgba(12, 12, 15, 0.7) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark.sleek-glass.sleek-oled .fi-global-search-result-group-results,
+body.dark.sleek-glass.sleek-oled .fi-global-search-result-group-results {
+    background-color: transparent !important;
+}
+
+/* Frosted Table Selection Indicator in Glass Mode */
+html.sleek-glass:not(.dark) .fi-ta-selection-indicator,
+body.sleek-glass:not(.dark) .fi-ta-selection-indicator {
+    background-color: rgba(248, 250, 252, 0.55) !important;
+    border-bottom-color: rgba(226, 232, 240, 0.6) !important;
+}
+
+html.dark.sleek-glass .fi-ta-selection-indicator,
+body.dark.sleek-glass .fi-ta-selection-indicator {
+    background-color: rgba(15, 23, 42, 0.5) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Frosted Repeaters, Builders, Infolists & Rich Editor in Glass Mode */
+html.sleek-glass:not(.dark) .fi-fo-repeater-item,
+html.sleek-glass:not(.dark) .fi-fo-builder-item,
+html.sleek-glass:not(.dark) .fi-fo-key-value,
+html.sleek-glass:not(.dark) .fi-fo-rich-editor,
+html.sleek-glass:not(.dark) .fi-fo-markdown-editor,
+html.sleek-glass:not(.dark) .fi-in-repeatable.fi-contained > .fi-in-repeatable-item,
+html.sleek-glass:not(.dark) .fi-in-table-repeatable > table,
+html.sleek-glass:not(.dark) .fi-in-key-value,
+html.sleek-glass:not(.dark) .fi-fo-file-upload .filepond--root:not([data-style-panel-layout='compact circle']),
+html.sleek-glass:not(.dark) .fi-ta-panel,
+html.sleek-glass:not(.dark) .fi-no-database .fi-no-notification-unread-ctn,
+body.sleek-glass:not(.dark) .fi-fo-repeater-item,
+body.sleek-glass:not(.dark) .fi-fo-builder-item,
+body.sleek-glass:not(.dark) .fi-fo-key-value,
+body.sleek-glass:not(.dark) .fi-fo-rich-editor,
+body.sleek-glass:not(.dark) .fi-fo-markdown-editor,
+body.sleek-glass:not(.dark) .fi-in-repeatable.fi-contained > .fi-in-repeatable-item,
+body.sleek-glass:not(.dark) .fi-in-table-repeatable > table,
+body.sleek-glass:not(.dark) .fi-in-key-value,
+body.sleek-glass:not(.dark) .fi-fo-file-upload .filepond--root:not([data-style-panel-layout='compact circle']),
+body.sleek-glass:not(.dark) .fi-ta-panel,
+body.sleek-glass:not(.dark) .fi-no-database .fi-no-notification-unread-ctn {
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(14px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+    border-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+html.dark.sleek-glass .fi-fo-repeater-item,
+html.dark.sleek-glass .fi-fo-builder-item,
+html.dark.sleek-glass .fi-fo-key-value,
+html.dark.sleek-glass .fi-fo-rich-editor,
+html.dark.sleek-glass .fi-fo-markdown-editor,
+html.dark.sleek-glass .fi-in-repeatable.fi-contained > .fi-in-repeatable-item,
+html.dark.sleek-glass .fi-in-table-repeatable > table,
+html.dark.sleek-glass .fi-in-key-value,
+html.dark.sleek-glass .fi-fo-file-upload .filepond--root:not([data-style-panel-layout='compact circle']),
+html.dark.sleek-glass .fi-ta-panel,
+html.dark.sleek-glass .fi-no-database .fi-no-notification-unread-ctn,
+body.dark.sleek-glass .fi-fo-repeater-item,
+body.dark.sleek-glass .fi-fo-builder-item,
+body.dark.sleek-glass .fi-fo-key-value,
+body.dark.sleek-glass .fi-fo-rich-editor,
+body.dark.sleek-glass .fi-fo-markdown-editor,
+body.dark.sleek-glass .fi-in-repeatable.fi-contained > .fi-in-repeatable-item,
+body.dark.sleek-glass .fi-in-table-repeatable > table,
+body.dark.sleek-glass .fi-in-key-value,
+body.dark.sleek-glass .fi-fo-file-upload .filepond--root:not([data-style-panel-layout='compact circle']),
+body.dark.sleek-glass .fi-ta-panel,
+body.dark.sleek-glass .fi-no-database .fi-no-notification-unread-ctn {
+    background-color: rgba(15, 23, 42, 0.55) !important;
+    backdrop-filter: blur(14px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Frosted Tooltips in Glass Mode */
+html.sleek-glass .tippy-box,
+body.sleek-glass .tippy-box {
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    background-color: rgba(15, 23, 42, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.4) !important;
+    color: #ffffff !important;
+}
+
+html.dark.sleek-glass.sleek-oled .tippy-box,
+body.dark.sleek-glass.sleek-oled .tippy-box {
+    background-color: rgba(12, 12, 15, 0.9) !important;
+    border: 1px solid #27272a !important;
+}
+
+html.sleek-glass .tippy-arrow,
+body.sleek-glass .tippy-arrow {
+    color: rgba(15, 23, 42, 0.85) !important;
+}
+
+html.dark.sleek-glass.sleek-oled .tippy-arrow,
+body.dark.sleek-glass.sleek-oled .tippy-arrow {
+    color: rgba(12, 12, 15, 0.9) !important;
+}
+
+/* =========================================
+   Subtle Accent Glow Mode
+   ========================================= */
+.sleek-glow .fi-sidebar-item,
+body.sleek-glow .fi-sidebar-item,
+html.sleek-glow .fi-sidebar-item {
+    overflow: visible !important;
+}
+
+.sleek-glow .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.sleek-glow .fi-sidebar-item-active > .fi-sidebar-item-btn,
+body.sleek-glow .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+html.sleek-glow .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    border-radius: 9999px !important;
+    box-shadow:
+        0 0 16px 2px color-mix(in srgb, var(--primary-500, #10b981) 45%, transparent),
+        0 2px 6px -1px color-mix(in srgb, var(--primary-600, #059669) 35%, transparent) !important;
+}
+
+.sleek-glow .fi-btn-primary:not(:disabled):hover,
+body.sleek-glow .fi-btn-primary:not(:disabled):hover,
+html.sleek-glow .fi-btn-primary:not(:disabled):hover {
+    box-shadow:
+        0 0 16px 2px color-mix(in srgb, var(--primary-500, #10b981) 40%, transparent),
+        0 2px 6px -1px color-mix(in srgb, var(--primary-600, #059669) 30%, transparent) !important;
+}
+
+.sleek-glow .fi-tabs-item.fi-active,
+body.sleek-glow .fi-tabs-item.fi-active,
+html.sleek-glow .fi-tabs-item.fi-active {
+    box-shadow: 0 0 12px 1px color-mix(in srgb, var(--primary-500, #10b981) 35%, transparent) !important;
+}
+
+/* Sidebar Item Hover with Accent Glow in Dark Mode */
+.dark.sleek-glow .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+.dark .sleek-glow .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+.dark .sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+html.dark.sleek-glow .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+html.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+body.dark.sleek-glow .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+body.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn {
+    background-color: color-mix(in srgb, var(--primary-500, #3b82f6) 20%, rgba(255, 255, 255, 0.09)) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 0 14px 1px color-mix(in srgb, var(--primary-500, #3b82f6) 25%, transparent) !important;
+}
+
+.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.dark .sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-sidebar-item-label,
+html.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-sidebar-item-label,
+body.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-sidebar-item-label {
+    color: #ffffff !important;
+}
+
+.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-icon,
+.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn svg,
+.dark .sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-icon,
+.dark .sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn svg,
+html.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-icon,
+html.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn svg,
+body.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-icon,
+body.dark.sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn svg {
+    color: #ffffff !important;
+}
+
+/* Tenant Menu Trigger Hover in Dark Mode with Accent Glow */
+.dark.sleek-glow .fi-sidebar .fi-tenant-menu-trigger:hover,
+.dark .sleek-glow .fi-sidebar .fi-tenant-menu-trigger:hover,
+html.dark.sleek-glow .fi-sidebar .fi-tenant-menu-trigger:hover,
+body.dark.sleek-glow .fi-sidebar .fi-tenant-menu-trigger:hover {
+    background-color: color-mix(in srgb, var(--primary-500, #3b82f6) 20%, rgba(255, 255, 255, 0.09)) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 0 14px 1px color-mix(in srgb, var(--primary-500, #3b82f6) 22%, transparent) !important;
+}
+
+/* Sidebar Item Hover with Accent Glow in OLED Dark Mode */
+.dark.sleek-glow.sleek-oled .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+.dark.sleek-glow.sleek-oled .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+.dark.sleek-oled .sleek-glow .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+.dark.sleek-oled .sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+html.dark.sleek-glow.sleek-oled .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+html.dark.sleek-glow.sleek-oled .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+body.dark.sleek-glow.sleek-oled .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+body.dark.sleek-glow.sleek-oled .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn {
+    background-color: color-mix(in srgb, var(--primary-500, #3b82f6) 24%, #181818) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 0 14px 1px color-mix(in srgb, var(--primary-500, #3b82f6) 30%, transparent) !important;
+}
+
+/* Sidebar Item Hover with Accent Glow in Light Mode */
+html.sleek-glow:not(.dark) .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+html.sleek-glow:not(.dark) .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+body.sleek-glow:not(.dark) .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+body.sleek-glow:not(.dark) .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+:not(.dark).sleek-glow .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+:not(.dark).sleek-glow .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn {
+    background-color: color-mix(in srgb, var(--primary-500, #3b82f6) 12%, rgba(0, 0, 0, 0.04)) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 0 10px 1px color-mix(in srgb, var(--primary-500, #3b82f6) 18%, transparent) !important;
+}
+
+/* Sidebar Item Hover with Accent Glow & Sidebar Contrast in Light Mode */
+html.sleek-sidebar-contrast.sleek-glow:not(.dark) .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+html.sleek-sidebar-contrast.sleek-glow:not(.dark) .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn,
+body.sleek-sidebar-contrast.sleek-glow:not(.dark) .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+body.sleek-sidebar-contrast.sleek-glow:not(.dark) .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn {
+    background-color: color-mix(in srgb, var(--primary-500, #3b82f6) 20%, rgba(255, 255, 255, 0.09)) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 0 14px 1px color-mix(in srgb, var(--primary-500, #3b82f6) 25%, transparent) !important;
+}
+
+/* =========================================
+   Sidebar Contrast Mode (Dark sidebar in Light mode)
+   ========================================= */
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar,
+:not(.dark).sleek-sidebar-contrast .fi-sidebar,
+:not(.dark) body.sleek-sidebar-contrast .fi-sidebar {
+    background-color: #0f172a !important;
+    border-right-color: #1e293b !important;
+}
+
+/* Ensure content container joins flush with sidebar when sidebarContrast is active without topbarContrast */
+html.sleek-sidebar-contrast:not(.sleek-topbar-contrast) .fi-main-ctn,
+body.sleek-sidebar-contrast:not(.sleek-topbar-contrast) .fi-main-ctn,
+:not(.dark).sleek-sidebar-contrast:not(.sleek-topbar-contrast) .fi-main-ctn {
+    border-start-start-radius: 0 !important;
+    border-top-left-radius: 0 !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-header,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-header-ctn,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-header-controls,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-header,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-header-ctn,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-header-controls,
+:not(.dark).sleek-sidebar-contrast .fi-sidebar-header,
+:not(.dark).sleek-sidebar-contrast .fi-sidebar-header-ctn,
+:not(.dark).sleek-sidebar-contrast .fi-sidebar-header-controls {
+    background-color: #0f172a !important;
+    border-bottom-color: #1e293b !important;
+}
+
+/* Sidebar Logo & Branding */
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-logo,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-logo span,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-logo h1,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-sidebar-header-logo-ctn a {
+    color: #f8fafc !important;
+}
+
+/* Tenant Menu in Contrast Sidebar */
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger {
+    color: #f8fafc !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger-tenant-name,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger-tenant-name,
+:not(.dark).sleek-sidebar-contrast .fi-sidebar .fi-tenant-menu-trigger-tenant-name {
+    color: #f8fafc !important;
+    font-weight: 600 !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger-current-tenant-label,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger-current-tenant-label {
+    color: #94a3b8 !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger .fi-icon,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger .fi-icon,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger svg,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger svg {
+    color: #94a3b8 !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger:hover {
+    background-color: #1e293b !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger:hover .fi-icon,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-tenant-menu-trigger:hover svg {
+    color: #f8fafc !important;
+}
+
+/* Sidebar Group Labels & Controls */
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-group-label,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-group-label,
+:not(.dark).sleek-sidebar-contrast .fi-sidebar-group-label {
+    color: #94a3b8 !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-group-collapse-btn,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-group-collapse-btn {
+    color: #94a3b8 !important;
+}
+
+/* Inactive Sidebar Items */
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-label,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-label,
+:not(.dark).sleek-sidebar-contrast .fi-sidebar-item-label {
+    color: #cbd5e1 !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-icon,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active) .fi-sidebar-item-icon,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active) .fi-icon,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active) .fi-icon,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active) svg,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active) svg,
+:not(.dark).sleek-sidebar-contrast .fi-sidebar-item-icon {
+    color: #94a3b8 !important;
+}
+
+/* Hover States */
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover,
+:not(.dark).sleek-sidebar-contrast .fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover {
+    background-color: #1e293b !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark)
+    .fi-sidebar-item:not(.fi-active):hover
+    > .fi-sidebar-item-btn
+    .fi-sidebar-item-label,
+body.sleek-sidebar-contrast:not(.dark)
+    .fi-sidebar-item:not(.fi-active):hover
+    > .fi-sidebar-item-btn
+    .fi-sidebar-item-label {
+    color: #ffffff !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark)
+    .fi-sidebar-item:not(.fi-active):hover
+    > .fi-sidebar-item-btn
+    .fi-sidebar-item-icon,
+body.sleek-sidebar-contrast:not(.dark)
+    .fi-sidebar-item:not(.fi-active):hover
+    > .fi-sidebar-item-btn
+    .fi-sidebar-item-icon,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-icon,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn .fi-icon,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn svg,
+body.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:not(.fi-active):hover > .fi-sidebar-item-btn svg {
+    color: #f8fafc !important;
+}
+
+/* Active Item in Contrast Sidebar */
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-icon,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item.fi-active > .fi-sidebar-item-btn svg {
+    color: #ffffff !important;
+}
+
+/* Grouped Border Parts */
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item.fi-active .fi-sidebar-item-grouped-border-part,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-item:hover.fi-active .fi-sidebar-item-grouped-border-part {
+    background-color: #0f172a !important;
+}
+
+/* Footer & User Menu */
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar-footer,
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-user-menu-trigger {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-user-menu-trigger:hover {
+    background-color: #1e293b !important;
+}
+
+html.sleek-sidebar-contrast:not(.dark) .fi-sidebar .fi-user-menu-trigger .fi-icon {
+    color: #94a3b8 !important;
+}
+
+/* =========================================
+   Topbar Contrast Mode (Dark topbar in Light mode)
+   ========================================= */
+html.sleek-topbar-contrast:not(.dark) .fi-topbar-ctn,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar-ctn,
+:not(.dark).sleek-topbar-contrast .fi-topbar-ctn,
+html.sleek-topbar-contrast:not(.dark) .fi-topbar,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar,
+:not(.dark).sleek-topbar-contrast .fi-topbar {
+    background-color: #0f172a !important;
+    border-bottom: 1px solid #1e293b !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Topbar Logo & Branding */
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-logo,
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-logo *,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-logo,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-logo * {
+    color: #f8fafc !important;
+}
+
+/* Topbar Sidebar Collapse Toggle Buttons */
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-icon-btn,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-icon-btn,
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-topbar-open-collapse-sidebar-btn,
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-topbar-close-collapse-sidebar-btn,
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-topbar-open-sidebar-btn,
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-topbar-close-sidebar-btn {
+    color: #94a3b8 !important;
+}
+
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-icon-btn:hover,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-icon-btn:hover,
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-topbar-open-collapse-sidebar-btn:hover,
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-topbar-close-collapse-sidebar-btn:hover {
+    color: #ffffff !important;
+    background-color: #1e293b !important;
+}
+
+/* Global Search Input in Contrast Topbar */
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-global-search-field input,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-global-search-field input,
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-input-wrp,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-input-wrp {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+html.sleek-topbar-contrast:not(.dark) .fi-topbar input::placeholder,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar input::placeholder {
+    color: #94a3b8 !important;
+}
+
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-global-search-field .fi-icon,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-global-search-field .fi-icon {
+    color: #94a3b8 !important;
+}
+
+html.sleek-topbar-contrast:not(.dark) .fi-topbar kbd,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar kbd {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #cbd5e1 !important;
+}
+
+/* Topbar Items (Top Navigation) */
+html.sleek-topbar-contrast:not(.dark) .fi-topbar-item-btn,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar-item-btn {
+    color: #cbd5e1 !important;
+}
+
+html.sleek-topbar-contrast:not(.dark) .fi-topbar-item-btn:hover,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar-item-btn:hover {
+    background-color: #1e293b !important;
+    color: #ffffff !important;
+}
+
+html.sleek-topbar-contrast:not(.dark) .fi-topbar-item.fi-active .fi-topbar-item-btn,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar-item.fi-active .fi-topbar-item-btn {
+    background-color: rgba(16, 185, 129, 0.2) !important;
+    color: var(--primary-400, #34d399) !important;
+}
+
+/* Topbar User Menu Trigger */
+html.sleek-topbar-contrast .fi-topbar .fi-user-menu-trigger,
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-user-menu-trigger,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-user-menu-trigger {
+    color: #f8fafc !important;
+    border-radius: 9999px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-user-menu-trigger:hover,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-user-menu-trigger:hover {
+    background-color: transparent !important;
+    border-radius: 9999px !important;
+}
+
+/* Topbar Tenant Menu */
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-tenant-menu-trigger,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-tenant-menu-trigger {
+    color: #f8fafc !important;
+}
+
+html.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-tenant-menu-trigger:hover,
+body.sleek-topbar-contrast:not(.dark) .fi-topbar .fi-tenant-menu-trigger:hover {
+    background-color: #1e293b !important;
+}
+
+/* Topbar & Main Container Integration: Keep the signature rounded curve and unify dark body frame */
+html.sleek-topbar-contrast:not(.dark) .fi-body,
+html.sleek-topbar-contrast:not(.dark),
+body.sleek-topbar-contrast:not(.dark) {
+    background-color: #0f172a !important;
+}
+
+/* Light mode: Inset canvas sheet for main content */
+html.sleek-topbar-contrast:not(.dark) .fi-main-ctn,
+body.sleek-topbar-contrast:not(.dark) .fi-main-ctn {
+    background-color: #f8fafc !important;
+    border-start-start-radius: 2.25rem !important;
+    border-top-left-radius: 2.25rem !important;
+    border-color: #e2e8f0 !important;
+    border-top-color: #e2e8f0 !important;
+    border-inline-start-color: #e2e8f0 !important;
+    min-height: calc(100vh - 4rem) !important;
+}
+
+/* Dark mode: Main container border curvature */
+html.dark.sleek-topbar-contrast .fi-main-ctn,
+body.dark.sleek-topbar-contrast .fi-main-ctn,
+.dark body.sleek-topbar-contrast .fi-main-ctn {
+    border-start-start-radius: 2.25rem !important;
+    border-top-left-radius: 2.25rem !important;
+    border-color: #334155 !important;
+    border-top-color: #334155 !important;
+    border-inline-start-color: #334155 !important;
+}
+
+/* Upstream source: sleek/resources/css/widget/index.css */
+.fi-wi-stats-overview-stat {
+    @apply rounded-2xl border border-gray-300 bg-white shadow-none ring-0 dark:border-gray-700 dark:bg-gray-800;
+}
+
+.fi-wi-table {
+    @apply rounded-2xl shadow-none ring-0 dark:bg-gray-800;
+}
+/* .fi-wi-widget {
+    @apply p-1 bg-white border border-gray-300 dark:bg-gray-800 rounded-2xl dark:border-gray-700;
+}
+.fi-wi-widget .fi-sc-section{
+    @apply bg-white dark:bg-gray-800 rounded-[calc(var(--radius-2xl)-var(--spacing))]  border border-gray-300 dark:border-gray-700 p-1 ring-0 shadow-none;
+} */
+/* .fi-wi-stats-overview .fi-sc-has-gap{
+    @apply gap-8;
+} */
+
+.fi-wi-widget:not(.fi-wi-stats-overview):not(.fi-wi-table):not(.fi-wi-record-overview) {
+    @apply flex h-full flex-col rounded-2xl border border-gray-300 bg-gray-50 p-1 dark:border-gray-700 dark:bg-gray-800;
+}
+
+.fi-wi-widget:not(.fi-wi-stats-overview):not(.fi-wi-table):not(.fi-wi-record-overview) > .fi-section,
+.fi-wi-widget:not(.fi-wi-stats-overview):not(.fi-wi-table):not(.fi-wi-record-overview) > .fi-sc-section {
+    @apply flex h-full flex-1 flex-col;
+}
+
+.fi-wi-widget:not(.fi-wi-stats-overview):not(.fi-wi-table):not(.fi-wi-record-overview) .fi-section-content-ctn {
+    @apply flex flex-1 flex-col;
+}
+
+.fi-wi-widget:not(.fi-wi-stats-overview):not(.fi-wi-table):not(.fi-wi-record-overview) .fi-section-content {
+    @apply flex flex-1 flex-col;
+}
+
+/* Upstream source: sleek/resources/css/table/index.css */
+.fi-ta {
+    @apply min-w-0;
+}
+.fi-ta-ctn {
+    @apply rounded-[calc(var(--radius-2xl)-var(--spacing))] border border-gray-300 bg-white shadow-none ring-0 dark:border-gray-700 dark:bg-gray-800;
+}
+
+.fi-ta-ctn .fi-ta-header-toolbar,
+.fi-ta-ctn .fi-ta-header-ctn,
+.fi-ta-ctn .fi-ta-content-ctn {
+    border-top: 0 !important;
+    border-top-width: 0 !important;
+}
+
+.fi-ta-table thead th,
+.fi-ta-table thead .fi-ta-header-cell,
+.fi-ta-table thead .fi-ta-actions-header-cell,
+.fi-ta-table thead .fi-ta-empty-header-cell {
+    border-top: 0 !important;
+    border-top-width: 0 !important;
+}
+
+.fi-ta-header-ctn,
+.fi-ta-header-toolbar {
+    position: relative;
+    z-index: 25;
+}
+
+.fi-ta-header-ctn:has([aria-expanded='true']),
+.fi-ta-header-toolbar:has([aria-expanded='true']),
+.fi-ta-header-ctn:has(.fi-dropdown-open),
+.fi-ta-header-toolbar:has(.fi-dropdown-open),
+.fi-ta-header-ctn:has(.fi-dropdown-panel:not([style*='display: none']):not([hidden])),
+.fi-ta-header-toolbar:has(.fi-dropdown-panel:not([style*='display: none']):not([hidden])) {
+    position: relative;
+    z-index: 40;
+}
+
+.fi-dropdown .fi-icon-btn-badge-ctn {
+    @apply dark:bg-gray-800;
+}
+
+.fi-ta-selection-indicator {
+    @apply border-b border-gray-200 bg-gray-50/80 transition-colors dark:border-gray-700 dark:bg-gray-800/80;
+}
+
+.fi-ta-group-header-row > td {
+    @apply bg-gray-50/80 transition-colors dark:bg-gray-800/80;
+}
+
+/* Table Column Layout Panels */
+.fi-ta-panel {
+    @apply rounded-2xl border border-gray-300 bg-gray-50/80 shadow-none ring-0 dark:border-gray-700 dark:bg-gray-800/80;
+}
+
+/* Upstream source: sleek/resources/css/form/index.css */
+.fi-input-wrp {
+    @apply shadow-none;
+}
+
+/* Repeater, Builder & Key-Value Nested Containers */
+.fi-fo-repeater-item,
+.fi-fo-builder-item,
+.fi-fo-key-value {
+    @apply overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-none transition-all dark:border-gray-700 dark:bg-gray-800;
+}
+
+.fi-fo-repeater-item-header,
+.fi-fo-builder-item-header {
+    @apply border-b border-gray-200 bg-gray-50/80 dark:border-gray-700 dark:bg-gray-800/90;
+}
+
+/* Rich Editor & Markdown Editor Containers */
+.fi-fo-rich-editor,
+.fi-fo-markdown-editor {
+    @apply overflow-hidden rounded-2xl border border-gray-300 shadow-none dark:border-gray-700;
+}
+
+.fi-fo-rich-editor-toolbar,
+.fi-fo-markdown-editor-toolbar {
+    @apply border-b border-gray-200 bg-gray-50/70 dark:border-gray-700 dark:bg-gray-800/70;
+}
+
+/* Wizard Multistep Containers */
+.fi-sc-wizard.fi-contained,
+.fi-sc-wizard:not(.fi-contained) .fi-sc-wizard-header {
+    @apply overflow-hidden rounded-2xl border border-gray-300 bg-white shadow-none ring-0 dark:border-gray-700 dark:bg-gray-800;
+}
+
+.fi-sc-wizard.fi-contained .fi-sc-wizard-header {
+    @apply border-b border-gray-200 dark:border-gray-700;
+}
+
+/* Popover Panels: Date/Time Picker & Color Picker */
+.fi-fo-date-time-picker-panel,
+.fi-fo-color-picker-panel {
+    @apply overflow-hidden rounded-2xl border border-gray-200 shadow-xl ring-0 dark:border-gray-700 dark:bg-gray-800;
+    z-index: 50 !important;
+}
+
+/* Infolist Repeatables, Tables & Key-Value Containers */
+.fi-in-repeatable.fi-contained > .fi-in-repeatable-item,
+.fi-in-table-repeatable > table,
+.fi-in-key-value {
+    @apply overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-none ring-0 dark:border-gray-700 dark:bg-gray-800;
+}
+
+/* Fieldset Containers */
+.fi-fieldset:not(.fi-fieldset-not-contained) {
+    @apply rounded-2xl border border-gray-300 bg-white shadow-none ring-0 dark:border-gray-700 dark:bg-gray-800;
+}
+
+/* File Upload & FilePond Containers */
+.fi-fo-file-upload .filepond--root:not([data-style-panel-layout='compact circle']) {
+    @apply overflow-hidden rounded-2xl border border-gray-300 bg-white shadow-none ring-0 transition-all dark:border-gray-700 dark:bg-gray-800;
+}
+
+.fi-fo-file-upload-editor-window {
+    @apply rounded-2xl border border-gray-300 shadow-2xl ring-0 dark:border-gray-700;
+}
+
+.fi-fo-file-upload-editor-overlay {
+    backdrop-filter: blur(8px) saturate(130%);
+    -webkit-backdrop-filter: blur(8px) saturate(130%);
+}
+
+/* Checkbox Soft Modern Radius */
+input[type='checkbox'].fi-checkbox-input {
+    @apply rounded-md;
+}

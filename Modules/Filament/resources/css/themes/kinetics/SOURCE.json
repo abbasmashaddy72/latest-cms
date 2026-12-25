@@ -1,0 +1,15 @@
+{
+    "id": "kinetics",
+    "repository": "otatechie/filament-kinetics",
+    "commit": "cebe2918d23f8bc8a734b5b81689947213a3f4b8",
+    "license": "MIT",
+    "copied_files": ["LICENSE.md", "composer.json"],
+    "adaptations": [
+        "Shared Filament base import omitted",
+        "Upstream source scan directives omitted",
+        "Legacy secondary alpha placeholder normalized where present",
+        "Selected @apply styles are inlined into appearance entry to avoid Vite @reference import suppression; unreferenced duplicate styles omitted",
+        "Type sizes and spacing moved into the single shared compact.css layer",
+        "Visual appearance and fonts retired; attribution retained for shared compact.css only"
+    ]
+}

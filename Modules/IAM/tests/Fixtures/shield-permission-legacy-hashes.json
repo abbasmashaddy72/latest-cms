@@ -1,0 +1,54 @@
+{
+    "ai": {
+        "count": 4,
+        "sha256": "ff0585930aba3b233201fc97116409718bff9b89b2253f54f1bb4c222aa54a2c"
+    },
+    "acct": {
+        "count": 82,
+        "sha256": "3c516783a4789bfd14f04f50619d5cc943f1af32d8816cf1766053911508b433"
+    },
+    "cms": {
+        "count": 97,
+        "sha256": "bc41d8d1fad2259c372099421ad8f3b9e85c2f434db9eb6d6fb07ded21c6a303"
+    },
+    "crm": {
+        "count": 23,
+        "sha256": "ee5bf2acc91b9958929cfc14e16fbdc68b8267c9b847b24b2a36d2fb0b6b942f"
+    },
+    "comms": {
+        "count": 70,
+        "sha256": "3eb5634b7bff981451595d067467ac87f0d8dfe06c0bcc594466cded58dec4e0"
+    },
+    "hrm": {
+        "count": 203,
+        "sha256": "1777320c240adb62719b07b4116432df8bc314ff0cbf1e8ab7cd234a3270c134"
+    },
+    "iam": {
+        "count": 29,
+        "sha256": "d5f03a7906dc664e8a63ad50e596f1a3a06c3c46fc86c54c3a34ac8aa63c652c"
+    },
+    "incore": {
+        "count": 136,
+        "sha256": "bd50509eb1bd5d93a591104acd2224137cb3a099bc8380d87973b7d669d83e9a"
+    },
+    "health": {
+        "count": 48,
+        "sha256": "b163b767e399357046b21aa67ef7bba3a28b93affffeb37f32d43a29c5178905"
+    },
+    "life": {
+        "count": 47,
+        "sha256": "e15377fe469ca8dd157df3865e142f50bdf8177b93a2088ef32dc07bbcb0a7f4"
+    },
+    "motor": {
+        "count": 133,
+        "sha256": "bf70523267eabb75a1a0a1615cf24e6d2d5b02feb6d0b8a17b8e0edd38531438"
+    },
+    "sme": {
+        "count": 47,
+        "sha256": "72cbcb6174b6a1110610b5b4fe5264b0e0c6376a8a87b232f328124e8700bd37"
+    },
+    "support": {
+        "count": 40,
+        "sha256": "be477240f1c94fe89dae5817b8d9e17cdaf7064f6a4ac78b74744c8eb6de3af4"
+    }
+}

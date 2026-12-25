@@ -1,0 +1,121 @@
+<script setup>
+import { computed } from 'vue';
+import { useText, safeUrl } from '../composables/website.js';
+import NavigationLink from './NavigationLink.vue';
+const props = defineProps({ site: Object, dark: Boolean, menuOpen: Boolean });
+defineEmits(['toggle-menu', 'toggle-mode']);
+const t = useText();
+const menus = computed(() => props.site.menus?.header || []);
+</script>
+<template>
+    <header
+        :data-header="site.header"
+        class="site-header-shell z-40 border-b border-slate-200/70 dark:border-slate-800"
+        :class="[
+            site.settings?.sticky_header ? 'sticky top-0' : 'relative',
+            site.header === 'colored' ? 'bg-[var(--brand)] text-[var(--brand-contrast)]' : 'surface rounded-none',
+        ]">
+        <div
+            v-if="site.header === 'colored'"
+            class="border-b border-white/15 px-6 py-2 text-center text-xs tracking-wide">
+            {{ site.description }}
+        </div>
+        <div class="site-container flex min-h-20 items-center justify-between gap-5">
+            <a
+                :href="safeUrl(site.home)"
+                class="brand-lockup font-heading flex min-w-0 items-center gap-3 text-xl font-bold">
+                <img
+                    v-if="site.logo"
+                    :src="site.logo"
+                    :alt="site.title"
+                    class="max-h-12 max-w-[10rem] object-contain" />
+                <span
+                    v-else
+                    class="brand-badge flex size-11 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
+                    <i
+                        class="ri-shield-check-line"
+                        aria-hidden="true"></i>
+                </span>
+                <span class="truncate">{{ site.title }}</span>
+            </a>
+            <nav
+                class="site-nav hidden items-center gap-3 lg:flex"
+                :aria-label="t('main_navigation')">
+                <NavigationLink
+                    v-for="(item, index) in menus"
+                    :key="index"
+                    :item="item" />
+            </nav>
+            <div class="flex items-center gap-2">
+                <a
+                    v-for="(button, index) in site.settings?.header_buttons || []"
+                    :key="index"
+                    :href="safeUrl(button.url)"
+                    class="button-primary button-elevated hidden text-sm md:inline-flex"
+                    :class="site.header === 'colored' ? '!bg-white !text-slate-900' : ''">
+                    {{ button.label }}
+                </a>
+                <details
+                    v-if="site.locales?.length > 1"
+                    class="relative">
+                    <summary
+                        class="toolbar-button cursor-pointer rounded-xl p-3"
+                        :aria-label="t('language')">
+                        <i
+                            class="ri-translate-2"
+                            aria-hidden="true"></i>
+                    </summary>
+                    <div
+                        class="surface nav-dropdown absolute end-0 top-full min-w-44 p-2 text-slate-900 dark:text-white">
+                        <a
+                            v-for="locale in site.locales"
+                            :key="locale.code"
+                            :href="safeUrl(locale.url)"
+                            class="nav-sub-link block rounded-lg p-2 hover:bg-slate-100 dark:hover:bg-slate-800">
+                            {{ locale.name }}
+                        </a>
+                    </div>
+                </details>
+                <button
+                    type="button"
+                    class="toolbar-button rounded-xl p-3 transition hover:bg-slate-500/10"
+                    :aria-label="t('toggle_theme')"
+                    :aria-pressed="dark"
+                    @click="$emit('toggle-mode')">
+                    <i
+                        :class="dark ? 'ri-sun-line' : 'ri-moon-line'"
+                        aria-hidden="true"></i>
+                </button>
+                <button
+                    type="button"
+                    class="toolbar-button rounded-xl p-3 lg:hidden"
+                    :aria-label="t('menu')"
+                    :aria-expanded="menuOpen"
+                    aria-controls="mobile-menu"
+                    @click="$emit('toggle-menu')">
+                    <i
+                        :class="menuOpen ? 'ri-close-line' : 'ri-menu-3-line'"
+                        aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <nav
+            v-if="menuOpen"
+            id="mobile-menu"
+            class="surface site-mobile-menu max-h-[65vh] overflow-y-auto rounded-none px-5 py-5 text-slate-900 shadow-xl lg:hidden dark:text-white"
+            :aria-label="t('mobile_navigation')">
+            <NavigationLink
+                v-for="(item, index) in menus"
+                :key="index"
+                :item="item"
+                mobile />
+            <a
+                v-for="(button, index) in site.settings?.header_buttons || []"
+                :key="'b' + index"
+                :href="safeUrl(button.url)"
+                class="button-primary mt-3">
+                {{ button.label }}
+            </a>
+        </nav>
+    </header>
+</template>

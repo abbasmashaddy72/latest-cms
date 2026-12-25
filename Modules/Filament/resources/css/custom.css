@@ -1,0 +1,267 @@
+/* Remove spin buttons in WebKit-based browsers (Chrome, Safari, Edge, Opera) */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+    @apply m-0;
+    -webkit-appearance: none;
+}
+
+/* Remove spin buttons in Firefox */
+input[type='number'] {
+    -moz-appearance: textfield;
+}
+
+/* Remove spin buttons in Internet Explorer 10+ */
+input[type='number'] {
+    -ms-appearance: textfield;
+}
+
+/* Keep the final form actions reachable while cookie consent is visible. */
+body:has(.js-cookie-consent:not([style*='display: none'])) .fi-main {
+    padding-bottom: 16rem;
+}
+
+@media (min-width: 768px) {
+    body:has(.js-cookie-consent:not([style*='display: none'])) .fi-main {
+        padding-bottom: 8rem;
+    }
+}
+
+@layer components {
+    .fi-wi-stats-overview .fi-sc-section > .fi-section > .fi-section-header {
+        display: none !important;
+    }
+}
+
+/* Native LOB tabs share their enum palette with dashboard statistics and charts. */
+.fi-lob-tab {
+    --lob-tab-color: var(--lob-color-light);
+}
+
+.dark .fi-lob-tab {
+    --lob-tab-color: var(--lob-color-dark);
+}
+
+.fi-lob-tab > .fi-icon,
+.fi-lob-tab.fi-active > .fi-tabs-item-label {
+    color: var(--lob-tab-color) !important;
+}
+
+.fi-lob-tab.fi-active {
+    background-color: color-mix(in oklab, var(--lob-tab-color) 12%, transparent) !important;
+}
+
+/* Keep tab feedback inside the normal page layer, below native modal overlays. */
+.fi-tabs-item[data-tab-loading]::after {
+    content: '';
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fi-tabs-item[data-tab-loading]::after {
+        animation: none;
+    }
+}
+
+/* Keep Select options in a scrollable overlay without chaining to the form or page. */
+.fi-select-input .fi-dropdown-panel {
+    max-height: min(16rem, 42dvh);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    scrollbar-gutter: stable;
+}
+
+.fi-select-tree .fi-dropdown {
+    position: relative;
+}
+
+.fi-select-tree .fi-dropdown > .fi-dropdown-panel {
+    width: min(100%, calc(100dvw - 2rem));
+}
+
+.fi-select-tree-action {
+    @apply text-primary-600 dark:text-primary-400 w-full px-3 py-2 text-start text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/5;
+}
+
+/* Keep date presets from pushing the picker actions below the viewport. */
+.fi-daterangepicker-ranges ul {
+    max-height: min(20rem, calc(100dvh - 10rem));
+    overflow-y: auto;
+}
+
+/* Policy Register Color Ledger left border indicators */
+.color-ledger-claims > td:first-child,
+.fi-ta-record.color-ledger-claims {
+    border-left: 4px solid #3b82f6 !important;
+}
+.color-ledger-endorsements > td:first-child,
+.fi-ta-record.color-ledger-endorsements {
+    border-left: 4px solid #facc15 !important;
+}
+.color-ledger-bounced > td:first-child,
+.fi-ta-record.color-ledger-bounced {
+    border-left: 4px solid #f43f5e !important;
+}
+.color-ledger-claims-endorsements > td:first-child,
+.fi-ta-record.color-ledger-claims-endorsements {
+    border-left: 4px solid #6366f1 !important;
+}
+.color-ledger-claims-bounced > td:first-child,
+.fi-ta-record.color-ledger-claims-bounced {
+    border-left: 4px solid #ec4899 !important;
+}
+.color-ledger-endorsements-bounced > td:first-child,
+.fi-ta-record.color-ledger-endorsements-bounced {
+    border-left: 4px solid #f97316 !important;
+}
+.color-ledger-claims-endorsements-bounced > td:first-child,
+.fi-ta-record.color-ledger-claims-endorsements-bounced {
+    border-left: 4px solid #9333ea !important;
+}
+
+/* Color Ledger dark mode overrides */
+.dark .color-ledger-claims > td:first-child,
+.dark .fi-ta-record.color-ledger-claims {
+    border-left-color: #60a5fa !important;
+}
+.dark .color-ledger-endorsements > td:first-child,
+.dark .fi-ta-record.color-ledger-endorsements {
+    border-left-color: #fde047 !important;
+}
+.dark .color-ledger-bounced > td:first-child,
+.dark .fi-ta-record.color-ledger-bounced {
+    border-left-color: #fb7185 !important;
+}
+.dark .color-ledger-claims-endorsements > td:first-child,
+.dark .fi-ta-record.color-ledger-claims-endorsements {
+    border-left-color: #818cf8 !important;
+}
+.dark .color-ledger-claims-bounced > td:first-child,
+.dark .fi-ta-record.color-ledger-claims-bounced {
+    border-left-color: #f472b6 !important;
+}
+.dark .color-ledger-endorsements-bounced > td:first-child,
+.dark .fi-ta-record.color-ledger-endorsements-bounced {
+    border-left-color: #fb923c !important;
+}
+.dark .color-ledger-claims-endorsements-bounced > td:first-child,
+.dark .fi-ta-record.color-ledger-claims-endorsements-bounced {
+    border-left-color: #c084fc !important;
+}
+
+/* Changelog point-based UI typography */
+.changelog-points ul {
+    list-style-type: disc !important;
+    padding-left: 1.25rem !important;
+    margin-top: 0.375rem !important;
+    margin-bottom: 0.375rem !important;
+}
+.changelog-points ol {
+    list-style-type: decimal !important;
+    padding-left: 1.25rem !important;
+    margin-top: 0.375rem !important;
+    margin-bottom: 0.375rem !important;
+}
+.changelog-points li {
+    display: list-item !important;
+    list-style-type: disc !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+    padding-left: 0.25rem !important;
+    line-height: 1.5 !important;
+}
+.changelog-points li::marker {
+    color: var(--primary-500, #0284c7) !important;
+}
+.changelog-points p {
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+}
+.changelog-points hr {
+    display: none !important;
+}
+.changelog-points code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-size: 0.85em !important;
+    padding: 0.125rem 0.375rem !important;
+    border-radius: 0.25rem !important;
+    background-color: rgba(156, 163, 175, 0.15) !important;
+}
+
+.changelog-impact-points ul {
+    list-style-type: disc !important;
+    padding-left: 1.25rem !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+}
+.changelog-impact-points ol {
+    list-style-type: decimal !important;
+    padding-left: 1.25rem !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+}
+.changelog-impact-points li {
+    display: list-item !important;
+    list-style-type: disc !important;
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+    padding-left: 0.25rem !important;
+    line-height: 1.45 !important;
+}
+.changelog-impact-points li::marker {
+    color: currentColor !important;
+    opacity: 0.75 !important;
+}
+.changelog-impact-points p {
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+}
+.changelog-impact-points hr {
+    display: none !important;
+}
+.changelog-impact-points code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-size: 0.85em !important;
+    padding: 0.1rem 0.3rem !important;
+    border-radius: 0.25rem !important;
+    background-color: rgba(156, 163, 175, 0.2) !important;
+}
+
+.fi-auto-stat-item[data-stat-count='1'] .fi-wi-stats-overview .fi-sc.fi-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+@media (min-width: 640px) {
+    .fi-auto-stat-item[data-stat-count='2'] .fi-wi-stats-overview .fi-sc.fi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+.fi-auto-stat-item,
+.fi-auto-stat-item > .fi-wi-widget,
+.fi-auto-stat-item .fi-wi-stats-overview,
+.fi-auto-stat-item .fi-wi-stats-overview .fi-sc-section,
+.fi-auto-stat-item .fi-wi-stats-overview .fi-section,
+.fi-auto-stat-item .fi-wi-stats-overview .fi-section-content-ctn,
+.fi-auto-stat-item .fi-wi-stats-overview .fi-section-content,
+.fi-auto-stat-item .fi-wi-stats-overview .fi-sc,
+.fi-auto-stat-item .fi-wi-stats-overview-stat {
+    height: 100%;
+}
+
+.fi-auto-stat-item > .fi-wi-widget,
+.fi-auto-stat-item .fi-wi-stats-overview {
+    display: flex;
+    flex-direction: column;
+}
+
+.fi-auto-stat-item .fi-wi-stats-overview,
+.fi-auto-stat-item .fi-wi-stats-overview > .fi-sc:not(.fi-sc-section) {
+    flex: 1 1 0%;
+}

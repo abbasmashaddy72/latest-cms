@@ -1,0 +1,57 @@
+{
+    "schema_version": 1,
+    "pages": [
+        {
+            "key": "base-overview",
+            "source": "Modules/Base/docs/overview.md",
+            "title": "Base — overview"
+        },
+        {
+            "key": "base-flows",
+            "source": "Modules/Base/docs/flows.md",
+            "title": "Base — flows"
+        },
+        {
+            "key": "base-developer-kt",
+            "source": "resources/docs/kt/modules/base/developer-kt.md",
+            "title": "Base — developer-kt"
+        },
+        {
+            "key": "base-configuration",
+            "source": "resources/docs/kt/modules/base/configuration.md",
+            "title": "Base — configuration"
+        },
+        {
+            "key": "base-permissions",
+            "source": "Modules/Base/docs/permissions.md",
+            "title": "Base — permissions"
+        },
+        {
+            "key": "base-widgets",
+            "source": "Modules/Base/docs/widgets.md",
+            "title": "Base — widgets"
+        },
+        {
+            "key": "base-operations",
+            "source": "Modules/Base/docs/operations.md",
+            "title": "Base — operations",
+            "audience": "operations",
+            "permission": "view_documentation_operations"
+        },
+        {
+            "key": "base-testing",
+            "source": "resources/docs/kt/modules/base/testing.md",
+            "title": "Base — testing"
+        },
+        {
+            "key": "base-source-reference",
+            "source": "resources/docs/kt/modules/base/source-reference.md",
+            "title": "Base — source reference"
+        },
+        {
+            "key": "base-commands",
+            "source": "resources/docs/kt/modules/base/commands.md",
+            "title": "Base — commands"
+        }
+    ]
+}

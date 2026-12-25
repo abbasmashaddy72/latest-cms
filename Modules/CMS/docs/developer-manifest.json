@@ -1,0 +1,78 @@
+{
+    "schema_version": 1,
+    "pages": [
+        {
+            "key": "cms-overview",
+            "source": "Modules/CMS/docs/overview.md",
+            "title": "CMS overview",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "cms-flows",
+            "source": "Modules/CMS/docs/flows.md",
+            "title": "CMS flows",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "cms-developer-kt",
+            "source": "resources/docs/kt/modules/cms/developer-kt.md",
+            "title": "CMS developer kt",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "cms-operations",
+            "source": "Modules/CMS/docs/operations.md",
+            "title": "CMS operations",
+            "audience": "operations",
+            "permission": "view_documentation_operations"
+        },
+        {
+            "key": "cms-configuration",
+            "source": "resources/docs/kt/modules/cms/configuration.md",
+            "title": "CMS configuration",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "cms-permissions",
+            "source": "Modules/CMS/docs/permissions.md",
+            "title": "CMS permissions",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "cms-widgets",
+            "source": "Modules/CMS/docs/widgets.md",
+            "title": "CMS widgets",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "cms-testing",
+            "source": "resources/docs/kt/modules/cms/testing.md",
+            "title": "CMS testing",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "cms-editorial-guide",
+            "source": "Modules/CMS/docs/usage.md",
+            "title": "CMS editorial guide",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "cms-source-reference",
+            "source": "resources/docs/kt/modules/cms/source-reference.md",
+            "title": "CMS — source reference"
+        },
+        {
+            "key": "cms-commands",
+            "source": "resources/docs/kt/modules/cms/commands.md",
+            "title": "CMS — commands"
+        }
+    ]
+}

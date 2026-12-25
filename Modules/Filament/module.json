@@ -1,0 +1,171 @@
+{
+    "name": "Filament",
+    "alias": "filament",
+    "display_name": "Filament UI",
+    "icon": "heroicon-o-squares-2x2",
+    "description": "Reusable Filament infrastructure",
+    "priority": 90,
+    "providers": ["Modules\\Filament\\Providers\\FilamentServiceProvider"],
+    "files": [],
+    "key": "filament",
+    "version": "1.0.0",
+    "type": "ui",
+    "dependencies": [],
+    "requires": ["base"],
+    "optional": [],
+    "conflicts": [],
+    "provides": [],
+    "contexts": ["central", "tenant"],
+    "commercial": false,
+    "aliases": [],
+    "configuration": [],
+    "migration_context": "both",
+    "surfaces": {
+        "resources": [
+            {
+                "key": "filament.city_resource",
+                "class": "Modules\\Filament\\Central\\Resources\\CityResource",
+                "panels": ["central"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "central::city",
+                    "prefixes": ["view", "view_any", "create", "update", "delete", "delete_any"],
+                    "underscored": []
+                }
+            },
+            {
+                "key": "filament.country_resource",
+                "class": "Modules\\Filament\\Central\\Resources\\CountryResource",
+                "panels": ["central"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "central::country",
+                    "prefixes": ["view", "view_any", "create", "update", "delete", "delete_any"],
+                    "underscored": []
+                }
+            },
+            {
+                "key": "filament.state_resource",
+                "class": "Modules\\Filament\\Central\\Resources\\StateResource",
+                "panels": ["central"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "central::state",
+                    "prefixes": ["view", "view_any", "create", "update", "delete", "delete_any"],
+                    "underscored": []
+                }
+            }
+        ],
+        "pages": [
+            {
+                "key": "filament_widget_catalogue",
+                "class": "Modules\\Filament\\Pages\\WidgetCatalogue",
+                "panels": ["central", "tenant", "insure360"],
+                "permissions": {
+                    "identifier": "WidgetCatalogue",
+                    "prefixes": ["page"],
+                    "underscored": [],
+                    "requires": ["page_WidgetCatalogue"]
+                },
+                "contexts": ["central", "tenant"]
+            },
+            {
+                "key": "filament.cms_dashboard",
+                "class": "Filament\\Pages\\Dashboard",
+                "panels": ["cms"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "Dashboard",
+                    "prefixes": ["page"],
+                    "underscored": []
+                }
+            },
+            {
+                "key": "filament.central_dashboard",
+                "class": "Modules\\Filament\\Central\\Pages\\Dashboard",
+                "panels": ["central"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "Dashboard",
+                    "prefixes": ["page"],
+                    "underscored": []
+                }
+            },
+            {
+                "key": "filament_personal_theme",
+                "class": "Modules\\Filament\\Pages\\Theme",
+                "panels": ["central", "cms", "insure360", "customer", "sub-agent"],
+                "permissions": {
+                    "requires": []
+                },
+                "contexts": ["central", "tenant"]
+            },
+            {
+                "key": "filament_central_changelog",
+                "class": "Modules\\Filament\\Central\\Pages\\Changelog",
+                "panels": ["central"],
+                "permissions": {
+                    "requires": []
+                },
+                "contexts": ["central"]
+            },
+            {
+                "key": "filament_insure360_changelog",
+                "class": "Modules\\Filament\\Insure360\\Pages\\Changelog",
+                "panels": ["insure360"],
+                "permissions": {
+                    "requires": []
+                },
+                "contexts": ["tenant"]
+            },
+            {
+                "key": "filament_cms_changelog",
+                "class": "Modules\\Filament\\CMS\\Pages\\Changelog",
+                "panels": ["cms"],
+                "permissions": {
+                    "requires": []
+                },
+                "contexts": ["central", "tenant"]
+            }
+        ],
+        "widgets": [],
+        "other": []
+    },
+    "custom_permissions": [
+        {
+            "name": "manage_dashboard_layout",
+            "label": "Manage Dashboard Layout",
+            "group": "Dashboards",
+            "panels": ["insure360"]
+        },
+        {
+            "name": "manage_global_dashboard_layout",
+            "label": "Manage Global Dashboard Layout",
+            "group": "Dashboards",
+            "panels": ["central"]
+        }
+    ],
+    "permission_baselines": {
+        "central": [
+            "create_central::city",
+            "create_central::country",
+            "create_central::state",
+            "delete_any_central::city",
+            "delete_any_central::country",
+            "delete_any_central::state",
+            "delete_central::city",
+            "delete_central::country",
+            "delete_central::state",
+            "update_central::city",
+            "update_central::country",
+            "update_central::state",
+            "view_any_central::city",
+            "view_any_central::country",
+            "view_any_central::state",
+            "view_central::city",
+            "view_central::country",
+            "view_central::state",
+            "page_Dashboard"
+        ]
+    }
+}

@@ -1,0 +1,284 @@
+{
+    "schema_version": 1,
+    "topics": [
+        {
+            "id": "website-pages",
+            "class": "Modules\\CMS\\Filament\\Resources\\PageResource",
+            "panels": ["cms"],
+            "md": "website-pages.md",
+            "title": "Website pages",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "view": "viewing",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review including queued scheduling and domain guards",
+                "browser": "not replayed for the queued-scheduling update",
+                "sources": [
+                    "Modules/CMS/app/Filament/Resources/PageResource.php",
+                    "Modules/CMS/app/Filament/Resources/PageResource/Pages/EditPage.php",
+                    "Modules/CMS/app/Filament/Components/Forms/PageConfigurationForm.php",
+                    "Modules/CMS/app/Jobs/PublishScheduledContent.php"
+                ]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_page"],
+                "view": ["view_page"]
+            },
+            "related": ["CMS:posts", "CMS:collections", "CMS:reusable-sections"]
+        },
+        {
+            "id": "posts",
+            "class": "Modules\\CMS\\Filament\\Resources\\PostResource",
+            "panels": ["cms"],
+            "md": "posts.md",
+            "title": "Posts",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "view": "viewing",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review including queued scheduling and domain guards",
+                "browser": "not replayed for the queued-scheduling update",
+                "sources": [
+                    "Modules/CMS/app/Filament/Resources/PostResource.php",
+                    "Modules/CMS/app/Jobs/PublishScheduledContent.php"
+                ]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_post"],
+                "view": ["view_post"]
+            }
+        },
+        {
+            "id": "categories",
+            "class": "Modules\\CMS\\Filament\\Resources\\CategoryResource",
+            "panels": ["cms"],
+            "md": "categories.md",
+            "title": "Content categories",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "view": "viewing",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms-tenant: 2 passed, 2 unvisited; cms-central: 2 passed, 2 unvisited",
+                "sources": ["Modules/CMS/app/Filament/Resources/CategoryResource.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_category"],
+                "view": ["view_category"]
+            }
+        },
+        {
+            "id": "menus",
+            "class": "Modules\\CMS\\Filament\\Resources\\MenuResource",
+            "panels": ["cms"],
+            "md": "menus.md",
+            "title": "Website menus",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "view": "viewing",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms-tenant: 4 passed; cms-central: 4 passed",
+                "sources": ["Modules/CMS/app/Filament/Resources/MenuResource.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_menu"],
+                "view": ["view_menu"]
+            }
+        },
+        {
+            "id": "collections",
+            "class": "Modules\\CMS\\Filament\\Resources\\CollectionResource",
+            "panels": ["cms"],
+            "md": "collections.md",
+            "title": "Content collections",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "view": "viewing",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms-tenant: 4 passed; cms-central: 2 passed, 2 unvisited",
+                "sources": ["Modules/CMS/app/Filament/Resources/CollectionResource.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_collection"],
+                "view": ["view_collection"]
+            }
+        },
+        {
+            "id": "reusable-sections",
+            "class": "Modules\\CMS\\Filament\\Resources\\ReusableSectionResource",
+            "panels": ["cms"],
+            "md": "reusable-sections.md",
+            "title": "Reusable website sections",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms-tenant: 2 passed, 1 unvisited; cms-central: 2 passed, 1 unvisited",
+                "sources": ["Modules/CMS/app/Filament/Resources/ReusableSectionResource.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_reusable::section"]
+            }
+        },
+        {
+            "id": "forms",
+            "class": "Modules\\CMS\\Filament\\Resources\\FormDefinitionResource",
+            "panels": ["cms"],
+            "md": "forms.md",
+            "title": "Website forms",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms-tenant: 3 passed; cms-central: 3 passed",
+                "sources": ["Modules/CMS/app/Filament/Resources/FormDefinitionResource.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_form::definition"]
+            }
+        },
+        {
+            "id": "newsletter-subscribers",
+            "class": "Modules\\CMS\\Filament\\Resources\\NewsletterSubscriberResource",
+            "panels": ["cms"],
+            "md": "newsletter-subscribers.md",
+            "title": "Newsletter subscribers",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "view": "viewing",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms-tenant: 1 passed; cms-central: 1 passed",
+                "sources": ["Modules/CMS/app/Filament/Resources/NewsletterSubscriberResource.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_newsletter::subscriber"],
+                "view": ["view_newsletter::subscriber"]
+            }
+        },
+        {
+            "id": "form-submissions",
+            "class": "Modules\\CMS\\Filament\\Resources\\FormSubmissionResource",
+            "panels": ["cms"],
+            "md": "form-submissions.md",
+            "title": "Website form submissions",
+            "operations": {
+                "list": "listing",
+                "view": "viewing",
+                "status": "changing-status"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms-tenant: 1 passed; cms-central: 1 passed",
+                "sources": ["Modules/CMS/app/Filament/Resources/FormSubmissionResource.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "view": ["view_form::submission"],
+                "status": ["update_form::submission"]
+            }
+        },
+        {
+            "id": "workspace-dashboard",
+            "class": "Filament\\Pages\\Dashboard",
+            "panels": ["cms"],
+            "md": "workspace-dashboard.md",
+            "title": "Website workspace dashboard",
+            "operations": {
+                "content": "working-with-content"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms-tenant: 1 passed; cms-central: 1 passed",
+                "sources": [
+                    "app/Providers/Filament/CMSPanelProvider.php",
+                    "vendor/filament/filament/src/Pages/Dashboard.php"
+                ]
+            },
+            "images": []
+        },
+        {
+            "id": "website-settings",
+            "class": "Modules\\CMS\\Filament\\Pages\\WebsiteSettingsPage",
+            "panels": ["cms"],
+            "md": "website-settings.md",
+            "title": "Website settings",
+            "operations": {
+                "settings": "editing-settings",
+                "recovery": "recovery"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms-tenant: 1 passed; cms-central: 1 passed",
+                "sources": [
+                    "Modules/CMS/app/Filament/Pages/WebsiteSettingsPage.php",
+                    "Modules/CMS/app/Filament/Components/Forms/WebsiteSettingsForm.php"
+                ]
+            },
+            "images": []
+        },
+        {
+            "id": "publishing-health",
+            "class": "Modules\\CMS\\Filament\\Widgets\\PublishingHealth",
+            "panels": ["cms"],
+            "md": "publishing-health.md",
+            "title": "Publishing health",
+            "operations": {
+                "samples": "reading-samples"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms-central: rendered widget Help opened and closed",
+                "sources": ["Modules/CMS/app/Filament/Widgets/PublishingHealth.php"]
+            },
+            "images": []
+        }
+    ],
+    "images": []
+}

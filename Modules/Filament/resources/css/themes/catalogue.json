@@ -1,0 +1,38 @@
+{
+    "platform-default": {
+        "label": "Native Filament",
+        "description": "Native Filament styling with shared compact sizing; does not inherit the global appearance.",
+        "asset": "Modules/Filament/resources/css/theme.css",
+        "mode": "system"
+    },
+    "aberdeen": {
+        "label": "Aberdeen",
+        "description": "Aberdeen styling with shared Kinetics compact sizing.",
+        "asset": "Modules/Filament/resources/css/themes/aberdeen.css",
+        "mode": "system"
+    },
+    "liquid-glass": {
+        "label": "Liquid Glass",
+        "description": "Liquid Glass styling with shared Kinetics compact sizing.",
+        "asset": "Modules/Filament/resources/css/themes/liquid-glass.css",
+        "mode": "system"
+    },
+    "noreviq": {
+        "label": "Noreviq",
+        "description": "Noreviq styling with shared Kinetics compact sizing.",
+        "asset": "Modules/Filament/resources/css/themes/noreviq.css",
+        "mode": "system"
+    },
+    "sleek": {
+        "label": "Sleek",
+        "description": "Sleek styling with shared Kinetics compact sizing.",
+        "asset": "Modules/Filament/resources/css/themes/sleek.css",
+        "mode": "system"
+    },
+    "press-vellum": {
+        "label": "Vellum",
+        "description": "Press Vellum styling with shared Kinetics compact sizing.",
+        "asset": "Modules/Filament/resources/css/themes/press-vellum.css",
+        "mode": "system"
+    }
+}

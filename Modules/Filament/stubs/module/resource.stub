@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\{{name}}\Filament\Resources;
+
+use Modules\Filament\Resources\AuthorizedResource;
+
+// Supply the real model, forms, tables and policy before registering this resource.
+abstract class OwnedResource extends AuthorizedResource
+{
+}

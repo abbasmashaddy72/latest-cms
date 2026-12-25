@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\{{name}}\Plugins;
+
+use Filament\Contracts\Plugin;
+use Filament\Panel;
+use Modules\Base\Contracts\ActorAuthorizer;
+use Modules\Base\Contracts\ContextProvider;
+use Modules\Base\Contracts\ModuleAccess;
+
+final class {{name}}Plugin implements Plugin
+{
+    public function getId(): string
+    {
+        return '{{key}}';
+    }
+
+    public function register(Panel $panel): void
+    {
+        if (! in_array($panel->getId(), ['central', 'tenant', 'insure360'], true)) {
+            return;
+        }
+        $context = app(ContextProvider::class)->current();
+        if (! app(ModuleAccess::class)->decide('{{key}}', $context)->allowed()
+            || ! app(ActorAuthorizer::class)->allows('view_{{key}}', $context)) {
+            return;
+        }
+        $panel->discoverResources(base_path('Modules/{{name}}/app/Filament/Resources'), 'Modules\\{{name}}\\Filament\\Resources');
+        $panel->discoverPages(base_path('Modules/{{name}}/app/Filament/Pages'), 'Modules\\{{name}}\\Filament\\Pages');
+        $panel->discoverWidgets(base_path('Modules/{{name}}/app/Filament/Widgets'), 'Modules\\{{name}}\\Filament\\Widgets');
+    }
+
+    public function boot(Panel $panel): void {}
+}

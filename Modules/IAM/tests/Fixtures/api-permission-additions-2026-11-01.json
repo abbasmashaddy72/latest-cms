@@ -1,0 +1,3 @@
+{
+    "api": ["generate_api", "manage_api_credentials", "view_api"]
+}

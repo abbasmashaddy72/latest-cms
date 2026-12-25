@@ -1,0 +1,255 @@
+{
+    "schema_version": 1,
+    "topics": [
+        {
+            "id": "widget-catalogue",
+            "class": "Modules\\Filament\\Pages\\WidgetCatalogue",
+            "panels": ["central", "insure360"],
+            "md": "widget-catalogue.md",
+            "title": "Manage dashboard widgets",
+            "operations": {
+                "overview": "overview",
+                "select": "select-and-preview",
+                "save": "arrange-and-save"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "broker: 1 passed; central: 1 passed",
+                "sources": ["Modules/Filament/app/Pages/WidgetCatalogue.php"]
+            },
+            "images": []
+        },
+        {
+            "id": "theme",
+            "class": "Modules\\Filament\\Pages\\Theme",
+            "panels": ["central", "insure360", "cms", "customer", "sub-agent"],
+            "md": "theme.md",
+            "title": "Theme and appearance",
+            "operations": {
+                "appearance": "choosing-an-appearance",
+                "reset": "resetting"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "broker: 1 passed; central: 1 passed; cms-tenant: 1 passed; cms-central: 1 passed; customer: 1 passed; sub-agent: 1 passed",
+                "sources": [
+                    "Modules/Filament/app/Pages/Theme.php",
+                    "Modules/Filament/resources/views/pages/theme.blade.php"
+                ]
+            },
+            "images": []
+        },
+        {
+            "id": "central-dashboard",
+            "class": "Modules\\Filament\\Central\\Pages\\Dashboard",
+            "panels": ["central"],
+            "md": "central-dashboard.md",
+            "title": "Platform dashboard",
+            "operations": {
+                "layout": "arranging-the-dashboard"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": [
+                    "Modules/Filament/app/Central/Pages/Dashboard.php",
+                    "Modules/Filament/app/Concerns/HasWidgetCatalogue.php"
+                ]
+            },
+            "images": []
+        },
+        {
+            "id": "countries",
+            "class": "Modules\\Filament\\Central\\Resources\\CountryResource",
+            "panels": ["central"],
+            "md": "countries.md",
+            "title": "Countries",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "edit": "editing",
+                "delete": "deleting"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "not replayed for the geography documentation update",
+                "sources": [
+                    "config/database.php",
+                    "Modules/Filament/app/Central/Resources/CountryResource.php",
+                    "Modules/Filament/app/Central/Resources/CountryResource/Pages/ManageCountries.php"
+                ]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_central::country"],
+                "delete": ["delete_central::country"]
+            }
+        },
+        {
+            "id": "states",
+            "class": "Modules\\Filament\\Central\\Resources\\StateResource",
+            "panels": ["central"],
+            "md": "states.md",
+            "title": "States",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "edit": "editing",
+                "delete": "deleting"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "not replayed for the geography documentation update",
+                "sources": [
+                    "config/database.php",
+                    "Modules/Filament/app/Central/Resources/StateResource.php",
+                    "Modules/Filament/app/Central/Resources/StateResource/Pages/ManageStates.php"
+                ]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_central::state"],
+                "delete": ["delete_central::state"]
+            }
+        },
+        {
+            "id": "cities",
+            "class": "Modules\\Filament\\Central\\Resources\\CityResource",
+            "panels": ["central"],
+            "md": "cities.md",
+            "title": "Cities",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "edit": "editing",
+                "delete": "deleting"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "not replayed for the geography documentation update",
+                "sources": [
+                    "config/database.php",
+                    "Modules/Filament/app/Central/Resources/CityResource.php",
+                    "Modules/Filament/app/Central/Resources/CityResource/Pages/ManageCities.php"
+                ]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_central::city"],
+                "delete": ["delete_central::city"]
+            }
+        },
+        {
+            "id": "activity-log",
+            "class": "Rmsramos\\Activitylog\\Resources\\Activitylog\\ActivitylogResource",
+            "panels": ["central", "insure360"],
+            "md": "activity-log.md",
+            "title": "Activity log",
+            "operations": {
+                "list": "listing",
+                "view": "viewing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "broker: 2 passed; central: 1 passed, 1 unvisited",
+                "sources": [
+                    "vendor/rmsramos/activitylog/src/Resources/Activitylog/ActivitylogResource.php",
+                    "Modules/Filament/app/Policies/ActivityPolicy.php"
+                ]
+            },
+            "images": [],
+            "operation_permissions": {
+                "view": ["view_activity"]
+            }
+        },
+        {
+            "id": "authentication-log",
+            "class": "Tapp\\FilamentAuthenticationLog\\Resources\\AuthenticationLogResource",
+            "panels": ["central", "insure360", "cms"],
+            "md": "authentication-log.md",
+            "title": "Authentication history",
+            "operations": {
+                "list": "listing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "broker: 1 passed; central: 1 passed; cms-tenant: 1 passed; cms-central: 1 passed",
+                "sources": [
+                    "vendor/tapp/filament-authentication-log/src/Resources/AuthenticationLogResource.php",
+                    "Modules/Filament/app/Policies/AuthenticationLogPolicy.php"
+                ]
+            },
+            "images": [],
+            "operation_permissions": {}
+        },
+        {
+            "id": "central-changelog",
+            "class": "Modules\\Filament\\Central\\Pages\\Changelog",
+            "panels": ["central"],
+            "md": "changelog.md",
+            "title": "Platform changelog",
+            "operations": {
+                "overview": "reviewing-changes"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": [
+                    "Modules/Filament/app/Central/Pages/Changelog.php",
+                    "Modules/Filament/resources/views/pages/changelog.blade.php"
+                ]
+            },
+            "images": []
+        },
+        {
+            "id": "client-changelog",
+            "class": "Modules\\Filament\\Insure360\\Pages\\Changelog",
+            "panels": ["insure360"],
+            "md": "changelog.md",
+            "title": "Client changelog",
+            "operations": {
+                "overview": "reviewing-changes"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "broker: 1 passed",
+                "sources": [
+                    "Modules/Filament/app/Insure360/Pages/Changelog.php",
+                    "Modules/Filament/resources/views/pages/changelog.blade.php"
+                ]
+            },
+            "images": []
+        },
+        {
+            "id": "cms-changelog",
+            "class": "Modules\\Filament\\CMS\\Pages\\Changelog",
+            "panels": ["cms"],
+            "md": "changelog.md",
+            "title": "CMS changelog",
+            "operations": {
+                "overview": "reviewing-changes"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "cms: 1 passed",
+                "sources": [
+                    "Modules/Filament/app/CMS/Pages/Changelog.php",
+                    "Modules/Filament/resources/views/pages/changelog.blade.php"
+                ]
+            },
+            "images": []
+        }
+    ],
+    "images": []
+}

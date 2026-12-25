@@ -1,0 +1,13 @@
+{
+    "acct": ["widget_AccountingRecordSummary"],
+    "crm": [
+        "create_lead::quote",
+        "delete_lead::quote",
+        "restore_lead::quote",
+        "update_lead::quote",
+        "view_any_lead::quote",
+        "view_lead::quote"
+    ],
+    "hrm": ["assign_reporting_manager"],
+    "incore": ["payment_details_not_required"]
+}
