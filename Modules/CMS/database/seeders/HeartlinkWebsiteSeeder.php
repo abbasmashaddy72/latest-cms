@@ -1,0 +1,481 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\CMS\Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Modules\CMS\Models\BlockType;
+use Modules\CMS\Models\Category;
+use Modules\CMS\Models\Collection;
+use Modules\CMS\Models\FormDefinition;
+use Modules\CMS\Models\Menu;
+use Modules\CMS\Models\Page;
+use Modules\CMS\Models\Post;
+use Modules\CMS\Settings\WebsiteSettings;
+use Modules\IAM\Models\CentralUser;
+use Modules\IAM\Models\Role;
+use Spatie\Permission\Models\Permission;
+
+class HeartlinkWebsiteSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $data = json_decode(
+            file_get_contents(__DIR__ . '/data/heartlink_data.json'),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+
+        // 1. Admin User + Super Admin Role (IAM)
+        $superAdminName = (string) config('filament-shield.super_admin.name', 'super_admin');
+        $role = Role::firstOrCreate([
+            'name' => $superAdminName,
+            'guard_name' => 'web',
+        ]);
+        $permissions = Permission::where('guard_name', 'web')->get();
+        if ($permissions->isNotEmpty()) {
+            $role->syncPermissions($permissions);
+        }
+
+        $admin = CentralUser::updateOrCreate(
+            ['email' => 'heartlinkmarketing@gmail.com'],
+            [
+                'name' => 'Heartlink Admin',
+                'password' => Hash::make('ShAtHeart0832#*'),
+                'email_verified_at' => now(),
+                'is_active' => true,
+            ]
+        );
+        if (! $admin->hasRole($role)) {
+            $admin->assignRole($role);
+        }
+
+        // 2. Website Settings (Modules/CMS/Settings/WebsiteSettings)
+        $settings = app(WebsiteSettings::class);
+        $settings->fill([
+            'enabled' => true,
+            'title' => 'Heartlink Cardiac Centre',
+            'description' => 'Expert Cardiac Care You Can Trust — Interventional and non-interventional cardiology in Toli Chowki, Hyderabad.',
+            'primary_color' => '#18256E',
+            'secondary_color' => '#9E0C0C',
+            'contact_url' => '/contact-us',
+            'header_buttons' => [
+                ['label' => 'Book An Appointment', 'url' => 'tel:+918988801222'],
+                ['label' => 'CMS Admin', 'url' => '/admin'],
+            ],
+            'seo_keywords' => 'Heartlink Cardiac Centre, Cardiology Hyderabad, Interventional Cardiologist Tolichowki, Angioplasty, Pacemaker',
+            'footer_description' => 'Heartlink Cardiac Centre delivers advanced interventional cardiology, diagnostics, and compassionate preventive heart care in Hyderabad.',
+            'footer_copyright' => '© 2026 Heartlink Cardiac Centre. All Rights Reserved.',
+            'google_maps_url' => 'https://maps.google.com/?q=Heartlink+Cardiac+Centre+Tolichowki+Hyderabad',
+            'contact_phone' => '+91-8988801222',
+            'contact_email' => 'heartlinkcardiaccentre@gmail.com',
+            'contact_address' => '8-1-523/262, Tolichowki Road, Sabza Colony, Brindavan Colony, Toli Chowki, Hyderabad, Telangana 500008, India',
+        ])->save();
+
+        // 3. Block Types Lookup
+        $blockId = fn (string $name): int => BlockType::where('block_name', $name)->firstOrFail()->id;
+
+        // 4. DB-Driven Collections (Each Collection row is a reusable CMS item)
+        $serviceIds = [];
+        foreach ($data['services'] as $i => $svc) {
+            $col = Collection::updateOrCreate(
+                ['name' => 'Service: ' . $svc['title']],
+                [
+                    'block_type_id' => $blockId('services'),
+                    'title' => ['en' => $svc['title']],
+                    'description' => ['en' => $svc['excerpt']],
+                    'button_text' => ['en' => 'View More'],
+                    'url' => ['en' => '/' . $svc['slug']],
+                    'icon' => 'ri-heart-pulse-line',
+                    'order' => $i + 1,
+                    'is_active' => true,
+                ]
+            );
+            $serviceIds[] = $col->id;
+        }
+
+        $doctorIds = [];
+        foreach ([
+            [
+                'Dr. Shabbir Ali Shaik',
+                'Non-interventional & Interventional Cardiologist',
+                'MD, DM (NIMS), FNB – Interventional Cardiology, FESC, FSCAI, EAPCI Certified. Over 10 years of clinical excellence in complex coronary interventions, primary angioplasty, IVUS/OCT, and pacemaker implantation.',
+                'ri-stethoscope-line',
+            ],
+            [
+                'Dr. Ateeq Ur Rehman',
+                'Consultant Interventional Cardiologist',
+                'MBBS, DNB (General Medicine), DrNB (Cardiology). Specializes in acute coronary care, diagnostic angiography, hypertension and lipid management, and minimally invasive cardiac interventions.',
+                'ri-user-heart-line',
+            ],
+        ] as $i => [$name, $role, $bio, $icon]) {
+            $col = Collection::updateOrCreate(
+                ['name' => 'Doctor: ' . $name],
+                [
+                    'block_type_id' => $blockId('card.icon'),
+                    'title' => ['en' => $name],
+                    'message' => ['en' => $role],
+                    'description' => ['en' => $bio],
+                    'button_text' => ['en' => 'View Doctors'],
+                    'url' => ['en' => '/doctors'],
+                    'icon' => $icon,
+                    'order' => $i + 1,
+                    'is_active' => true,
+                ]
+            );
+            $doctorIds[] = $col->id;
+        }
+
+        $statIds = [];
+        foreach ([
+            ['10+', 'Years of Experience', 'ri-award-line'],
+            ['6K+', 'Happy & Healthy Clients', 'ri-user-smile-line'],
+            ['10+', 'Services Provided', 'ri-heart-pulse-line'],
+            ['99%', 'Satisfaction Rate', 'ri-shield-check-line'],
+        ] as $i => [$val, $label, $icon]) {
+            $col = Collection::updateOrCreate(
+                ['name' => 'Stat: ' . $label],
+                [
+                    'block_type_id' => $blockId('card.stats'),
+                    'title' => ['en' => $label],
+                    'numeric_data' => $val,
+                    'description' => ['en' => $label],
+                    'icon' => $icon,
+                    'order' => $i + 1,
+                    'is_active' => true,
+                ]
+            );
+            $statIds[] = $col->id;
+        }
+
+        $reviewIds = [];
+        foreach ([
+            ['Mohammed Imran', '★★★★★ Google Review', 'Dr. Shabbir Ali Shaik explained every step of my father\'s angiogram clearly and handled the procedure with great care. Very clean clinic and supportive staff in Tolichowki.'],
+            ['Ayesha Fatima', '★★★★★ Google Review', 'Excellent cardiac consultation and timely ECG/Echo diagnostics. Dr. Ateeq Ur Rehman patiently listened to all our concerns and guided us with the right treatment plan.'],
+            ['Srinivas Rao', '★★★★★ Google Review', 'One of the best heart care centres in Hyderabad. Minimal waiting time, transparent advice, and genuine follow-up care after my pacemaker checkup.'],
+            ['Syed Kareemullah', '★★★★★ Google Review', 'We visited for chest discomfort and hypertension management. The doctors are very knowledgeable and reassuring. Highly recommended for heart patients.'],
+            ['Neha Sharma', '★★★★★ Google Review', 'Professional staff, modern cardiac equipment, and clear guidance on lifestyle and medication. Truly a trustworthy cardiac centre.'],
+        ] as $i => [$author, $badge, $text]) {
+            $col = Collection::updateOrCreate(
+                ['name' => 'Review: ' . $author],
+                [
+                    'block_type_id' => $blockId('card.testimonial'),
+                    'title' => ['en' => $author],
+                    'message' => ['en' => $badge],
+                    'description' => ['en' => $text],
+                    'order' => $i + 1,
+                    'is_active' => true,
+                ]
+            );
+            $reviewIds[] = $col->id;
+        }
+
+        // 5. Dynamic Form Definition (Contact Inquiry)
+        $contactForm = FormDefinition::updateOrCreate(
+            ['slug' => 'contact-inquiry'],
+            [
+                'name' => 'Send a Message',
+                'is_active' => true,
+                'captcha' => false,
+                'notification_method' => 'database',
+                'fields' => [
+                    ['name' => 'name', 'label' => 'Full Name', 'type' => 'text', 'required' => true, 'max_length' => 150],
+                    ['name' => 'email', 'label' => 'Email Address', 'type' => 'email', 'required' => true],
+                    ['name' => 'phone', 'label' => 'Phone Number', 'type' => 'text', 'required' => false],
+                    ['name' => 'subject', 'label' => 'Subject', 'type' => 'text', 'required' => false],
+                    ['name' => 'message', 'label' => 'Message', 'type' => 'textarea', 'required' => true, 'max_length' => 4000],
+                ],
+                'success_message' => 'Thank you for reaching out! Our cardiac care team will contact you shortly.',
+            ]
+        );
+
+        // 6. Pages & DB Sections (Using Insure360 CMS Sections + Blocks)
+        $createPage = function (string $slug, string $title, bool $isFront, array $sections, string $metaDesc) {
+            $page = Page::updateOrCreate(
+                ['slug' => $slug],
+                [
+                    'title' => ['en' => $title],
+                    'status' => 'published',
+                    'is_front_page' => $isFront,
+                    'has_comments' => false,
+                ]
+            );
+            $page->sections()->delete();
+            foreach ($sections as $order => $sec) {
+                $page->sections()->create([
+                    'title' => ['en' => $sec['title']],
+                    'message' => ['en' => $sec['subtitle'] ?? ''],
+                    'is_active' => true,
+                    'order' => $order + 1,
+                    'background_type' => 'none',
+                    'combination_type' => '1by1',
+                    'blocks' => [$sec['block']],
+                ]);
+            }
+            $page->seoMeta()->updateOrCreate([], [
+                'title' => ['en' => $title . ' | Heartlink Cardiac Centre'],
+                'description' => ['en' => $metaDesc],
+                'indexable' => true,
+            ]);
+        };
+
+        $createPage('home', 'Home', true, [
+            [
+                'title' => 'Expert Cardiac Care You Can Trust',
+                'subtitle' => 'Comprehensive interventional and non-interventional cardiology in Toli Chowki, Hyderabad.',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('hero'),
+                    'data_source' => 'manual',
+                    'items_per_row' => 1,
+                    'items' => [[
+                        'title' => 'Expert Cardiac Care You Can Trust',
+                        'description' => 'Comprehensive interventional and non-interventional cardiology in Toli Chowki, Hyderabad. Personalized, evidence-based heart care for every patient.',
+                        'button_text' => 'Book An Appointment',
+                        'button_url' => 'tel:+918988801222',
+                    ]],
+                ],
+            ],
+            [
+                'title' => 'Advanced Cardiology Treatments',
+                'subtitle' => 'Specialized interventional and diagnostic heart care.',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('services'),
+                    'data_source' => 'collection',
+                    'collection_ids' => array_slice($serviceIds, 0, 3),
+                    'items_per_row' => 3,
+                ],
+            ],
+            [
+                'title' => 'Meet Our Cardiac Specialists',
+                'subtitle' => 'Trusted cardiology expertise combining precision with compassionate care.',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('card.icon'),
+                    'data_source' => 'collection',
+                    'collection_ids' => $doctorIds,
+                    'items_per_row' => 2,
+                ],
+            ],
+            [
+                'title' => 'Trusted Cardiology Expertise',
+                'subtitle' => 'Proven outcomes in Hyderabad.',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('card.stats'),
+                    'data_source' => 'collection',
+                    'collection_ids' => $statIds,
+                    'items_per_row' => 4,
+                ],
+            ],
+            [
+                'title' => 'Google Patient Reviews',
+                'subtitle' => '4.9 ★ Rated by 128+ Patients on Google',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('card.testimonial'),
+                    'data_source' => 'collection',
+                    'collection_ids' => array_slice($reviewIds, 0, 3),
+                    'items_per_row' => 3,
+                ],
+            ],
+            [
+                'title' => 'Book Your Consultation',
+                'subtitle' => 'Reach out to Heartlink Cardiac Centre in Toli Chowki, Hyderabad.',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('form'),
+                    'data_source' => 'manual',
+                    'form_id' => $contactForm->id,
+                    'items_per_row' => 1,
+                    'items' => [],
+                ],
+            ],
+        ], 'Heartlink Cardiac Centre in Toli Chowki, Hyderabad offers advanced interventional cardiology, angioplasty, pacemaker implantation, and preventive heart care.');
+
+        $createPage('about-us', 'About Us', false, [
+            [
+                'title' => 'Advanced Cardiology Care at Heartlink Cardiac Centre in Hyderabad',
+                'subtitle' => 'Compassionate, evidence-based heart care.',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('rich-text'),
+                    'data_source' => 'manual',
+                    'items_per_row' => 1,
+                    'items' => [['description' => '<p>At Heartlink Cardiac Centre, we combine clinical excellence, modern interventional technology, and compassionate patient care to safeguard your heart health. Located in Toli Chowki, Hyderabad, our centre provides comprehensive diagnostics, emergency cardiac interventions, and long-term preventive cardiology.</p><h3>Our Vision</h3><p>To be a trusted cardiac care center delivering advanced, compassionate cardiology services that improve heart health and enhance quality of life.</p><h3>Our Mission</h3><p>To provide accurate diagnosis, advanced cardiac treatments, and personalized care while promoting preventive cardiology and long-term heart wellness.</p>']],
+                ],
+            ],
+            [
+                'title' => 'Clinic Statistics',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('card.stats'),
+                    'data_source' => 'collection',
+                    'collection_ids' => $statIds,
+                    'items_per_row' => 4,
+                ],
+            ],
+        ], 'Learn about Heartlink Cardiac Centre, our vision, mission, and experienced interventional cardiologists in Hyderabad.');
+
+        $createPage('services', 'Services', false, [
+            [
+                'title' => 'Advanced Cardiology Treatments',
+                'subtitle' => 'Comprehensive interventional and non-interventional procedures.',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('services'),
+                    'data_source' => 'collection',
+                    'collection_ids' => array_slice($serviceIds, 0, 3),
+                    'items_per_row' => 3,
+                ],
+            ],
+        ], 'Explore advanced cardiology treatments including Pacemaker & ICD Implantation, Primary Angioplasty, IVUS/OCT, Complex Coronary Interventions, and EVAR.');
+
+        $createPage('doctors', 'Doctors', false, [
+            [
+                'title' => 'Meet Our Cardiac Specialists',
+                'subtitle' => 'Experienced interventional and clinical cardiologists in Hyderabad.',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('card.icon'),
+                    'data_source' => 'collection',
+                    'collection_ids' => $doctorIds,
+                    'items_per_row' => 2,
+                ],
+            ],
+        ], 'Meet Dr. Shabbir Ali Shaik and Dr. Ateeq Ur Rehman at Heartlink Cardiac Centre, Hyderabad.');
+
+        $createPage('gallery', 'Gallery', false, [
+            [
+                'title' => 'Clinic & Diagnostic Facilities',
+                'subtitle' => 'A glimpse into our cardiac care clinic in Toli Chowki, Hyderabad.',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('card.icon'),
+                    'data_source' => 'manual',
+                    'items_per_row' => 3,
+                    'items' => [
+                        ['title' => 'Cardiac Consultation Suite', 'description' => 'Toli Chowki Clinic', 'icon' => 'ri-hospital-line'],
+                        ['title' => 'ECG & Echocardiography Lab', 'description' => 'Non-Invasive Diagnostics', 'icon' => 'ri-heart-pulse-line'],
+                        ['title' => 'Interventional Cardiology Unit', 'description' => 'Advanced Heart Care', 'icon' => 'ri-pulse-line'],
+                    ],
+                ],
+            ],
+        ], 'View photos and facilities at Heartlink Cardiac Centre in Toli Chowki, Hyderabad.');
+
+        $createPage('contact-us', 'Contact Us', false, [
+            [
+                'title' => 'Send a Message',
+                'subtitle' => 'Get in touch with our cardiac care team.',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('form'),
+                    'data_source' => 'manual',
+                    'form_id' => $contactForm->id,
+                    'items_per_row' => 1,
+                    'items' => [],
+                ],
+            ],
+            [
+                'title' => 'Get In Touch With Us',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('custom.contact-card'),
+                    'data_source' => 'manual',
+                    'items_per_row' => 3,
+                    'items' => [
+                        ['title' => 'Phone', 'description' => '+91-8988801222', 'icon' => 'ri-phone-line'],
+                        ['title' => 'Email', 'description' => 'heartlinkcardiaccentre@gmail.com', 'icon' => 'ri-mail-line'],
+                        ['title' => 'Address', 'description' => '8-1-523/262, Tolichowki Road, Toli Chowki, Hyderabad, Telangana 500008', 'icon' => 'ri-map-pin-line'],
+                    ],
+                ],
+            ],
+        ], 'Contact Heartlink Cardiac Centre at Toli Chowki, Hyderabad or call +91-8988801222.');
+
+        // Service Detail Pages
+        foreach ($data['services'] as $svc) {
+            $createPage($svc['slug'], $svc['title'], false, [
+                [
+                    'title' => $svc['title'],
+                    'block' => [
+                        'schema_version' => 1,
+                        'block_type_id' => $blockId('rich-text'),
+                        'data_source' => 'manual',
+                        'items_per_row' => 1,
+                        'items' => [['description' => $svc['content']]],
+                    ],
+                ],
+            ], $svc['excerpt'] ?: $svc['title']);
+        }
+
+        // 7. Categories & Blog Posts
+        $defaultCategory = Category::updateOrCreate(
+            ['slug' => 'cardiology'],
+            ['title' => ['en' => 'Cardiology'], 'status' => 'published']
+        );
+
+        foreach ($data['posts'] as $p) {
+            $catName = $p['categories'][0] ?? 'Cardiology';
+            $cat = Category::updateOrCreate(
+                ['slug' => Str::slug($catName)],
+                ['title' => ['en' => $catName], 'status' => 'published']
+            );
+            $post = Post::updateOrCreate(
+                ['slug' => $p['slug']],
+                [
+                    'category_id' => $cat->id ?? $defaultCategory->id,
+                    'title' => ['en' => $p['title']],
+                    'message' => ['en' => $p['excerpt']],
+                    'description' => ['en' => $p['content']],
+                    'status' => 'published',
+                    'has_comments' => false,
+                ]
+            );
+            $post->seoMeta()->updateOrCreate([], [
+                'title' => ['en' => $p['title'] . ' | Heartlink Cardiac Centre'],
+                'description' => ['en' => Str::limit(strip_tags($p['excerpt']), 155)],
+                'indexable' => true,
+            ]);
+        }
+
+        // 8. Menus (Header & Footer)
+        Menu::query()->delete();
+        foreach ([
+            ['/', 'Home', 'ri-home-4-line'],
+            ['/about-us', 'About Us', 'ri-information-line'],
+            ['/services', 'Services', 'ri-heart-pulse-line'],
+            ['/doctors', 'Doctors', 'ri-stethoscope-line'],
+            ['/gallery', 'Gallery', 'ri-image-line'],
+            ['/category/cardiology', 'Blogs', 'ri-article-line'],
+            ['/contact-us', 'Contact Us', 'ri-mail-line'],
+        ] as $i => [$url, $label, $icon]) {
+            Menu::create([
+                'type' => 'header',
+                'order' => $i + 1,
+                'parent_id' => null,
+                'url' => ['en' => $url],
+                'name' => ['en' => $label],
+                'icon' => $icon,
+                'is_active' => true,
+                'is_external' => false,
+            ]);
+        }
+
+        foreach (array_slice($data['services'], 0, 5) as $i => $svc) {
+            Menu::create([
+                'type' => 'footer_primary',
+                'order' => $i + 1,
+                'parent_id' => null,
+                'url' => ['en' => '/' . $svc['slug']],
+                'name' => ['en' => $svc['title']],
+                'is_active' => true,
+                'is_external' => false,
+            ]);
+        }
+    }
+}

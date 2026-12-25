@@ -83,7 +83,12 @@ class PublicWebsitePayload
             'background_styles' => BackgroundPresets::style($settings->background_preset),
             'fonts_url' => $this->fontsUrl($settings),
             'preview' => $preview,
-            'translations' => array_replace(trans('cms::labels.website'), trans('cms::actions.website'), trans('cms::messages.website'), trans('cms::navigations.website')),
+            'translations' => array_replace(
+                is_array($t1 = trans('cms::labels.website')) ? $t1 : [],
+                is_array($t2 = trans('cms::actions.website')) ? $t2 : [],
+                is_array($t3 = trans('cms::messages.website')) ? $t3 : [],
+                is_array($t4 = trans('cms::navigations.website')) ? $t4 : [],
+            ),
             'heading_font' => $this->fontFamily($settings->heading_font),
             'contact' => [
                 'email' => $settings->contact_email,
