@@ -57,7 +57,14 @@ class PanelMedia
         }
 
         try {
-            return Storage::disk($media->disk ?? config('filesystems.default'))->exists($media->getPathRelativeToRoot()) ? $media->getFullUrl() : null;
+            $disk = $media->disk ?? config('filesystems.default');
+            if (! Storage::disk($disk)->exists($media->getPathRelativeToRoot())) {
+                return null;
+            }
+
+            return $disk === 'local'
+                ? $media->getTemporaryUrl(now()->addHours(2))
+                : $media->getFullUrl();
         } catch (Throwable) {
             return null;
         }
