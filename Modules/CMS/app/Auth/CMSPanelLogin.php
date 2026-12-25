@@ -11,6 +11,8 @@ class CMSPanelLogin extends Login
 {
     public function getHeading(): string|Htmlable
     {
-        return __('labels.login.cms');
+        return __('cms::labels.login.cms') !== 'cms::labels.login.cms'
+            ? __('cms::labels.login.cms')
+            : 'Sign in';
     }
 }
