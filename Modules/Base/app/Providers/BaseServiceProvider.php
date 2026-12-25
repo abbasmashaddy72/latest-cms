@@ -18,6 +18,7 @@ use Modules\Base\Contracts\CurrencyContext;
 use Modules\Base\Contracts\DiagnosticRecorder;
 use Modules\Base\Contracts\DiagnosticSink;
 use Modules\Base\Contracts\ExternalSessionAccess;
+use Modules\Base\Contracts\FeatureAccess;
 use Modules\Base\Contracts\ModuleAccess;
 use Modules\Base\Contracts\TenantIdentifier;
 use Modules\Base\Database\ModulePostgresConnection;
@@ -44,6 +45,7 @@ use Modules\Base\Support\DefaultCurrencyContext;
 use Modules\Base\Support\DenyActorAuthorizer;
 use Modules\Base\Support\DenyExternalSessionAccess;
 use Modules\Base\Support\NullTenantIdentifier;
+use Modules\Base\Support\AllowEnabledFeatureAccess;
 use Modules\Base\Support\EnabledModulesAccess;
 use Spatie\Activitylog\Commands\CleanActivitylogCommand;
 
@@ -67,6 +69,7 @@ class BaseServiceProvider extends ModuleServiceProvider
         $this->mergeConfigFrom(module_path('Base', 'config/config.php'), 'base');
 
         foreach ([
+            FeatureAccess::class => AllowEnabledFeatureAccess::class,
             ModuleAccess::class => EnabledModulesAccess::class,
             ActorAuthorizer::class => DenyActorAuthorizer::class,
             ExternalSessionAccess::class => DenyExternalSessionAccess::class,
