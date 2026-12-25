@@ -101,7 +101,15 @@ class BlockSchema
                     'url' => 2048,
                     'button_text' => 150,
                 ] as $field => $max) {
-                    foreach ((array) ($item[$field] ?? []) as $value) {
+                    $raw = $item[$field] ?? [];
+                    $values = is_array($raw) && (($raw['type'] ?? null) === 'doc')
+                        ? [json_encode($raw, JSON_THROW_ON_ERROR)]
+                        : (array) $raw;
+
+                    foreach ($values as $value) {
+                        if (is_array($value) && (($value['type'] ?? null) === 'doc')) {
+                            $value = json_encode($value, JSON_THROW_ON_ERROR);
+                        }
                         validator(['value' => $value], ['value' => 'nullable|string|max:' . $max])->validate();
                     }
                 }
