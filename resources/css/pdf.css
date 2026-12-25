@@ -1,0 +1,7 @@
+@import 'tailwindcss' source(none);
+
+/* PDF-specific Blade templates (not browser themes). */
+@source '../../Modules/Base/resources/views/components/pdf';
+@source '../../Modules/InCore/resources/views/pdf';
+@source '../../Modules/CRM/resources/views/pdf';
+@source '../../Modules/HRM/resources/views/pdf';
