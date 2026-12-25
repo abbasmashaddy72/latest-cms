@@ -403,7 +403,7 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'schema_version' => 1,
                     'block_type_id' => $blockId('services'),
                     'data_source' => 'collection',
-                    'collection_ids' => array_slice($serviceIds, 0, 3),
+                    'collection_ids' => $serviceIds,
                     'items_per_row' => 3,
                 ],
             ],

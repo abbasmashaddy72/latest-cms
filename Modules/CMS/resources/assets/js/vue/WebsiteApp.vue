@@ -276,7 +276,7 @@ function guardPreview(event) {
                 :has-site-background="settings.background_type !== 'none'" />
             <div
                 v-else-if="!page.is_home"
-                class="site-container py-16 md:py-24">
+                class="site-container pt-10 pb-4 md:pt-12 md:pb-6">
                 <p class="mb-4 text-xs font-bold tracking-[0.2em] text-[var(--brand-ink)] uppercase">
                     {{ site.title }}
                 </p>
