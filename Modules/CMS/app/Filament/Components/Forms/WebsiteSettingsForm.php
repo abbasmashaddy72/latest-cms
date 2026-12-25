@@ -266,7 +266,7 @@ class WebsiteSettingsForm
                 'contact_email' => TextInput::make($key)
                     ->email()
                     ->maxLength(254),
-                'enabled', 'indexable', 'show_plans', 'show_header', 'show_footer', 'mobile_navigation', 'mobile_labels', 'sticky_header' => Toggle::make($key),
+                'enabled', 'indexable', 'show_plans', 'show_header', 'show_footer', 'mobile_navigation', 'mobile_labels', 'sticky_header', 'enhanced_glass', 'high_contrast_text' => Toggle::make($key),
                 default => TextInput::make($key)->maxLength(2048),
             };
             $fields[] = $field->label(__('cms::labels.website.' . $key))->live(debounce: 500);
