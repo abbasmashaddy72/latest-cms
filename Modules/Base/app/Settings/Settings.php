@@ -113,6 +113,14 @@ abstract class Settings
                 continue;
             }
             $type = static::typeFor($key, $definition);
+            if ($value === null && ! $property->getType()?->allowsNull()) {
+                $value = match ($type) {
+                    'string' => '',
+                    'array' => [],
+                    'boolean' => false,
+                    default => $value,
+                };
+            }
             $this->{$key} = $this->codec->decode($this->codec->encode($value, $type), $type, static::propertyClass($key));
         }
 
