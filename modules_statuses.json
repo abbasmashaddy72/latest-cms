@@ -1,6 +1,8 @@
 {
     "Base": true,
     "CMS": true,
+    "Developer": true,
     "Filament": true,
-    "IAM": true
+    "IAM": true,
+    "Security": true
 }

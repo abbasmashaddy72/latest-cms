@@ -1,0 +1,9 @@
+# {{name}}
+
+This generated module starts disabled. Its provider loads only owned configuration, routes, migrations, views, translations and the read-only {{key}}:status command after the complete module graph passes.
+
+REPLACE_ME: Describe the implemented purpose, owner, capabilities, data scope, backend permissions and dependencies before claiming module completeness. The documentation validator deliberately rejects this marker.
+
+Run composer dump-autoload --no-scripts, php artisan foundation:check, and vendor/bin/phpunit Modules/{{name}}/tests. Add business actions through the owner's typed application services. Keep UI adapters thin, use shared Shield prefixes and enforce policy/scope plus module availability at backend entry points.
+
+Canonical documentation lives under [docs/overview.md](docs/overview.md); flow, developer KT, configuration, permissions, widgets, operations and testing pages are source files. Complete them before publishing documentation. Add no domain tables or generated empty business features merely to fill directories.

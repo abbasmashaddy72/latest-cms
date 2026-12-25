@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+use Modules\Base\Database\ModuleTable;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create(ModuleTable::name('whitelisted_ips', 'security'), function (Blueprint $table): void {
+            ModuleTable::comment($table, 'security');
+            $table->bigIncrements('id');
+            $table->string('ip_address', 255);
+            $table->string('reason', 255)->nullable();
+            $table->unique(['ip_address'], 'whitelisted_ips_ip_address_unique');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists(ModuleTable::name('whitelisted_ips', 'security'));
+    }
+};

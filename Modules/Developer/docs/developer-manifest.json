@@ -1,0 +1,71 @@
+{
+    "schema_version": 1,
+    "pages": [
+        {
+            "key": "developer-overview",
+            "source": "Modules/Developer/docs/overview.md",
+            "title": "Developer overview",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "developer-flows",
+            "source": "Modules/Developer/docs/flows.md",
+            "title": "Developer flows",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "developer-developer-kt",
+            "source": "resources/docs/kt/modules/developer/developer-kt.md",
+            "title": "Developer developer kt",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "developer-configuration",
+            "source": "resources/docs/kt/modules/developer/configuration.md",
+            "title": "Developer configuration",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "developer-permissions",
+            "source": "Modules/Developer/docs/permissions.md",
+            "title": "Developer permissions",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "developer-widgets",
+            "source": "Modules/Developer/docs/widgets.md",
+            "title": "Developer widgets",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "developer-operations",
+            "source": "Modules/Developer/docs/operations.md",
+            "title": "Developer operations",
+            "audience": "operations",
+            "permission": "view_documentation_operations"
+        },
+        {
+            "key": "developer-testing",
+            "source": "resources/docs/kt/modules/developer/testing.md",
+            "title": "Developer testing",
+            "audience": "internal",
+            "permission": "view_documentation"
+        },
+        {
+            "key": "developer-source-reference",
+            "source": "resources/docs/kt/modules/developer/source-reference.md",
+            "title": "Developer — source reference"
+        },
+        {
+            "key": "developer-commands",
+            "source": "resources/docs/kt/modules/developer/commands.md",
+            "title": "Developer — commands"
+        }
+    ]
+}

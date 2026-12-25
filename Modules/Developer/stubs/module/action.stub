@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\{{name}}\Actions;
+
+// Supply the owner's typed input/output contract and transactional behavior.
+// The neutral generator keeps this file as a stub; it does not invent domain features.
+abstract class OwnedAction
+{
+    abstract public function execute(object $input): object;
+}

@@ -1,0 +1,7 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'view_{{key}}' => ['label' => 'View {{name}}', 'contexts' => ['central', 'tenant']],
+];

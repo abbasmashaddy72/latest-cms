@@ -1,0 +1,20 @@
+{
+    "name": "insure360/developer",
+    "description": "Developer diagnostics, maintenance, scheduling, and tooling",
+    "type": "library",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Developer\\": "app/",
+            "Modules\\Developer\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Developer\\Tests\\": "tests/"
+        }
+    }
+}

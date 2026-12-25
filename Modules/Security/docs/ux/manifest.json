@@ -1,0 +1,134 @@
+{
+    "schema_version": 1,
+    "topics": [
+        {
+            "id": "blocked-addresses",
+            "class": "Modules\\Security\\Filament\\Central\\Resources\\BlacklistedIpResource",
+            "panels": ["central"],
+            "md": "blocked-addresses.md",
+            "title": "Blacklisted IP addresses",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": [
+                    "Modules/Security/app/Filament/Central/Resources/BlacklistedIpResource.php",
+                    "Modules/Security/app/Http/Middleware/RequestFirewall.php"
+                ]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_central::blacklisted::ip"]
+            }
+        },
+        {
+            "id": "allowed-addresses",
+            "class": "Modules\\Security\\Filament\\Central\\Resources\\WhitelistedIpResource",
+            "panels": ["central"],
+            "md": "allowed-addresses.md",
+            "title": "Whitelisted IP addresses",
+            "operations": {
+                "list": "listing",
+                "create": "creating",
+                "edit": "editing"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": [
+                    "Modules/Security/app/Filament/Central/Resources/WhitelistedIpResource.php",
+                    "Modules/Security/app/Http/Middleware/RequestFirewall.php"
+                ]
+            },
+            "images": [],
+            "operation_permissions": {
+                "edit": ["update_central::whitelisted::ip"]
+            }
+        },
+        {
+            "id": "security-retention",
+            "class": "Modules\\Security\\Filament\\Central\\Pages\\SecurityOperations",
+            "panels": ["central"],
+            "md": "security-retention.md",
+            "title": "Security retention",
+            "operations": {
+                "overview": "overview",
+                "prune": "review-and-prune"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": [
+                    "Modules/Security/app/Filament/Central/Pages/SecurityOperations.php",
+                    "Modules/Security/app/Services/SecurityRetention.php"
+                ]
+            },
+            "images": []
+        },
+        {
+            "id": "security-trends",
+            "class": "Modules\\Security\\Filament\\Widgets\\SecurityTrends",
+            "panels": ["central", "insure360"],
+            "md": "security-trends.md",
+            "title": "Security trends",
+            "operations": {
+                "use": "using-this-information"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "source reviewed; not rendered in the audited account/page contexts",
+                "sources": ["Modules/Security/app/Filament/Widgets/SecurityTrends.php"]
+            },
+            "images": []
+        },
+        {
+            "id": "critical-incidents",
+            "class": "Modules\\Security\\Filament\\Widgets\\CriticalIncidents",
+            "panels": ["central", "insure360"],
+            "md": "critical-incidents.md",
+            "title": "Critical security incidents",
+            "operations": {
+                "use": "using-this-information"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "source reviewed; not rendered in the audited account/page contexts",
+                "sources": [
+                    "Modules/Security/app/Filament/Widgets/CriticalIncidents.php",
+                    "Modules/Security/app/Filament/Widgets/SecurityTrends.php"
+                ]
+            },
+            "images": []
+        },
+        {
+            "id": "impersonation-activity",
+            "class": "Modules\\Security\\Filament\\Widgets\\ImpersonationActivity",
+            "panels": ["central", "insure360"],
+            "md": "impersonation-activity.md",
+            "title": "Impersonation activity",
+            "operations": {
+                "use": "using-this-information"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "source reviewed; not rendered in the audited account/page contexts",
+                "sources": [
+                    "Modules/Security/app/Filament/Widgets/ImpersonationActivity.php",
+                    "Modules/Security/app/Filament/Widgets/SecurityTrends.php"
+                ]
+            },
+            "images": []
+        }
+    ],
+    "images": []
+}

@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\{{name}}\Console;
+
+use Illuminate\Console\Command;
+use Modules\Base\Modules\ModuleRegistry;
+
+final class ModuleStatus extends Command
+{
+    protected $signature = '{{key}}:status';
+
+    protected $description = 'Report registered module infrastructure metadata';
+
+    public function handle(ModuleRegistry $registry): int
+    {
+        $definition = $registry->get('{{key}}');
+        $this->line($definition->key . ' ' . $definition->version);
+
+        return self::SUCCESS;
+    }
+}

@@ -1,0 +1,209 @@
+{
+    "schema_version": 1,
+    "topics": [
+        {
+            "id": "architecture-review",
+            "class": "Modules\\Developer\\Filament\\Central\\Pages\\ArchitectureCompliance",
+            "panels": ["central"],
+            "md": "architecture-review.md",
+            "title": "Architecture review",
+            "operations": {
+                "requesting-a-scan": "requesting-a-scan",
+                "retention": "retention"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": ["Modules/Developer/app/Filament/Central/Pages/ArchitectureCompliance.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "requesting-a-scan": ["manage_architecture_findings"],
+                "retention": ["manage_developer_retention"]
+            }
+        },
+        {
+            "id": "compliance-findings",
+            "class": "Modules\\Developer\\Filament\\Central\\Pages\\ComplianceFindings",
+            "panels": ["central"],
+            "md": "compliance-findings.md",
+            "title": "Compliance findings",
+            "operations": {
+                "updating-a-finding": "updating-a-finding"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": ["Modules/Developer/app/Filament/Central/Pages/ComplianceFindings.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "updating-a-finding": ["manage_architecture_findings"]
+            }
+        },
+        {
+            "id": "module-inspector",
+            "class": "Modules\\Developer\\Filament\\Central\\Pages\\ModuleInspector",
+            "panels": ["central"],
+            "md": "module-inspector.md",
+            "title": "Module inventory",
+            "operations": {
+                "investigating-a-discrepancy": "investigating-a-discrepancy"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": ["Modules/Developer/app/Filament/Central/Pages/ModuleInspector.php"]
+            },
+            "images": []
+        },
+        {
+            "id": "permission-inspector",
+            "class": "Modules\\Developer\\Filament\\Central\\Pages\\PermissionInspector",
+            "panels": ["central"],
+            "md": "permission-inspector.md",
+            "title": "Authorization inspector",
+            "operations": {
+                "reviewing-access": "reviewing-access"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": ["Modules/Developer/app/Filament/Central/Pages/PermissionInspector.php"]
+            },
+            "images": []
+        },
+        {
+            "id": "queue-monitor",
+            "class": "Modules\\Developer\\Filament\\Central\\Pages\\HorizonMonitor",
+            "panels": ["central"],
+            "md": "queue-monitor.md",
+            "title": "Queue monitor",
+            "operations": {
+                "retrying-a-failed-job": "retrying-a-failed-job"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": ["Modules/Developer/app/Filament/Central/Pages/HorizonMonitor.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "retrying-a-failed-job": ["manage_horizon"]
+            }
+        },
+        {
+            "id": "performance-monitor",
+            "class": "Modules\\Developer\\Filament\\Central\\Pages\\PulseMonitor",
+            "panels": ["central"],
+            "md": "performance-monitor.md",
+            "title": "Performance monitor",
+            "operations": {
+                "refreshing-and-native-view": "refreshing-and-native-view"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": ["Modules/Developer/app/Filament/Central/Pages/PulseMonitor.php"]
+            },
+            "images": []
+        },
+        {
+            "id": "schedule-monitor",
+            "class": "Modules\\Developer\\Filament\\Central\\Pages\\ScheduleMonitor",
+            "panels": ["central"],
+            "md": "schedule-monitor.md",
+            "title": "Scheduled-work monitor",
+            "operations": {
+                "reviewing-history": "reviewing-history",
+                "finding-scheduled-work": "finding-scheduled-work",
+                "queued-maintenance": "queued-maintenance"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "Manual source review; focused native table and scheduler/handler tests",
+                "browser": "Not run for this change; no authenticated browser acceptance claimed",
+                "sources": [
+                    "Modules/Developer/app/Filament/Central/Pages/ScheduleMonitor.php",
+                    "Modules/Developer/app/Services/ScheduleCatalog.php",
+                    "Modules/Developer/app/Services/ScheduleExecutionRecorder.php",
+                    "Modules/Tenant/app/Jobs/RunScheduledMaintenance.php"
+                ]
+            },
+            "images": []
+        },
+        {
+            "id": "operational-health",
+            "class": "Modules\\Developer\\Filament\\Central\\Pages\\Operations",
+            "panels": ["central"],
+            "md": "operational-health.md",
+            "title": "Operational health",
+            "operations": {
+                "temporary-diagnostics": "temporary-diagnostics",
+                "capacity-preview": "capacity-preview",
+                "retention": "retention"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 1 passed",
+                "sources": ["Modules/Developer/app/Filament/Central/Pages/Operations.php"]
+            },
+            "images": [],
+            "operation_permissions": {
+                "temporary-diagnostics": ["manage_developer_diagnostics"],
+                "retention": ["manage_developer_retention"]
+            }
+        },
+        {
+            "id": "incident-register",
+            "class": "Modules\\Developer\\Filament\\Central\\Resources\\IssueResource",
+            "panels": ["central"],
+            "md": "incident-register.md",
+            "title": "Incident review",
+            "operations": {
+                "list": "listing",
+                "view": "viewing",
+                "review": "analysis-and-disposition"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "central: 2 passed",
+                "sources": [
+                    "Modules/Developer/app/Filament/Central/Resources/IssueResource.php",
+                    "Modules/Developer/app/Filament/Central/Resources/IssueResource/Pages/ViewIssue.php"
+                ]
+            },
+            "images": [],
+            "operation_permissions": {
+                "review": ["manage_developer_issues"],
+                "view": ["view_issue"]
+            }
+        },
+        {
+            "id": "incident-summary",
+            "class": "Modules\\Developer\\Filament\\Central\\Widgets\\EngineeringOverview",
+            "panels": ["central"],
+            "md": "incident-summary.md",
+            "title": "Incident summary",
+            "operations": {
+                "investigate": "investigating"
+            },
+            "review": {
+                "status": "approved",
+                "basis": "manual source review",
+                "browser": "source reviewed; not rendered in the audited account/page contexts",
+                "sources": ["Modules/Developer/app/Filament/Central/Widgets/EngineeringOverview.php"]
+            },
+            "images": []
+        }
+    ],
+    "images": []
+}

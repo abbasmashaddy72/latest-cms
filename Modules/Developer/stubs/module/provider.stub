@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\{{name}}\Providers;
+
+use Modules\Base\Modules\ModuleServiceProvider;
+use Modules\{{name}}\Console\ModuleStatus;
+
+final class {{name}}ServiceProvider extends ModuleServiceProvider
+{
+    protected string $moduleKey = '{{key}}';
+
+    protected function bootModule(): void
+    {
+        $this->commands([ModuleStatus::class]);
+    }
+}

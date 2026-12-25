@@ -1,0 +1,36 @@
+{
+    "name": "$STUDLY_NAME$",
+    "alias": "$LOWER_NAME$",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "$MODULE_NAMESPACE$\\$STUDLY_NAME$\\$PROVIDER_NAMESPACE$\\$STUDLY_NAME$ServiceProvider"
+    ],
+    "files": [],
+    "key": "$LOWER_NAME$",
+    "version": "1.0.0",
+    "type": "business",
+    "requires": [
+        "base"
+    ],
+    "dependencies": [],
+    "optional": [],
+    "conflicts": [],
+    "provides": [],
+    "contexts": [
+        "central",
+        "tenant"
+    ],
+    "commercial": false,
+    "aliases": [],
+    "configuration": [],
+    "migration_context": "tenant",
+    "custom_permissions": [],
+    "surfaces": {
+        "resources": [],
+        "pages": [],
+        "widgets": [],
+        "other": []
+    }
+}

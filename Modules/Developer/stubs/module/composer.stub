@@ -1,0 +1,12 @@
+{
+    "name": "insure360/{{key}}",
+    "type": "library",
+    "require": {"php": "^8.5", "laravel/framework": "^13.0"},
+    "autoload": {
+        "psr-4": {
+            "Modules\\{{name}}\\": "app/",
+            "Modules\\{{name}}\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {"psr-4": {"Modules\\{{name}}\\Tests\\": "tests/"}}
+}

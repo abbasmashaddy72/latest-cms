@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "pages": [
+        {
+            "key": "security-overview",
+            "source": "Modules/Security/docs/overview.md",
+            "title": "Security protection and audit ownership"
+        },
+        {
+            "key": "security-flows",
+            "source": "Modules/Security/docs/flows.md",
+            "title": "Security lifecycle and notification flows"
+        },
+        {
+            "key": "security-developer-kt",
+            "source": "resources/docs/kt/modules/security/developer-kt.md",
+            "title": "Security public contracts"
+        },
+        {
+            "key": "security-configuration",
+            "source": "resources/docs/kt/modules/security/configuration.md",
+            "title": "Security configuration and deployment gates"
+        },
+        {
+            "key": "security-permissions",
+            "source": "Modules/Security/docs/permissions.md",
+            "title": "Security access and mandatory audit"
+        },
+        {
+            "key": "security-widgets",
+            "source": "Modules/Security/docs/widgets.md",
+            "title": "Security widget contracts"
+        },
+        {
+            "key": "security-operations",
+            "source": "Modules/Security/docs/operations.md",
+            "title": "Security operational recovery and retention"
+        },
+        {
+            "key": "security-testing",
+            "source": "resources/docs/kt/modules/security/testing.md",
+            "title": "Security verification and blocked services"
+        },
+        {
+            "key": "security-source-reference",
+            "source": "resources/docs/kt/modules/security/source-reference.md",
+            "title": "Security — source reference"
+        },
+        {
+            "key": "security-commands",
+            "source": "resources/docs/kt/modules/security/commands.md",
+            "title": "Security — commands"
+        }
+    ]
+}

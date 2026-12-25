@@ -1,0 +1,224 @@
+{
+    "name": "Security",
+    "alias": "security",
+    "display_name": "Security",
+    "icon": "heroicon-o-lock-closed",
+    "key": "security",
+    "label": "Security",
+    "description": "Fail-closed request protection, immutable central security audit, input safety and authorized incident visibility.",
+    "version": "1.0.0",
+    "type": "infrastructure",
+    "priority": 1,
+    "providers": ["Modules\\Security\\Providers\\SecurityServiceProvider"],
+    "files": [],
+    "dependencies": [],
+    "requires": ["base", "tenant"],
+    "optional": [],
+    "conflicts": [],
+    "provides": [],
+    "contexts": ["central", "tenant"],
+    "commercial": false,
+    "aliases": [],
+    "configuration": [
+        {
+            "key": "security.enabled",
+            "category": "protection",
+            "type": "bool",
+            "default": true,
+            "scope": "runtime"
+        },
+        {
+            "key": "security.informational_delivery",
+            "category": "notifications",
+            "type": "string",
+            "default": "Off",
+            "scope": "central",
+            "rules": ["in:Off,Digest"]
+        },
+        {
+            "key": "security.operational_retention_days",
+            "category": "retention",
+            "type": "int",
+            "default": 90,
+            "scope": "central",
+            "rules": ["integer", "min:30", "max:3650"]
+        }
+    ],
+    "migration_context": "central",
+    "surfaces": {
+        "resources": [
+            {
+                "key": "security.authentication_log_resource",
+                "class": "Tapp\\FilamentAuthenticationLog\\Resources\\AuthenticationLogResource",
+                "panels": ["cms", "central", "insure360"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "authentication::log",
+                    "prefixes": ["view", "view_any"],
+                    "underscored": []
+                }
+            },
+            {
+                "key": "security.activitylog_resource",
+                "class": "Rmsramos\\Activitylog\\Resources\\Activitylog\\ActivitylogResource",
+                "panels": ["central", "insure360"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "activity",
+                    "prefixes": ["view", "view_any"],
+                    "underscored": [],
+                    "scope_identifier": false
+                }
+            },
+            {
+                "key": "security.blacklisted_ip_resource",
+                "class": "Modules\\Security\\Filament\\Central\\Resources\\BlacklistedIpResource",
+                "panels": ["central"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "central::blacklisted::ip",
+                    "prefixes": ["view", "view_any", "create", "update", "delete", "delete_any"],
+                    "underscored": []
+                }
+            },
+            {
+                "key": "security.whitelisted_ip_resource",
+                "class": "Modules\\Security\\Filament\\Central\\Resources\\WhitelistedIpResource",
+                "panels": ["central"],
+                "registry": false,
+                "permissions": {
+                    "identifier": "central::whitelisted::ip",
+                    "prefixes": ["view", "view_any", "create", "update", "delete", "delete_any"],
+                    "underscored": []
+                }
+            }
+        ],
+        "pages": [
+            {
+                "key": "security_operations",
+                "class": "Modules\\Security\\Filament\\Central\\Pages\\SecurityOperations",
+                "panels": ["central"],
+                "permissions": {
+                    "identifier": "SecurityOperations",
+                    "prefixes": ["page"],
+                    "underscored": [],
+                    "requires": ["manage_security_retention"]
+                },
+                "contexts": ["central"]
+            }
+        ],
+        "widgets": [
+            {
+                "key": "security_trends",
+                "class": "Modules\\Security\\Filament\\Widgets\\SecurityTrends",
+                "label": "Security trends",
+                "size": "medium",
+                "refreshSeconds": 60,
+                "cacheSeconds": 0,
+                "panels": ["central", "admin", "tenant", "insure360"],
+                "permissions": {
+                    "identifier": "SecurityTrends",
+                    "prefixes": ["widget"],
+                    "underscored": [],
+                    "requires": ["widget_SecurityTrends", "view_security_events"]
+                },
+                "registry": false
+            },
+            {
+                "key": "critical_incidents",
+                "class": "Modules\\Security\\Filament\\Widgets\\CriticalIncidents",
+                "label": "Critical incidents",
+                "size": "medium",
+                "refreshSeconds": 60,
+                "cacheSeconds": 0,
+                "panels": ["central", "admin", "tenant", "insure360"],
+                "permissions": {
+                    "identifier": "CriticalIncidents",
+                    "prefixes": ["widget"],
+                    "underscored": [],
+                    "requires": ["widget_CriticalIncidents", "view_security_events"]
+                },
+                "registry": false
+            },
+            {
+                "key": "impersonation_activity",
+                "class": "Modules\\Security\\Filament\\Widgets\\ImpersonationActivity",
+                "label": "Impersonation activity",
+                "size": "medium",
+                "refreshSeconds": 60,
+                "cacheSeconds": 0,
+                "panels": ["central", "admin", "tenant", "insure360"],
+                "permissions": {
+                    "identifier": "ImpersonationActivity",
+                    "prefixes": ["widget"],
+                    "underscored": [],
+                    "requires": ["widget_ImpersonationActivity", "view_security_events"]
+                },
+                "registry": false
+            }
+        ],
+        "other": [
+            {
+                "key": "security_status",
+                "class": null,
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "security_explanation",
+                "class": null,
+                "permissions": {
+                    "names": ["view_security_findings", "analyze_security_findings"],
+                    "requires": ["view_security_findings", "analyze_security_findings"]
+                },
+                "contexts": ["central", "tenant"],
+                "kind": "service"
+            },
+            {
+                "key": "security_retention",
+                "class": null,
+                "permissions": {
+                    "names": ["manage_security_retention"],
+                    "requires": ["manage_security_retention"]
+                },
+                "contexts": ["central", "tenant"],
+                "kind": "command"
+            }
+        ]
+    },
+    "custom_permissions": [
+        {
+            "name": "view_security_events",
+            "label": "View Security Events",
+            "group": "Security Events",
+            "panels": ["central", "insure360", "cms"]
+        },
+        {
+            "name": "view_all_security_events",
+            "label": "View All Security Events",
+            "group": "Security Events",
+            "panels": ["central", "insure360", "cms"]
+        },
+        {
+            "name": "manage_security_retention",
+            "label": "Manage Security Retention",
+            "group": "Retention",
+            "panels": ["central", "insure360", "cms"]
+        },
+        {
+            "name": "view_security_findings",
+            "label": "View Security Findings",
+            "group": "Security Findings",
+            "panels": ["central", "insure360", "cms"]
+        },
+        {
+            "name": "analyze_security_findings",
+            "label": "Analyze Security Findings",
+            "group": "Security Findings",
+            "panels": ["central", "insure360", "cms"]
+        }
+    ],
+    "permission_baselines": {
+        "tenant": ["view_activity", "view_any_activity", "view_any_authentication::log", "view_authentication::log"]
+    }
+}

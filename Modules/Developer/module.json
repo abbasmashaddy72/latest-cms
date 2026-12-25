@@ -1,0 +1,396 @@
+{
+    "name": "Developer",
+    "alias": "developer",
+    "display_name": "Developer Tools",
+    "icon": "heroicon-o-wrench-screwdriver",
+    "key": "developer",
+    "label": "Developer",
+    "description": "Guarded engineering incidents, diagnostics, compliance and Horizon/Pulse operations.",
+    "version": "1.0.0",
+    "type": "infrastructure",
+    "priority": 0,
+    "providers": ["Modules\\Developer\\Providers\\DeveloperServiceProvider"],
+    "files": [],
+    "dependencies": [],
+    "requires": ["base", "filament", "tenant", "iam"],
+    "optional": ["security", "ai", "comms"],
+    "conflicts": [],
+    "provides": [],
+    "contexts": ["central", "tenant"],
+    "commercial": false,
+    "aliases": [],
+    "configuration": [
+        {
+            "key": "developer.runtime_diagnostics_allowed",
+            "category": "diagnostics",
+            "type": "boolean",
+            "default": false,
+            "scope": "central",
+            "rules": ["boolean"]
+        },
+        {
+            "key": "developer.diagnostic_cache_store",
+            "category": "diagnostics",
+            "type": "string",
+            "default": "redis",
+            "scope": "central",
+            "rules": ["string"]
+        },
+        {
+            "key": "diagnostics.thresholds",
+            "category": "performance",
+            "type": "array",
+            "default": {
+                "duration_ms": 1000,
+                "queries": 100
+            },
+            "scope": "central"
+        },
+        {
+            "key": "diagnostics.retention",
+            "category": "retention",
+            "type": "array",
+            "default": {
+                "debug_days": 7,
+                "performance_days": 30,
+                "resolved_days": 90,
+                "analysis_days": 90,
+                "compliance_days": 180,
+                "occurrences_per_issue": 100
+            },
+            "scope": "central"
+        },
+        {
+            "key": "developer.alerts",
+            "category": "notifications",
+            "type": "array",
+            "default": {
+                "enabled": false,
+                "recipient_ids": [],
+                "escalation_recipient_ids": []
+            },
+            "scope": "central"
+        },
+        {
+            "key": "developer.alert_cooldown_minutes",
+            "category": "notifications",
+            "type": "integer",
+            "default": 60,
+            "scope": "central",
+            "rules": ["integer", "min:5", "max:1440"]
+        },
+        {
+            "key": "developer.compliance_evidence_max_age_hours",
+            "category": "evidence",
+            "type": "integer",
+            "default": 24,
+            "scope": "central",
+            "rules": ["integer", "min:1"]
+        },
+        {
+            "key": "developer.auto_analyze",
+            "category": "diagnostics",
+            "type": "boolean",
+            "default": false,
+            "scope": "central",
+            "rules": ["boolean"]
+        },
+        {
+            "key": "developer.issue_email",
+            "category": "notifications",
+            "type": "array",
+            "default": {
+                "enabled": false,
+                "to": null,
+                "cc": [],
+                "mailer": null
+            },
+            "scope": "central"
+        }
+    ],
+    "migration_context": "central",
+    "surfaces": {
+        "resources": [
+            {
+                "key": "developer_incidents",
+                "class": "Modules\\Developer\\Filament\\Central\\Resources\\IssueResource",
+                "panels": ["central"],
+                "contexts": ["central"],
+                "permissions": {
+                    "requires": ["view_developer"]
+                }
+            }
+        ],
+        "pages": [
+            {
+                "key": "developer_operations",
+                "class": "Modules\\Developer\\Filament\\Central\\Pages\\Operations",
+                "panels": ["central"],
+                "permissions": {
+                    "identifier": "Operations",
+                    "prefixes": ["page"],
+                    "underscored": [],
+                    "requires": ["view_developer"]
+                },
+                "contexts": ["central"]
+            },
+            {
+                "key": "developer_module_inspector",
+                "class": "Modules\\Developer\\Filament\\Central\\Pages\\ModuleInspector",
+                "panels": ["central"],
+                "permissions": {
+                    "identifier": "ModuleInspector",
+                    "prefixes": ["page"],
+                    "underscored": [],
+                    "requires": ["view_developer"]
+                },
+                "contexts": ["central"]
+            },
+            {
+                "key": "developer_permission_inspector",
+                "class": "Modules\\Developer\\Filament\\Central\\Pages\\PermissionInspector",
+                "panels": ["central"],
+                "contexts": ["central"],
+                "permissions": {
+                    "requires": ["page_AuthorizationInspector", "view_developer"]
+                }
+            },
+            {
+                "key": "developer_compliance",
+                "class": "Modules\\Developer\\Filament\\Central\\Pages\\ArchitectureCompliance",
+                "panels": ["central"],
+                "permissions": {
+                    "identifier": "ArchitectureCompliance",
+                    "prefixes": ["page"],
+                    "underscored": [],
+                    "requires": ["view_architecture_compliance"]
+                },
+                "contexts": ["central"]
+            },
+            {
+                "key": "developer_horizon_monitor_page",
+                "class": "Modules\\Developer\\Filament\\Central\\Pages\\HorizonMonitor",
+                "panels": ["central"],
+                "permissions": {
+                    "identifier": "HorizonMonitor",
+                    "prefixes": ["page"],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "developer_pulse_monitor_page",
+                "class": "Modules\\Developer\\Filament\\Central\\Pages\\PulseMonitor",
+                "panels": ["central"],
+                "permissions": {
+                    "identifier": "PulseMonitor",
+                    "prefixes": ["page"],
+                    "underscored": []
+                },
+                "registry": false
+            },
+            {
+                "key": "developer_schedule_monitor_page",
+                "class": "Modules\\Developer\\Filament\\Central\\Pages\\ScheduleMonitor",
+                "panels": ["central"],
+                "permissions": {
+                    "identifier": "ScheduleMonitor",
+                    "prefixes": ["page"],
+                    "underscored": []
+                },
+                "contexts": ["central"],
+                "registry": false
+            },
+            {
+                "key": "developer_findings",
+                "class": "Modules\\Developer\\Filament\\Central\\Pages\\ComplianceFindings",
+                "panels": ["central"],
+                "contexts": ["central"],
+                "permissions": {
+                    "requires": ["view_architecture_compliance"]
+                }
+            }
+        ],
+        "widgets": [
+            {
+                "key": "developer_engineering_widget",
+                "class": "Modules\\Developer\\Filament\\Central\\Widgets\\EngineeringOverview",
+                "label": "Engineering incident overview",
+                "filters": [],
+                "size": "large",
+                "refreshSeconds": 300,
+                "cacheSeconds": 0,
+                "version": "1.0.0",
+                "panels": ["central"],
+                "permissions": {
+                    "identifier": "EngineeringOverview",
+                    "prefixes": ["widget"],
+                    "underscored": [],
+                    "requires": ["widget_EngineeringOverview", "view_developer"]
+                },
+                "widgetKey": "developer_engineering_overview",
+                "contexts": ["central"],
+                "accessPermissions": ["view_developer", "widget_EngineeringOverview"]
+            }
+        ],
+        "other": [
+            {
+                "key": "developer_native_acceptance",
+                "class": "Modules\\Developer\\Console\\NativeAcceptance",
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "developer_status",
+                "class": "Modules\\Developer\\Console\\ModuleStatus",
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "developer_inventory",
+                "class": "Modules\\Developer\\Console\\ExportModuleInventory",
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "developer_deployment_check",
+                "class": "Modules\\Developer\\Console\\DeploymentCheck",
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "developer_release",
+                "class": "Modules\\Developer\\Console\\RecordDeployment",
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "developer_profile",
+                "class": "Modules\\Developer\\Console\\HorizonProfile",
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "developer_retention",
+                "class": "Modules\\Developer\\Console\\PruneDiagnostics",
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "developer_heartbeat",
+                "class": "Modules\\Developer\\Console\\SchedulerHeartbeat",
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "developer_architecture",
+                "class": "Modules\\Developer\\Console\\ArchitectureCheck",
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "developer_diagnostic_control",
+                "class": "Modules\\Developer\\Services\\DiagnosticConfiguration",
+                "permissions": {
+                    "names": ["manage_developer_diagnostics"],
+                    "requires": ["manage_developer_diagnostics"]
+                },
+                "contexts": ["central"],
+                "kind": "service"
+            },
+            {
+                "key": "developer_issue_actions",
+                "class": "Modules\\Developer\\Services\\IssueActions",
+                "permissions": {
+                    "names": ["manage_developer_issues"],
+                    "requires": ["manage_developer_issues"]
+                },
+                "contexts": ["central"],
+                "kind": "service"
+            },
+            {
+                "key": "developer_issue_work_recovery",
+                "class": "Modules\\Developer\\Console\\RetryIssueWork",
+                "contexts": ["central"],
+                "kind": "command"
+            },
+            {
+                "key": "developer_issue_analysis_job",
+                "class": "Modules\\Developer\\Jobs\\AnalyzeIssue",
+                "contexts": ["central"],
+                "kind": "job"
+            },
+            {
+                "key": "developer_issue_email_job",
+                "class": "Modules\\Developer\\Jobs\\SendIssueEmail",
+                "contexts": ["central"],
+                "kind": "job"
+            }
+        ]
+    },
+    "custom_permissions": [
+        {
+            "name": "view_horizon",
+            "label": "View Horizon",
+            "group": "Monitoring",
+            "panels": ["central"]
+        },
+        {
+            "name": "manage_horizon",
+            "label": "Retry Failed Horizon Jobs",
+            "group": "Monitoring",
+            "panels": ["central"]
+        },
+        {
+            "name": "view_pulse",
+            "label": "View Pulse",
+            "group": "Monitoring",
+            "panels": ["central"]
+        },
+        {
+            "name": "manage_developer_diagnostics",
+            "label": "Manage Developer Diagnostics",
+            "group": "Developer Operations",
+            "panels": ["central"]
+        },
+        {
+            "name": "view_developer",
+            "label": "View Developer",
+            "group": "Developer Operations",
+            "panels": ["central"]
+        },
+        {
+            "name": "manage_developer_issues",
+            "label": "Manage Developer Issues",
+            "group": "Issue Management",
+            "panels": ["central"]
+        },
+        {
+            "name": "analyze_developer_issue",
+            "label": "Analyze Developer Issue",
+            "group": "Issue Management",
+            "panels": ["central"]
+        },
+        {
+            "name": "view_architecture_compliance",
+            "label": "View Architecture Compliance",
+            "group": "Architecture Compliance",
+            "panels": ["central"]
+        },
+        {
+            "name": "manage_architecture_findings",
+            "label": "Manage Architecture Findings",
+            "group": "Architecture Compliance",
+            "panels": ["central"]
+        },
+        {
+            "name": "manage_developer_retention",
+            "label": "Manage Developer Retention",
+            "group": "Retention",
+            "panels": ["central"]
+        }
+    ],
+    "permission_baselines": {
+        "central": ["view_horizon", "view_pulse"]
+    }
+}

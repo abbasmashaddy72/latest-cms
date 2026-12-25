@@ -1,0 +1,5 @@
+# {{name}} — {{topic}}
+
+REPLACE_ME: Document actual implemented {{topic}} behavior, public interfaces, inputs and outcomes. Include central/tenant ownership, actor permission and availability checks, transaction/after-commit timing, failure and retry behavior, notifications, data retention and exact test commands where applicable.
+
+This is an intentionally incomplete source scaffold. The shared documentation validator rejects its marker. Generated LaRecipe pages must come from completed module Markdown; never hand-edit the generated output or expose internal sources in public assets.
