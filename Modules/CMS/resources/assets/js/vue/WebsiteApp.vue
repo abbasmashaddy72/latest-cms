@@ -233,6 +233,7 @@ function guardPreview(event) {
         :data-color-mode="dark ? 'dark' : 'light'"
         :data-enhanced-glass="(site.enhanced_glass ?? settings.enhanced_glass) !== false ? '1' : '0'"
         :data-high-contrast-text="(site.high_contrast_text ?? settings.high_contrast_text) !== false ? '1' : '0'"
+        :data-animation="settings.animation_style || 'fade_up'"
         class="website min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100"
         :class="settings.mobile_navigation ? 'pb-20 lg:pb-0' : ''"
         @click.capture="guardPreview"

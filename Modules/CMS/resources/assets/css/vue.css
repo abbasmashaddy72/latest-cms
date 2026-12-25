@@ -105,18 +105,24 @@
     .website[data-surface='glass'] .surface {
         background: linear-gradient(
             145deg,
-            rgb(255 255 255 / var(--glass-alpha, 0.68)),
-            color-mix(in srgb, rgb(248 250 252 / calc(var(--glass-alpha, 0.68) * 0.88)), var(--brand) 5%)
+            rgb(255 255 255 / var(--glass-alpha, 0.72)),
+            color-mix(in srgb, rgb(248 250 252 / calc(var(--glass-alpha, 0.72) * 0.9)), var(--brand) 6%)
         );
-        border-color: color-mix(in srgb, white 76%, var(--brand) 24%);
-        color: #172334;
-        -webkit-backdrop-filter: blur(var(--blur)) saturate(170%);
-        backdrop-filter: blur(var(--blur)) saturate(170%);
+        border-color: color-mix(in srgb, rgb(255 255 255 / 0.72) 78%, var(--brand) 22%);
+        color: #0f172a;
+        -webkit-backdrop-filter: blur(var(--blur)) saturate(185%);
+        backdrop-filter: blur(var(--blur)) saturate(185%);
         box-shadow:
-            0 18px calc(18px + var(--surface-elevation)) rgb(28 38 66 / 0.12),
-            0 4px 14px color-mix(in srgb, var(--brand) 9%, transparent),
+            0 18px calc(18px + var(--surface-elevation)) rgb(28 38 66 / 0.1),
+            0 4px 14px color-mix(in srgb, var(--brand) 8%, transparent),
             inset 0 1px 0 rgb(255 255 255 / 0.92),
             inset 0 -1px 0 rgb(255 255 255 / 0.34);
+    }
+    .website .hero-fallback-card.surface,
+    .dark .website .hero-fallback-card.surface {
+        background: linear-gradient(135deg, var(--brand), #020617);
+        border-color: rgb(255 255 255 / 0.18);
+        color: #ffffff;
     }
     .dark .website[data-surface='glass'] .surface {
         background: linear-gradient(
@@ -479,10 +485,42 @@
     .accordion-toggle {
         min-height: 2.6rem;
     }
+    .website[data-animation='fade'] .section-reveal,
+    .website[data-animation='fade_up'] .section-reveal,
+    .website[data-animation='zoom'] .section-reveal,
+    .website[data-animation='blur_reveal'] .section-reveal {
+        opacity: 0;
+        transition:
+            opacity max(320ms, calc(var(--duration, 250ms) * 1.8)) cubic-bezier(0.22, 1, 0.36, 1),
+            transform max(360ms, calc(var(--duration, 250ms) * 2)) cubic-bezier(0.22, 1, 0.36, 1),
+            filter max(360ms, calc(var(--duration, 250ms) * 2)) cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+    }
+    .website[data-animation='fade_up'] .section-reveal {
+        transform: translateY(22px);
+    }
+    .website[data-animation='zoom'] .section-reveal {
+        transform: scale(0.97);
+    }
+    .website[data-animation='blur_reveal'] .section-reveal {
+        transform: translateY(16px) scale(0.985);
+        filter: blur(8px);
+    }
+    .website .section-reveal.is-visible,
+    .website[data-animation='none'] .section-reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
 }
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+    .website .section-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
     }
     .website *,
     .website *::before,

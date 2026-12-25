@@ -65,6 +65,7 @@ class WebsiteSettingsForm
                 'section_spacing',
                 'content_width',
                 'border_width',
+                'animation_style',
                 'animation_duration',
             ],
             'typography' => ['body_font', 'heading_font', 'body_weight', 'heading_weight', 'body_size', 'heading_size', 'line_height'],
@@ -140,7 +141,12 @@ class WebsiteSettingsForm
                                     $fields['border_width'],
                                 ])
                                 ->columns(2),
-                            Section::make(__('cms::labels.website.animation'))->schema([$fields['animation_duration']]),
+                            Section::make(__('cms::labels.website.animation'))
+                                ->schema([
+                                    $fields['animation_style'],
+                                    $fields['animation_duration'],
+                                ])
+                                ->columns(2),
                         ]),
                 ])->columnSpanFull(),
         ];

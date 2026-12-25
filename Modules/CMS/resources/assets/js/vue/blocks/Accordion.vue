@@ -16,7 +16,7 @@ defineProps({ block: { type: Object, required: true } });
                     class="!mb-0 !size-10 !text-lg" />
                 <span class="flex-1">{{ item.title }}</span>
                 <i
-                    class="ri-add-line text-xl transition group-open:rotate-45 group-open:text-[var(--brand)]"
+                    class="ri-add-line text-xl transition group-open:rotate-45 group-open:text-[var(--brand-ink)]"
                     aria-hidden="true"></i>
             </summary>
             <div

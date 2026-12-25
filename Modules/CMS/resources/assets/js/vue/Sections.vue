@@ -1,7 +1,41 @@
 <script setup>
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import Block from './Block.vue';
 import { grid } from '../composables/website.js';
 const props = defineProps({ sections: { type: Array, default: () => [] }, dark: { type: Boolean, default: false } });
+const visible = ref(new Set());
+const sectionRefs = ref([]);
+let observer = null;
+
+function observeSections() {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window) || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        visible.value = new Set(props.sections.map((_, i) => i));
+        return;
+    }
+    observer?.disconnect();
+    observer = new IntersectionObserver(
+        (entries) => {
+            const next = new Set(visible.value);
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    const idx = Number(entry.target.dataset.revealIndex);
+                    if (!Number.isNaN(idx)) next.add(idx);
+                    observer?.unobserve(entry.target);
+                }
+            }
+            visible.value = next;
+        },
+        { threshold: 0.06, rootMargin: '0px 0px -30px 0px' },
+    );
+    for (const el of sectionRefs.value) {
+        if (el) observer.observe(el);
+    }
+}
+
+onMounted(() => nextTick(observeSections));
+watch(() => props.sections, () => nextTick(observeSections), { deep: true });
+onBeforeUnmount(() => observer?.disconnect());
+
 const layouts = {
     '1by1': 'md:grid-cols-1',
     '1by2': 'md:grid-cols-2',
@@ -33,8 +67,11 @@ const style = (section) => ({
         v-for="(section, i) in sections"
         :key="section.id || i"
         :id="section.id"
-        class="relative bg-cover bg-center"
+        ref="sectionRefs"
+        :data-reveal-index="i"
+        class="section-reveal relative bg-cover bg-center"
         :class="[
+            visible.has(i) ? 'is-visible' : '',
             section.appearance?.visibility === 'desktop'
                 ? 'hidden md:block'
                 : section.appearance?.visibility === 'mobile'

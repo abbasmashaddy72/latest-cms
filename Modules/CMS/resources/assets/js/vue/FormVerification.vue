@@ -26,7 +26,7 @@ const t = useText();
             "
             @click="$emit('verify')">
             <i
-                class="text-2xl text-[var(--brand)]"
+                class="text-2xl text-[var(--brand-ink)]"
                 :class="
                     state === 'verified'
                         ? 'ri-checkbox-circle-line'

@@ -204,6 +204,7 @@ return [
         'all_devices' => 'All devices',
         'animation' => 'Motion & animation',
         'animation_duration' => 'Animation duration',
+        'animation_style' => 'Scroll & reveal animation',
         'appearance' => 'Appearance',
         'ascending' => 'Ascending',
         'assurance' => 'Assurance',

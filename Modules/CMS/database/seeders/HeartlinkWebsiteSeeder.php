@@ -101,7 +101,7 @@ class HeartlinkWebsiteSeeder extends Seeder
             'description' => 'Expert Cardiac Care You Can Trust — Interventional and non-interventional cardiology in Toli Chowki, Hyderabad.',
             'logo_url' => $logoUrl,
             'dark_logo_url' => $darkLogoUrl,
-            'logo_sizing' => 'height_auto',
+            'logo_sizing' => 'width_auto',
             'logo_height' => 44,
             'primary_color' => '#18256E',
             'secondary_color' => '#9E0C0C',

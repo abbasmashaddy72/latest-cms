@@ -56,8 +56,8 @@ function navigate(event) {
                 class="flex shrink-0 items-center gap-2 rounded-[var(--radius)] px-5 py-3 text-start text-sm font-semibold transition"
                 :class="
                     selected === index
-                        ? 'bg-[var(--brand)] text-[var(--brand-contrast)]'
-                        : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+                        ? 'bg-[var(--brand)] text-[var(--brand-contrast)] shadow-sm'
+                        : 'text-slate-700 hover:bg-slate-900/5 dark:text-slate-200 dark:hover:bg-white/10'
                 "
                 @click="selected = index">
                 <i

@@ -9,10 +9,10 @@ const menus = computed(() => props.site.menus?.header || []);
 const logoStyle = computed(() => {
     const s = props.site.settings || {};
     if (s.logo_sizing === 'height_auto') {
-        return { width: `${s.logo_width || 160}px`, height: 'auto' };
+        return { width: `${s.logo_width || 160}px`, height: 'auto', maxHeight: '48px' };
     }
 
-    return { height: `${s.logo_height || 40}px`, width: 'auto' };
+    return { height: `${Math.min(56, s.logo_height || 44)}px`, width: 'auto' };
 });
 </script>
 <template>
@@ -28,7 +28,7 @@ const logoStyle = computed(() => {
             class="border-b border-white/15 px-6 py-2 text-center text-xs tracking-wide">
             {{ site.description }}
         </div>
-        <div class="site-container flex min-h-20 items-center justify-between gap-4">
+        <div class="site-container flex h-20 items-center justify-between gap-4">
             <a
                 :href="safeUrl(site.home)"
                 class="brand-lockup font-heading flex shrink-0 items-center gap-2.5 text-lg font-bold whitespace-nowrap xl:text-xl">

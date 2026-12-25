@@ -29,7 +29,7 @@ const t = useText();
                 :href="safeUrl(item.url)"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-5 inline-flex items-center gap-2 font-semibold text-[var(--brand)]">
+                class="mt-5 inline-flex items-center gap-2 font-semibold text-[var(--brand-ink)] hover:underline">
                 {{ item.button || t('open_map') }}
                 <i
                     class="ri-external-link-line"
