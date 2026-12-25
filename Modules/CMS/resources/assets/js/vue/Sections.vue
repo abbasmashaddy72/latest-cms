@@ -60,6 +60,7 @@ const style = (section) => ({
     backgroundSize: section.background_styles?.size || 'cover',
     borderRadius: `${section.appearance?.corner_radius ?? 0}px`,
     paddingBlock: section.appearance?.padding != null ? `${section.appearance.padding}px` : 'var(--section-space)',
+    '--section-duration': section.appearance?.animation_duration != null ? `${section.appearance.animation_duration}ms` : undefined,
 });
 </script>
 <template>
@@ -69,6 +70,7 @@ const style = (section) => ({
         :id="section.id"
         ref="sectionRefs"
         :data-reveal-index="i"
+        :data-section-animation="section.appearance?.animation_style && section.appearance.animation_style !== 'default' ? section.appearance.animation_style : undefined"
         class="section-reveal relative bg-cover bg-center"
         :class="[
             visible.has(i) ? 'is-visible' : '',

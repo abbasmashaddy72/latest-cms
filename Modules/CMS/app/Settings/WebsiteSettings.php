@@ -154,7 +154,7 @@ class WebsiteSettings extends Settings
             'footer_type' => ['regular', 'dual_tone'],
             'logo_sizing' => ['width_auto', 'height_auto'],
             'map_provider' => ['openstreetmap', 'google_maps', 'none'],
-            'animation_style' => ['none', 'fade', 'fade_up', 'zoom', 'blur_reveal'],
+            'animation_style' => ['none', 'fade', 'fade_up', 'zoom', 'blur_reveal', 'slide_left', 'slide_right'],
             'mode' => ['light', 'dark', 'system'],
             'theme_preset' => array_keys(ThemePresets::PRESETS),
             'body_font' => array_keys(FontEnum::options()),

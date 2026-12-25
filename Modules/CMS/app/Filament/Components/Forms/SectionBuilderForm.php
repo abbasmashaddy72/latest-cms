@@ -107,6 +107,22 @@ class SectionBuilderForm
                                         'mobile' => __('cms::labels.website.mobile'),
                                     ])
                                     ->default('all'),
+                                Select::make('appearance.animation_style')
+                                    ->label(__('cms::labels.website.section_animation'))
+                                    ->options([
+                                        'default' => __('cms::labels.website.inherit_global'),
+                                        'none' => __('cms::labels.website.none'),
+                                        'fade' => 'Fade in',
+                                        'fade_up' => 'Fade & Slide Up',
+                                        'zoom' => 'Subtle Scale',
+                                        'blur_reveal' => 'iOS Blur Reveal',
+                                        'slide_left' => __('cms::labels.website.slide_left'),
+                                        'slide_right' => __('cms::labels.website.slide_right'),
+                                    ])
+                                    ->default('default'),
+                                RangeSlider::make('appearance.animation_duration')
+                                    ->label(__('cms::labels.website.animation_duration'))
+                                    ->range('animation_duration'),
                             ])
                             ->columns([
                                 'default' => 1,
