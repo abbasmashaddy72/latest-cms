@@ -109,7 +109,7 @@ class PageController
         // Reuse the public routes and their authorization checks; return only the
         // hydrated Vue data during in-app navigation instead of re-rendering HTML.
         if (! $preview && request()->header('X-CMS-Navigation') === '1'
-            && str_contains((string) request()->header('Accept'), 'application/vnd.insure360.cms+json')) {
+            && str_contains((string) request()->header('Accept'), 'application/vnd.cms.page+json')) {
             return response()->json([
                 'payload' => $payload,
                 'meta' => array_intersect_key($seo, array_flip(['title', 'description', 'robots', 'canonical'])),

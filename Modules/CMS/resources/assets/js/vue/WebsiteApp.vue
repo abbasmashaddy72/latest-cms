@@ -113,7 +113,7 @@ function toggleMode() {
 const navigationCache = new Map();
 const navigationBusy = ref(false);
 let navigationSequence = 0;
-const navigationMime = 'application/vnd.insure360.cms+json';
+const navigationMime = 'application/vnd.cms.page+json';
 const maxCachedPages = 10;
 const cacheTtlMs = 15_000;
 function eligibleLink(event) {
@@ -136,7 +136,7 @@ function eligibleLink(event) {
         href.origin !== window.location.origin ||
         (href.hash && href.pathname === location.pathname && href.search === location.search) ||
         /\.(?:pdf|zip|webp|png|jpe?g|svg|xml|txt)$/i.test(href.pathname) ||
-        /^\/(?:cms|cadmin|insure360|tenant|portal|login|livewire|website-forms|cms-media|website-assets|plans)(?:\/|$)/i.test(
+        /^\/(?:admin|cms|cadmin|portal|login|livewire|website-forms|cms-media|website-assets|plans)(?:\/|$)/i.test(
             href.pathname,
         )
     )

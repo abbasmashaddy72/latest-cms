@@ -93,8 +93,19 @@ trait EditsDrafts
             ->color('success')
             ->requiresConfirmation()
             ->action(function (): void {
-                $this->save(false, false);
-                $this->record = app(ContentDrafts::class)->publish($this->getRecord(), $this->draftRevision);
+                try {
+                    $this->record = $this->getRecord()
+                        ->getConnection()
+                        ->transaction(function () {
+                            $this->save(false, false);
+
+                            return app(ContentDrafts::class)->publish($this->getRecord(), $this->draftRevision);
+                        });
+                } catch (\Throwable $e) {
+                    $this->draftRevision = (int) ($this->getRecord()->fresh()?->draft_revision ?? $this->draftRevision);
+
+                    throw $e;
+                }
                 $this->fillForm();
                 Notification::make()
                     ->title(__('cms::notifications.edits_published_label'))

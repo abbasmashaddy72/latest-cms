@@ -225,6 +225,7 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'status' => 'published',
                     'is_front_page' => $isFront,
                     'has_comments' => false,
+                    'draft_payload' => null,
                 ]
             );
             $page->sections()->delete();
