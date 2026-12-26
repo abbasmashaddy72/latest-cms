@@ -202,6 +202,7 @@ async function navigate(url, push = true) {
         if (sequence === navigationSequence) navigationBusy.value = false;
     }
 }
+const paginationMode = computed(() => settings.value.pagination_mode || 'infinite_scroll');
 const extraPosts = ref([...(current.value.page?.extra?.posts || [])]);
 const nextPostsUrl = ref(current.value.page?.extra?.pagination?.next || null);
 const loadingMorePosts = ref(false);
@@ -254,7 +255,9 @@ function observePostsSentinel() {
         },
         { rootMargin: '250px' },
     );
-    if (postsSentinel.value) postsObserver.observe(postsSentinel.value);
+    if (paginationMode.value === 'infinite_scroll' && postsSentinel.value) {
+        postsObserver.observe(postsSentinel.value);
+    }
     if (mobileReelsSentinel.value) postsObserver.observe(mobileReelsSentinel.value);
 }
 
@@ -529,7 +532,7 @@ function guardPreview(event) {
 
                 <!-- On-scroll lazy loader sentinel -->
                 <div
-                    v-if="nextPostsUrl"
+                    v-if="paginationMode === 'infinite_scroll' && nextPostsUrl"
                     ref="postsSentinel"
                     class="site-container flex justify-center pb-14"
                     :class="page.has_reels || page.kind === 'blogs' ? 'hidden md:flex' : ''">
@@ -543,18 +546,28 @@ function guardPreview(event) {
                 </div>
             </template>
             <nav
-                v-if="page.extra?.pagination"
-                class="site-container flex justify-between pb-10"
+                v-if="paginationMode === 'buttons' && page.extra?.pagination && (page.extra.pagination.previous || page.extra.pagination.next)"
+                class="site-container flex items-center justify-between gap-4 pb-14"
+                :class="page.has_reels || page.kind === 'blogs' ? 'hidden md:flex' : ''"
                 :aria-label="t('pagination')">
                 <a
                     v-if="page.extra.pagination.previous"
-                    :href="safeUrl(page.extra.pagination.previous)">
-                    {{ t('previous') }}
+                    :href="safeUrl(page.extra.pagination.previous)"
+                    class="button-secondary !min-h-11 gap-2 px-5 text-sm">
+                    <i
+                        class="ri-arrow-left-line"
+                        aria-hidden="true"></i>
+                    <span>{{ t('previous') }}</span>
                 </a>
+                <span v-else></span>
                 <a
                     v-if="page.extra.pagination.next"
-                    :href="safeUrl(page.extra.pagination.next)">
-                    {{ t('next') }}
+                    :href="safeUrl(page.extra.pagination.next)"
+                    class="button-primary !min-h-11 gap-2 px-6 text-sm">
+                    <span>{{ t('next') }}</span>
+                    <i
+                        class="ri-arrow-right-line"
+                        aria-hidden="true"></i>
                 </a>
             </nav>
             <div

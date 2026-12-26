@@ -100,6 +100,8 @@ class WebsiteSettings extends Settings
 
     public string $animation_style = 'fade_up';
 
+    public string $pagination_mode = 'infinite_scroll';
+
     public bool $enhanced_glass = true;
 
     public int $surface_elevation = 20;
@@ -155,6 +157,7 @@ class WebsiteSettings extends Settings
             'logo_sizing' => ['width_auto', 'height_auto'],
             'map_provider' => ['openstreetmap', 'google_maps', 'none'],
             'animation_style' => ['none', 'fade', 'fade_up', 'zoom', 'blur_reveal', 'slide_left', 'slide_right'],
+            'pagination_mode' => ['infinite_scroll', 'buttons'],
             'mode' => ['light', 'dark', 'system'],
             'theme_preset' => array_keys(ThemePresets::PRESETS),
             'body_font' => array_keys(FontEnum::options()),

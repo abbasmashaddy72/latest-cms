@@ -379,6 +379,7 @@ return [
         'padding' => 'Padding',
         'pages' => 'Pages',
         'pagination' => 'Pagination',
+        'pagination_mode' => 'Blog & post pagination',
         'plans' => 'Plans',
         'posts' => 'Posts',
         'preview_failed' => 'The preview could not be loaded. Check the form values and try again.',

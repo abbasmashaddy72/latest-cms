@@ -71,7 +71,7 @@ class WebsiteSettingsForm
             'typography' => ['body_font', 'heading_font', 'body_weight', 'heading_weight', 'body_size', 'heading_size', 'line_height'],
             'header' => ['header_type', 'show_header', 'sticky_header', 'header_buttons'],
             'footer' => ['footer_type', 'show_footer', 'footer_message'],
-            'navigation' => ['mobile_navigation', 'mobile_items', 'mobile_labels'],
+            'navigation' => ['mobile_navigation', 'mobile_items', 'mobile_labels', 'pagination_mode'],
             'seo' => ['indexable', 'seo_keywords'],
         ];
     }
@@ -214,6 +214,13 @@ class WebsiteSettingsForm
                     ->inline()
                     ->live()
                     ->default('width_auto'),
+                'pagination_mode' => ToggleButtons::make($key)
+                    ->options([
+                        'infinite_scroll' => 'Auto load on scroll',
+                        'buttons' => 'Previous & Next buttons',
+                    ])
+                    ->inline()
+                    ->default('infinite_scroll'),
                 'logo_height' => TextInput::make($key)
                     ->numeric()
                     ->minValue(16)
