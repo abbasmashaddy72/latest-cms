@@ -590,6 +590,25 @@ class HeartlinkWebsiteSeeder extends Seeder
             ],
         ], 'Consult Dr. Ateeq Ur Rehman, Consultant Interventional Cardiologist at Heartlink Cardiac Centre, Toli Chowki, Hyderabad.');
 
+        // 7b. Dedicated Blogs Page (with mobile Instagram/Shorts Reels feed enabled)
+        $blogsPage = Page::updateOrCreate(
+            ['slug' => 'blogs'],
+            [
+                'title' => ['en' => 'Health & Cardiology Blogs'],
+                'status' => 'published',
+                'is_front_page' => false,
+                'has_comments' => false,
+                'has_reels' => true,
+                'draft_payload' => null,
+            ]
+        );
+        $blogsPage->sections()->delete();
+        $blogsPage->seoMeta()->updateOrCreate([], [
+            'title' => ['en' => 'Health & Cardiology Blogs | Heartlink Cardiac Centre'],
+            'description' => ['en' => 'Latest heart health articles, cardiac care tips, and patient guides from Heartlink Cardiac Centre.'],
+            'indexable' => true,
+        ]);
+
         // 8. Categories & Blog Posts
         $defaultCategory = Category::updateOrCreate(
             ['slug' => 'cardiology'],
@@ -601,10 +620,10 @@ class HeartlinkWebsiteSeeder extends Seeder
             'coronary-angiogram-what-to-expect-procedure-and-safety' => 'blogs/coronary-angiogram.jpg',
             'what-you-need-to-know-about-hypertension-causes-symptoms-and-management' => 'blogs/hypertension-care.jpg',
             'cholesterol-obesity-and-your-heart-the-hidden-threats' => 'blogs/cholesterol-metabolic-health.jpg',
-            'how-obesity-leads-to-heart-failure-what-you-need-to-know' => 'blogs/cholesterol-metabolic-health.jpg',
-            'metabolic-syndrome-the-obesity-heart-disease-link-you-should-know' => 'blogs/exercise-heart-health.jpg',
-            'dyslipidemia-identifying-causes-symptoms-and-the-right-treatment-for-you' => 'blogs/hypertension-care.jpg',
-            'what-you-need-to-know-about-cardiac-arrest-causes-symptoms-and-how-to-prevent-it' => 'blogs/coronary-angiogram.jpg',
+            'how-obesity-leads-to-heart-failure-what-you-need-to-know' => 'blogs/heart-failure-care.jpg',
+            'metabolic-syndrome-the-obesity-heart-disease-link-you-should-know' => 'blogs/metabolic-syndrome.jpg',
+            'dyslipidemia-identifying-causes-symptoms-and-the-right-treatment-for-you' => 'blogs/dyslipidemia-lipid-care.jpg',
+            'what-you-need-to-know-about-cardiac-arrest-causes-symptoms-and-how-to-prevent-it' => 'blogs/cardiac-arrest-emergency.jpg',
         ];
 
         foreach ($data['posts'] as $p) {
@@ -642,7 +661,7 @@ class HeartlinkWebsiteSeeder extends Seeder
             ['/services', 'Services', 'ri-heart-pulse-line'],
             ['/doctors', 'Doctors', 'ri-stethoscope-line'],
             ['/gallery', 'Gallery', 'ri-image-line'],
-            ['/category/health', 'Blogs', 'ri-article-line'],
+            ['/blogs', 'Blogs', 'ri-article-line'],
             ['/contact-us', 'Contact Us', 'ri-mail-line'],
         ] as $i => [$url, $label, $icon]) {
             Menu::create([
@@ -673,7 +692,7 @@ class HeartlinkWebsiteSeeder extends Seeder
             ['/about-us', 'About Us'],
             ['/doctors', 'Doctors'],
             ['/gallery', 'Gallery'],
-            ['/category/health', 'Blogs'],
+            ['/blogs', 'Blogs'],
             ['/contact-us', 'Contact Us'],
         ] as $i => [$url, $label]) {
             Menu::create([

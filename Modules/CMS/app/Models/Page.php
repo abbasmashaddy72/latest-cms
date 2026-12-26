@@ -36,6 +36,7 @@ class Page extends BaseModel
         'is_front_page',
         'is_reference',
         'has_comments',
+        'has_reels',
     ];
 
     protected function casts(): array
@@ -49,6 +50,7 @@ class Page extends BaseModel
             'is_front_page' => 'boolean',
             'is_reference' => 'boolean',
             'has_comments' => 'boolean',
+            'has_reels' => 'boolean',
         ];
     }
 

@@ -58,6 +58,11 @@ Route::middleware([
         ])
             ->name('cms.sitemap.pretty');
         Route::get('/cms-sections/{reusable:slug}', [PageController::class, 'reusableShow'])->name('cms.section.show');
+        Route::get('/blogs', [
+            PageController::class,
+            'blogsShow',
+        ])
+            ->name('blogs.show');
         Route::get('/category/{category:slug}', [
             PageController::class,
             'categoryShow',

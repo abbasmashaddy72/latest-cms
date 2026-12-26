@@ -76,6 +76,10 @@ class PageConfigurationForm
                         Toggle::make('has_comments')
                             ->label(__('cms::labels.has_comments'))
                             ->required(),
+                        Toggle::make('has_reels')
+                            ->label('Has Blogs / Mobile Shorts View')
+                            ->helperText('On mobile, display posts in a vertical swipe feed like Instagram / YouTube Shorts.')
+                            ->visible(fn (): bool => $type === 'is_front_page'),
                         DateTimePicker::make('publish_at')
                             ->label(__('cms::labels.publish_at'))
                             ->timezone(fn (): string => app(WebsiteSettings::class)->timezone)

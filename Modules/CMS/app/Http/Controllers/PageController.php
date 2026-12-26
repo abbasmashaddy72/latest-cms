@@ -51,6 +51,25 @@ class PageController
         return $this->render($page, 'page');
     }
 
+    public function blogsShow(): View|JsonResponse
+    {
+        $page = Page::published()
+            ->with(['media', 'seoMeta.media', 'sections.media', 'sections.reusableSection', 'hero'])
+            ->where('slug', 'blogs')
+            ->firstOrFail();
+
+        $posts = Post::published()
+            ->with(['seoMeta', 'media', 'category'])
+            ->orderByRaw('COALESCE(published_at, created_at) DESC')
+            ->orderByDesc('id')
+            ->paginate(6);
+
+        return $this->render($page, 'blogs', [
+            'posts' => $this->formatPosts($posts),
+            'pagination' => ['next' => $posts->nextPageUrl(), 'previous' => $posts->previousPageUrl()],
+        ]);
+    }
+
     public function categoryShow(Category $category): View|JsonResponse
     {
         $this->authorizeView($category);
@@ -63,30 +82,36 @@ class PageController
         $posts = Post::published()
             ->with(['seoMeta', 'media', 'category'])
             ->where('category_id', $category->id)
-            ->latest()
-            ->paginate(12);
+            ->orderByRaw('COALESCE(published_at, created_at) DESC')
+            ->orderByDesc('id')
+            ->paginate(6);
 
+        return $this->render($category, 'category', [
+            'posts' => $this->formatPosts($posts),
+            'pagination' => ['next' => $posts->nextPageUrl(), 'previous' => $posts->previousPageUrl()],
+        ]);
+    }
+
+    private function formatPosts(\Illuminate\Contracts\Pagination\LengthAwarePaginator $posts): array
+    {
         $draftMedia = app(\Modules\CMS\Services\DraftMedia::class);
         $smartImage = app(\Modules\CMS\Services\SmartImage::class);
 
-        return $this->render($category, 'category', [
-            'posts' => $posts->map(function ($item) use ($draftMedia, $smartImage): array {
-                $media = $item->getFirstMedia('image');
-                $image = $media
-                    ? $smartImage->url($media, 960, 'content', 'webp')
-                    : $draftMedia->url($item->attachments['images'][0] ?? null);
+        return $posts->getCollection()->map(function ($item) use ($draftMedia, $smartImage): array {
+            $media = $item->getFirstMedia('image');
+            $image = $media
+                ? $smartImage->url($media, 960, 'content', 'webp')
+                : $draftMedia->url($item->attachments['images'][0] ?? null);
 
-                return [
-                    'title' => (string) $item->title,
-                    'url' => $item->getPublicUrl(),
-                    'excerpt' => \Illuminate\Support\Str::limit(strip_tags((string) ($item->message ?: $item->description)), 160),
-                    'image' => $image,
-                    'category' => $item->category ? (string) $item->category->title : null,
-                    'published_at' => ($item->published_at ?? $item->created_at)?->format('M d, Y'),
-                ];
-            })->all(),
-            'pagination' => ['next' => $posts->nextPageUrl(), 'previous' => $posts->previousPageUrl()],
-        ]);
+            return [
+                'title' => (string) $item->title,
+                'url' => $item->getPublicUrl(),
+                'excerpt' => \Illuminate\Support\Str::limit(strip_tags((string) ($item->message ?: $item->description)), 160),
+                'image' => $image,
+                'category' => $item->category ? (string) $item->category->title : null,
+                'published_at' => ($item->published_at ?? $item->created_at)?->format('M d, Y'),
+            ];
+        })->all();
     }
 
     public function postShow(Post $post): View|JsonResponse

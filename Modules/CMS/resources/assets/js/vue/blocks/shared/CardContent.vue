@@ -2,6 +2,14 @@
 import { safeUrl, useText } from '../../../composables/website.js';
 defineProps({ item: { type: Object, required: true }, button: Boolean });
 const t = useText();
+const isCurrentPage = (url) => {
+    if (typeof window === 'undefined' || !url) return false;
+    try {
+        return new URL(safeUrl(url), window.location.href).pathname === window.location.pathname;
+    } catch {
+        return false;
+    }
+};
 </script>
 
 <template>
@@ -20,7 +28,7 @@ const t = useText();
         {{ item.message }}
     </p>
     <a
-        v-if="item.url && safeUrl(item.url) !== '#'"
+        v-if="item.url && safeUrl(item.url) !== '#' && !isCurrentPage(item.url)"
         :href="safeUrl(item.url)"
         class="mt-6"
         :class="

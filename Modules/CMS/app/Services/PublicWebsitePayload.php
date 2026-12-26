@@ -158,6 +158,7 @@ class PublicWebsitePayload
                 'category' => $content instanceof Post && $content->category ? (string) $content->category->title : null,
                 'published_at' => $content instanceof Post ? ($content->published_at ?? $content->created_at)?->format('M d, Y') : null,
                 'is_home' => $content instanceof Page && (bool) $content->is_front_page,
+                'has_reels' => $content instanceof Page && (bool) $content->has_reels,
                 'sections' => $this->sections($content->relationLoaded('sections') ? $content->sections : $content->sections()->with(['media', 'reusableSection'])->get()),
                 'hero' => $content instanceof Page ? $this->hero($content) : null,
                 'extra' => $extra,

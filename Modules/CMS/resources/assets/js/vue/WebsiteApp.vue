@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, shallowRef, provide, onMounted, onUnmounted, watch } from 'vue';
+import { computed, nextTick, ref, shallowRef, provide, onMounted, onUnmounted, watch } from 'vue';
 import SiteHeader from './SiteHeader.vue';
 import SiteFooter from './SiteFooter.vue';
 import MobileNavigation from './MobileNavigation.vue';
@@ -202,14 +202,72 @@ async function navigate(url, push = true) {
         if (sequence === navigationSequence) navigationBusy.value = false;
     }
 }
+const extraPosts = ref([...(current.value.page?.extra?.posts || [])]);
+const nextPostsUrl = ref(current.value.page?.extra?.pagination?.next || null);
+const loadingMorePosts = ref(false);
+const postsSentinel = ref(null);
+const mobileReelsSentinel = ref(null);
+let postsObserver = null;
+
+watch(
+    () => current.value.page?.extra,
+    (extra) => {
+        extraPosts.value = [...(extra?.posts || [])];
+        nextPostsUrl.value = extra?.pagination?.next || null;
+        void nextTick(observePostsSentinel);
+    },
+    { deep: true },
+);
+
+async function loadMorePosts() {
+    if (!nextPostsUrl.value || loadingMorePosts.value || current.value.preview) return;
+    loadingMorePosts.value = true;
+    try {
+        const res = await fetch(nextPostsUrl.value, {
+            headers: {
+                'X-CMS-Navigation': '1',
+                Accept: navigationMime,
+            },
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const incoming = data?.payload?.page?.extra?.posts || [];
+        if (incoming.length) {
+            extraPosts.value = [...extraPosts.value, ...incoming];
+        }
+        nextPostsUrl.value = data?.payload?.page?.extra?.pagination?.next || null;
+    } catch {
+        // Ignore transient scroll fetch errors
+    } finally {
+        loadingMorePosts.value = false;
+    }
+}
+
+function observePostsSentinel() {
+    postsObserver?.disconnect();
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window) || !nextPostsUrl.value) return;
+    postsObserver = new IntersectionObserver(
+        (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+                void loadMorePosts();
+            }
+        },
+        { rootMargin: '250px' },
+    );
+    if (postsSentinel.value) postsObserver.observe(postsSentinel.value);
+    if (mobileReelsSentinel.value) postsObserver.observe(mobileReelsSentinel.value);
+}
+
 function onPopState() {
     void navigate(new URL(window.location.href), false);
 }
 onMounted(() => {
     if (!current.value.preview) window.addEventListener('popstate', onPopState);
+    void nextTick(observePostsSentinel);
 });
 onUnmounted(() => {
     window.removeEventListener('popstate', onPopState);
+    postsObserver?.disconnect();
     navigationSequence++;
     navigationCache.clear();
 });
@@ -348,57 +406,142 @@ function guardPreview(event) {
             <Sections
                 :sections="page.sections || []"
                 :dark="dark" />
-            <div
-                v-if="page.extra?.posts?.length"
-                class="site-container grid gap-7 pb-16 md:grid-cols-2 lg:grid-cols-3">
-                <article
-                    v-for="post in page.extra.posts"
-                    :key="post.url"
-                    class="surface surface-card surface-interactive group flex h-full flex-col overflow-hidden">
-                    <a
-                        :href="safeUrl(post.url)"
-                        class="block overflow-hidden">
-                        <img
-                            v-if="post.image"
-                            :src="post.image"
-                            :alt="post.title"
-                            loading="lazy"
-                            class="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
-                    </a>
-                    <div class="flex flex-1 flex-col p-6 md:p-7">
+            <template v-if="extraPosts.length">
+                <!-- Mobile Reels / YouTube Shorts vertical swipe feed when enabled on page -->
+                <div
+                    v-if="page.has_reels || page.kind === 'blogs'"
+                    class="site-container pb-8 md:hidden">
+                    <div
+                        class="h-[calc(100dvh-7.5rem)] snap-y snap-mandatory overflow-y-auto rounded-[var(--radius)] shadow-2xl">
+                        <article
+                            v-for="(post, idx) in extraPosts"
+                            :key="'reel-' + post.url"
+                            class="relative flex h-full w-full shrink-0 snap-start flex-col justify-end overflow-hidden bg-slate-950 text-white">
+                            <img
+                                v-if="post.image"
+                                :src="post.image"
+                                :alt="post.title"
+                                loading="lazy"
+                                class="absolute inset-0 h-full w-full object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/20"></div>
+                            <div class="relative z-10 flex flex-col gap-3 p-6 pb-8">
+                                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                                    <span
+                                        v-if="post.category"
+                                        class="rounded-full bg-[var(--brand)] px-3 py-1 text-white">
+                                        {{ post.category }}
+                                    </span>
+                                    <span
+                                        v-if="post.published_at"
+                                        class="text-white/80">
+                                        {{ post.published_at }}
+                                    </span>
+                                </div>
+                                <h2 class="font-heading text-2xl font-bold leading-snug text-white">
+                                    {{ post.title }}
+                                </h2>
+                                <p
+                                    v-if="post.excerpt"
+                                    class="line-clamp-3 text-sm leading-relaxed text-slate-200">
+                                    {{ post.excerpt }}
+                                </p>
+                                <div class="mt-2 flex items-center justify-between gap-3">
+                                    <a
+                                        :href="safeUrl(post.url)"
+                                        class="button-primary !min-h-11 !px-5 !py-2.5 text-sm">
+                                        Learn More
+                                        <span
+                                            class="ms-2"
+                                            aria-hidden="true">↗</span>
+                                    </a>
+                                    <span
+                                        v-if="idx < extraPosts.length - 1 || nextPostsUrl"
+                                        class="inline-flex items-center gap-1 text-xs font-medium text-white/75">
+                                        <i
+                                            class="ri-arrow-up-line"
+                                            aria-hidden="true"></i>
+                                        Swipe up
+                                    </span>
+                                </div>
+                            </div>
+                        </article>
                         <div
-                            v-if="post.category || post.published_at"
-                            class="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                            <span
-                                v-if="post.category"
-                                class="rounded-full bg-[var(--brand)]/10 px-2.5 py-0.5 text-[var(--brand-ink)]">
-                                {{ post.category }}
-                            </span>
-                            <span v-if="post.published_at">{{ post.published_at }}</span>
+                            v-if="nextPostsUrl"
+                            ref="mobileReelsSentinel"
+                            class="flex h-20 snap-start items-center justify-center bg-slate-950 text-xs text-slate-300">
+                            {{ loadingMorePosts ? 'Loading more posts...' : 'Scroll for more' }}
                         </div>
-                        <h2 class="font-heading text-xl font-bold leading-snug">
-                            <a
-                                :href="safeUrl(post.url)"
-                                class="transition hover:text-[var(--brand-ink)]">
-                                {{ post.title }}
-                            </a>
-                        </h2>
-                        <p
-                            v-if="post.excerpt"
-                            class="mt-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                            {{ post.excerpt }}
-                        </p>
+                    </div>
+                </div>
+
+                <!-- Standard Grid (Desktop, or Mobile when Reels is off) -->
+                <div
+                    class="site-container grid gap-7 pb-10 md:grid-cols-2 lg:grid-cols-3"
+                    :class="page.has_reels || page.kind === 'blogs' ? 'hidden md:grid' : ''">
+                    <article
+                        v-for="post in extraPosts"
+                        :key="post.url"
+                        class="surface surface-card surface-interactive group flex h-full flex-col overflow-hidden">
                         <a
                             :href="safeUrl(post.url)"
-                            class="content-link mt-5 inline-flex items-center gap-1.5 text-sm font-semibold">
-                            <span>Read Article</span>
-                            <span
-                                class="content-link__arrow"
-                                aria-hidden="true">↗</span>
+                            class="block overflow-hidden">
+                            <img
+                                v-if="post.image"
+                                :src="post.image"
+                                :alt="post.title"
+                                loading="lazy"
+                                class="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
                         </a>
-                    </div>
-                </article>
-            </div>
+                        <div class="flex flex-1 flex-col p-6 md:p-7">
+                            <div
+                                v-if="post.category || post.published_at"
+                                class="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                <span
+                                    v-if="post.category"
+                                    class="rounded-full bg-[var(--brand)]/10 px-2.5 py-0.5 text-[var(--brand-ink)]">
+                                    {{ post.category }}
+                                </span>
+                                <span v-if="post.published_at">{{ post.published_at }}</span>
+                            </div>
+                            <h2 class="font-heading text-xl font-bold leading-snug">
+                                <a
+                                    :href="safeUrl(post.url)"
+                                    class="transition hover:text-[var(--brand-ink)]">
+                                    {{ post.title }}
+                                </a>
+                            </h2>
+                            <p
+                                v-if="post.excerpt"
+                                class="mt-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                                {{ post.excerpt }}
+                            </p>
+                            <a
+                                :href="safeUrl(post.url)"
+                                class="content-link mt-5 inline-flex items-center gap-1.5 text-sm font-semibold">
+                                <span>Read Article</span>
+                                <span
+                                    class="content-link__arrow"
+                                    aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- On-scroll lazy loader sentinel -->
+                <div
+                    v-if="nextPostsUrl"
+                    ref="postsSentinel"
+                    class="site-container flex justify-center pb-14"
+                    :class="page.has_reels || page.kind === 'blogs' ? 'hidden md:flex' : ''">
+                    <button
+                        type="button"
+                        class="button-secondary !min-h-11 px-6 text-sm"
+                        :disabled="loadingMorePosts"
+                        @click="loadMorePosts">
+                        {{ loadingMorePosts ? 'Loading more articles...' : 'Load more articles' }}
+                    </button>
+                </div>
+            </template>
             <nav
                 v-if="page.extra?.pagination"
                 class="site-container flex justify-between pb-10"
