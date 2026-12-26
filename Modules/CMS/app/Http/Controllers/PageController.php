@@ -54,7 +54,7 @@ class PageController
     public function blogsShow(): View|JsonResponse
     {
         $page = Page::published()
-            ->with(['media', 'seoMeta.media', 'sections.media', 'sections.reusableSection', 'hero'])
+            ->with(['seoMeta.media', 'sections.media', 'sections.reusableSection', 'hero'])
             ->where('slug', 'blogs')
             ->firstOrFail();
 
