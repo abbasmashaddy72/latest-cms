@@ -15,6 +15,7 @@ use Modules\CMS\Models\Collection;
 use Modules\CMS\Models\FormDefinition;
 use Modules\CMS\Models\Menu;
 use Modules\CMS\Models\Page;
+use Modules\CMS\Models\Post;
 use Modules\CMS\Models\ReusableSection;
 use Modules\CMS\Settings\WebsiteSettings;
 use Modules\CMS\Support\BackgroundPresets;
@@ -146,7 +147,7 @@ class PublicWebsitePayload
                 'kind' => $kind,
                 'title' => (string) ($content->title ?? ''),
                 'description' => $content instanceof Post
-                    ? strip_tags((string) ($content->message ?? ''))
+                    ? \Illuminate\Support\Str::limit(strip_tags((string) ($content->message ?: $content->description)), 220)
                     : ($content->hasAttribute('description') ? strip_tags((string) $content->description) : ''),
                 'body_html' => $content instanceof Post
                     ? SafeHtml::clean((string) ($content->description ?? ''))

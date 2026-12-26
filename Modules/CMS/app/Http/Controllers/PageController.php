@@ -67,12 +67,13 @@ class PageController
             ->paginate(12);
 
         $draftMedia = app(\Modules\CMS\Services\DraftMedia::class);
+        $smartImage = app(\Modules\CMS\Services\SmartImage::class);
 
         return $this->render($category, 'category', [
-            'posts' => $posts->map(function ($item) use ($draftMedia): array {
+            'posts' => $posts->map(function ($item) use ($draftMedia, $smartImage): array {
                 $media = $item->getFirstMedia('image');
                 $image = $media
-                    ? route('cms.media', ['media' => $media->id, 'conversion' => 'content', 'file' => '960.webp'])
+                    ? $smartImage->url($media, 960, 'content', 'webp')
                     : $draftMedia->url($item->attachments['images'][0] ?? null);
 
                 return [
