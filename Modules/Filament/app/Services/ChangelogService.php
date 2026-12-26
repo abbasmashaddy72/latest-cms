@@ -71,13 +71,7 @@ class ChangelogService
 
     public function getFilePath(string $type): string
     {
-        return match (strtolower($type)) {
-            'developer' => base_path('CHANGELOG.md'),
-            'central' => base_path('changelogs/central.md'),
-            'insure360', 'client' => base_path('changelogs/insure360.md'),
-            'cms' => base_path('changelogs/cms.md'),
-            default => base_path('CHANGELOG.md'),
-        };
+        return base_path('CHANGELOG.md');
     }
 
     /**
