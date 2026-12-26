@@ -105,6 +105,8 @@ class HeartlinkWebsiteSeeder extends Seeder
             'logo_height' => 44,
             'primary_color' => '#18256E',
             'secondary_color' => '#9E0C0C',
+            'animation_style' => 'fade_up',
+            'animation_duration' => 350,
             'contact_url' => '/contact-us',
             'header_buttons' => [
                 ['label' => 'Book An Appointment', 'url' => 'tel:+918988801222'],
@@ -186,6 +188,7 @@ class HeartlinkWebsiteSeeder extends Seeder
                 'MD, DM (NIMS), FNB – Interventional Cardiology, FESC, FSCAI, EAPCI Certified. Over 10 years of clinical excellence in complex coronary interventions, primary angioplasty, IVUS/OCT, and pacemaker implantation.',
                 'ri-stethoscope-line',
                 'Dr Shabbir Ali Shaik.jpg.jpeg',
+                '/dr-shabbir-ali-shaik',
             ],
             [
                 'Dr. Ateeq Ur Rehman',
@@ -193,8 +196,9 @@ class HeartlinkWebsiteSeeder extends Seeder
                 'MBBS, DNB (General Medicine), DrNB (Cardiology). Specializes in acute coronary care, diagnostic angiography, hypertension and lipid management, and minimally invasive cardiac interventions.',
                 'ri-user-heart-line',
                 'Dr Ateeq Ur Rahman.jpg.jpeg',
+                '/dr-ateeq-ur-rehman',
             ],
-        ] as $i => [$name, $role, $bio, $icon, $photo]) {
+        ] as $i => [$name, $role, $bio, $icon, $photo, $profileUrl]) {
             $col = Collection::updateOrCreate(
                 ['name' => 'Doctor: ' . $name],
                 [
@@ -202,8 +206,8 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'title' => ['en' => $name],
                     'message' => ['en' => $role],
                     'description' => ['en' => $bio],
-                    'button_text' => ['en' => 'View Doctors'],
-                    'url' => ['en' => '/doctors'],
+                    'button_text' => ['en' => 'View Profile'],
+                    'url' => ['en' => $profileUrl],
                     'icon' => $icon,
                     'order' => $i + 1,
                     'is_active' => true,
@@ -500,11 +504,103 @@ class HeartlinkWebsiteSeeder extends Seeder
             ], $svc['excerpt'] ?: $svc['title']);
         }
 
-        // 7. Categories & Blog Posts
+        // 7. Doctor Detail Pages
+        $createPage('dr-shabbir-ali-shaik', 'Dr. Shabbir Ali Shaik', false, [
+            [
+                'title' => 'Senior Consultant Interventional Cardiologist',
+                'subtitle' => 'MD, DM (NIMS), FNB – Interventional Cardiology, FESC, FSCAI, EAPCI Certified',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('card.left'),
+                    'data_source' => 'collection',
+                    'collection_ids' => [$doctorIds[0]],
+                    'items_per_row' => 1,
+                ],
+            ],
+            [
+                'title' => 'Clinical Expertise & Specializations',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('card.icon'),
+                    'data_source' => 'manual',
+                    'items_per_row' => 3,
+                    'items' => [
+                        ['title' => 'Complex Coronary Interventions', 'description' => 'CTO, bifurcation stenting, calcified lesions, and left main PCI with IVUS/OCT guidance.', 'icon' => 'ri-heart-pulse-line'],
+                        ['title' => 'Pacemaker & Device Implantation', 'description' => 'Permanent pacemakers, ICDs, CRT-P/CRT-D, and leadless cardiac rhythm management.', 'icon' => 'ri-pulse-line'],
+                        ['title' => 'Structural & Aortic Procedures', 'description' => 'TAVI/TAVR, ASD/VSD/PDA device closures, EVAR/TEVAR, and primary angioplasty for acute MI.', 'icon' => 'ri-hospital-line'],
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Consultation & Appointments',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('rich-text'),
+                    'data_source' => 'manual',
+                    'items_per_row' => 1,
+                    'items' => [
+                        ['html' => '<p>Dr. Shabbir Ali Shaik leads the interventional cardiology program at Heartlink Cardiac Centre in Toli Chowki, Hyderabad. With over a decade of clinical and academic experience, he combines precision catheter-based techniques with compassionate, evidence-based preventive heart care.</p><p><strong>Clinic Hours:</strong> Monday – Saturday, 10:00 AM – 8:00 PM &nbsp;|&nbsp; <strong>Appointments:</strong> +91-8988801222</p>'],
+                    ],
+                ],
+            ],
+        ], 'Consult Dr. Shabbir Ali Shaik, Senior Interventional Cardiologist at Heartlink Cardiac Centre, Toli Chowki, Hyderabad.');
+
+        $createPage('dr-ateeq-ur-rehman', 'Dr. Ateeq Ur Rehman', false, [
+            [
+                'title' => 'Consultant Interventional Cardiologist',
+                'subtitle' => 'MBBS, DNB (General Medicine), DrNB (Cardiology)',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('card.left'),
+                    'data_source' => 'collection',
+                    'collection_ids' => [$doctorIds[1]],
+                    'items_per_row' => 1,
+                ],
+            ],
+            [
+                'title' => 'Areas of Clinical Focus',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('card.icon'),
+                    'data_source' => 'manual',
+                    'items_per_row' => 3,
+                    'items' => [
+                        ['title' => 'Acute Coronary Care', 'description' => 'Rapid diagnosis and emergency coronary angiography & primary angioplasty for heart attacks.', 'icon' => 'ri-heart-2-line'],
+                        ['title' => 'Preventive & Lipid Cardiology', 'description' => 'Comprehensive management of hypertension, dyslipidemia, metabolic syndrome, and cardiac risk.', 'icon' => 'ri-stethoscope-line'],
+                        ['title' => 'Non-Invasive Diagnostics', 'description' => '2D Echocardiography, TMT, Holter monitoring, and heart failure optimization clinics.', 'icon' => 'ri-file-list-3-line'],
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Consultation & Appointments',
+                'block' => [
+                    'schema_version' => 1,
+                    'block_type_id' => $blockId('rich-text'),
+                    'data_source' => 'manual',
+                    'items_per_row' => 1,
+                    'items' => [
+                        ['html' => '<p>Dr. Ateeq Ur Rehman is dedicated to patient-centered cardiovascular care, guiding patients from early preventive screening and lifestyle modification through advanced coronary interventions and long-term recovery.</p><p><strong>Clinic Hours:</strong> Monday – Saturday, 10:00 AM – 8:00 PM &nbsp;|&nbsp; <strong>Appointments:</strong> +91-8988801222</p>'],
+                    ],
+                ],
+            ],
+        ], 'Consult Dr. Ateeq Ur Rehman, Consultant Interventional Cardiologist at Heartlink Cardiac Centre, Toli Chowki, Hyderabad.');
+
+        // 8. Categories & Blog Posts
         $defaultCategory = Category::updateOrCreate(
             ['slug' => 'cardiology'],
             ['title' => ['en' => 'Cardiology'], 'status' => 'published']
         );
+
+        $blogImages = [
+            'exercise-and-heart-health-how-physical-activity-supports-cardiovascular-wellness' => 'blogs/exercise-heart-health.jpg',
+            'coronary-angiogram-what-to-expect-procedure-and-safety' => 'blogs/coronary-angiogram.jpg',
+            'what-you-need-to-know-about-hypertension-causes-symptoms-and-management' => 'blogs/hypertension-care.jpg',
+            'cholesterol-obesity-and-your-heart-the-hidden-threats' => 'blogs/cholesterol-metabolic-health.jpg',
+            'how-obesity-leads-to-heart-failure-what-you-need-to-know' => 'blogs/cholesterol-metabolic-health.jpg',
+            'metabolic-syndrome-the-obesity-heart-disease-link-you-should-know' => 'blogs/exercise-heart-health.jpg',
+            'dyslipidemia-identifying-causes-symptoms-and-the-right-treatment-for-you' => 'blogs/hypertension-care.jpg',
+            'what-you-need-to-know-about-cardiac-arrest-causes-symptoms-and-how-to-prevent-it' => 'blogs/coronary-angiogram.jpg',
+        ];
 
         foreach ($data['posts'] as $p) {
             $catName = $p['categories'][0] ?? 'Cardiology';
@@ -523,6 +619,9 @@ class HeartlinkWebsiteSeeder extends Seeder
                     'has_comments' => false,
                 ]
             );
+            if (isset($blogImages[$p['slug']])) {
+                $attachImage($post, 'image', $blogImages[$p['slug']]);
+            }
             $post->seoMeta()->updateOrCreate([], [
                 'title' => ['en' => $p['title'] . ' | Heartlink Cardiac Centre'],
                 'description' => ['en' => Str::limit(strip_tags($p['excerpt']), 155)],

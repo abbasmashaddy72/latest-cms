@@ -61,14 +61,29 @@ class PageController
             'sections.reusableSection',
         ]);
         $posts = Post::published()
-            ->with('seoMeta')
+            ->with(['seoMeta', 'media', 'category'])
             ->where('category_id', $category->id)
             ->latest()
             ->paginate(12);
 
+        $draftMedia = app(\Modules\CMS\Services\DraftMedia::class);
+
         return $this->render($category, 'category', [
-            'posts' => $posts->map(fn ($item) => ['title' => (string) $item->title, 'url' => $item->getPublicUrl()])
-                ->all(),
+            'posts' => $posts->map(function ($item) use ($draftMedia): array {
+                $media = $item->getFirstMedia('image');
+                $image = $media
+                    ? route('cms.media', ['media' => $media->id, 'conversion' => 'content', 'file' => '960.webp'])
+                    : $draftMedia->url($item->attachments['images'][0] ?? null);
+
+                return [
+                    'title' => (string) $item->title,
+                    'url' => $item->getPublicUrl(),
+                    'excerpt' => \Illuminate\Support\Str::limit(strip_tags((string) ($item->message ?: $item->description)), 160),
+                    'image' => $image,
+                    'category' => $item->category ? (string) $item->category->title : null,
+                    'published_at' => ($item->published_at ?? $item->created_at)?->format('M d, Y'),
+                ];
+            })->all(),
             'pagination' => ['next' => $posts->nextPageUrl(), 'previous' => $posts->previousPageUrl()],
         ]);
     }

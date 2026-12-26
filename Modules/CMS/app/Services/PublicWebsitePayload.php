@@ -145,8 +145,17 @@ class PublicWebsitePayload
             'page' => [
                 'kind' => $kind,
                 'title' => (string) ($content->title ?? ''),
-                'description' => $content->hasAttribute('description') ? strip_tags((string) $content->description) : '',
-                'body_html' => SafeHtml::clean((string) ($content->hasAttribute('description') ? $content->description : '') . (string) ($content->hasAttribute('message') ? $content->message : '')),
+                'description' => $content instanceof Post
+                    ? strip_tags((string) ($content->message ?? ''))
+                    : ($content->hasAttribute('description') ? strip_tags((string) $content->description) : ''),
+                'body_html' => $content instanceof Post
+                    ? SafeHtml::clean((string) ($content->description ?? ''))
+                    : SafeHtml::clean((string) ($content->hasAttribute('description') ? $content->description : '') . (string) ($content->hasAttribute('message') ? $content->message : '')),
+                'image' => $content instanceof Post
+                    ? ($this->mediaUrl($content->getFirstMedia('image')) ?: app(DraftMedia::class)->url($content->attachments['images'][0] ?? null, $this->preview))
+                    : null,
+                'category' => $content instanceof Post && $content->category ? (string) $content->category->title : null,
+                'published_at' => $content instanceof Post ? ($content->published_at ?? $content->created_at)?->format('M d, Y') : null,
                 'is_home' => $content instanceof Page && (bool) $content->is_front_page,
                 'sections' => $this->sections($content->relationLoaded('sections') ? $content->sections : $content->sections()->with(['media', 'reusableSection'])->get()),
                 'hero' => $content instanceof Page ? $this->hero($content) : null,

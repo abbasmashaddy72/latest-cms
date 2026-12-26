@@ -288,17 +288,40 @@ function guardPreview(event) {
                 </h1>
                 <p
                     v-if="page.description"
-                    class="mt-6 max-w-2xl text-lg text-slate-600 dark:text-slate-300"
-                    :class="page.is_home ? 'mx-auto' : ''">
+                    class="mt-6 text-lg text-slate-600 dark:text-slate-300"
+                    :class="[
+                        page.kind === 'post' ? 'max-w-4xl' : 'max-w-2xl',
+                        page.is_home ? 'mx-auto' : '',
+                    ]">
                     {{ page.description }}
                 </p>
+                <div
+                    v-if="page.kind === 'post' && (page.category || page.published_at)"
+                    class="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">
+                    <span
+                        v-if="page.category"
+                        class="rounded-full bg-[var(--brand)]/10 px-3 py-1 text-[var(--brand-ink)]">
+                        {{ page.category }}
+                    </span>
+                    <span v-if="page.published_at">{{ page.published_at }}</span>
+                </div>
+            </div>
+            <div
+                v-if="page.image"
+                class="site-container pb-8">
+                <img
+                    :src="page.image"
+                    :alt="page.title"
+                    class="aspect-[21/9] max-h-[460px] w-full rounded-[var(--radius)] object-cover shadow-lg" />
             </div>
             <div
                 v-if="page.body_html"
-                class="site-container pb-12">
-                <div
-                    class="prose max-w-4xl prose-slate dark:prose-invert"
-                    v-html="page.body_html"></div>
+                class="site-container pb-14">
+                <article class="surface p-6 md:p-10">
+                    <div
+                        class="prose prose-lg max-w-none prose-slate dark:prose-invert prose-headings:font-heading prose-a:text-[var(--brand-ink)]"
+                        v-html="page.body_html"></div>
+                </article>
             </div>
             <div
                 v-if="page.attachments?.images?.length"
@@ -327,15 +350,54 @@ function guardPreview(event) {
                 :dark="dark" />
             <div
                 v-if="page.extra?.posts?.length"
-                class="site-container grid gap-6 pb-16 md:grid-cols-3">
-                <a
+                class="site-container grid gap-7 pb-16 md:grid-cols-2 lg:grid-cols-3">
+                <article
                     v-for="post in page.extra.posts"
                     :key="post.url"
-                    :href="safeUrl(post.url)"
-                    class="surface p-8 text-xl font-semibold">
-                    {{ post.title }}
-                    <span aria-hidden="true">↗</span>
-                </a>
+                    class="surface surface-card surface-interactive group flex h-full flex-col overflow-hidden">
+                    <a
+                        :href="safeUrl(post.url)"
+                        class="block overflow-hidden">
+                        <img
+                            v-if="post.image"
+                            :src="post.image"
+                            :alt="post.title"
+                            loading="lazy"
+                            class="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
+                    </a>
+                    <div class="flex flex-1 flex-col p-6 md:p-7">
+                        <div
+                            v-if="post.category || post.published_at"
+                            class="mb-3 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            <span
+                                v-if="post.category"
+                                class="rounded-full bg-[var(--brand)]/10 px-2.5 py-0.5 text-[var(--brand-ink)]">
+                                {{ post.category }}
+                            </span>
+                            <span v-if="post.published_at">{{ post.published_at }}</span>
+                        </div>
+                        <h2 class="font-heading text-xl font-bold leading-snug">
+                            <a
+                                :href="safeUrl(post.url)"
+                                class="transition hover:text-[var(--brand-ink)]">
+                                {{ post.title }}
+                            </a>
+                        </h2>
+                        <p
+                            v-if="post.excerpt"
+                            class="mt-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                            {{ post.excerpt }}
+                        </p>
+                        <a
+                            :href="safeUrl(post.url)"
+                            class="content-link mt-5 inline-flex items-center gap-1.5 text-sm font-semibold">
+                            <span>Read Article</span>
+                            <span
+                                class="content-link__arrow"
+                                aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
             </div>
             <nav
                 v-if="page.extra?.pagination"
