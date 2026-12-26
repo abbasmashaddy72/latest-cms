@@ -60,7 +60,7 @@ class PageController
 
         $posts = Post::published()
             ->with(['seoMeta', 'media', 'category'])
-            ->orderByRaw('COALESCE(published_at, created_at) DESC')
+            ->orderByRaw('COALESCE(publish_at, created_at) DESC')
             ->orderByDesc('id')
             ->paginate(6);
 
@@ -82,7 +82,7 @@ class PageController
         $posts = Post::published()
             ->with(['seoMeta', 'media', 'category'])
             ->where('category_id', $category->id)
-            ->orderByRaw('COALESCE(published_at, created_at) DESC')
+            ->orderByRaw('COALESCE(publish_at, created_at) DESC')
             ->orderByDesc('id')
             ->paginate(6);
 
@@ -109,7 +109,7 @@ class PageController
                 'excerpt' => \Illuminate\Support\Str::limit(strip_tags((string) ($item->message ?: $item->description)), 160),
                 'image' => $image,
                 'category' => $item->category ? (string) $item->category->title : null,
-                'published_at' => ($item->published_at ?? $item->created_at)?->format('M d, Y'),
+                'published_at' => ($item->publish_at ?? $item->created_at)?->format('M d, Y'),
             ];
         })->all();
     }

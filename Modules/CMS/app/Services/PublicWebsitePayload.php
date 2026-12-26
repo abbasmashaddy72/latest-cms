@@ -156,7 +156,7 @@ class PublicWebsitePayload
                     ? ($this->mediaUrl($content->getFirstMedia('image')) ?: app(DraftMedia::class)->url($content->attachments['images'][0] ?? null, $this->preview))
                     : null,
                 'category' => $content instanceof Post && $content->category ? (string) $content->category->title : null,
-                'published_at' => $content instanceof Post ? ($content->published_at ?? $content->created_at)?->format('M d, Y') : null,
+                'published_at' => $content instanceof Post ? ($content->publish_at ?? $content->created_at)?->format('M d, Y') : null,
                 'is_home' => $content instanceof Page && (bool) $content->is_front_page,
                 'has_reels' => $content instanceof Page && (bool) $content->has_reels,
                 'sections' => $this->sections($content->relationLoaded('sections') ? $content->sections : $content->sections()->with(['media', 'reusableSection'])->get()),
