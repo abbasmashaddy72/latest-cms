@@ -1,79 +1,477 @@
-# CMS Workspace Changelog
+# CMS Changelog
 
-All notable changes, enhancements, and publishing features for administrators and content editors in the CMS Workspace are documented in this file.
+All notable changes, enhancements, and fixes across the repository are documented in this file.
 
 ---
 
 ## [2026-12-26]
 
-### [Verified] Blog pagination mode setting & styled pagination controls
+### [Verified] Use single root CHANGELOG.md and remove changelogs directory
+- **Commit:** `aad0b8f`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Documentation
+- **Description:**
+  - refactor(changelog): use single root CHANGELOG.md and remove changelogs directory
+
+### [Verified] Update cms and central changelogs across all 56 commits
+- **Commit:** `74f0ca8`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Documentation
+- **Description:**
+  - docs(changelog): update cms and central changelogs across all 56 commits
+
+### [Verified] Add pagination_mode setting (auto load on scroll vs Previous/Next buttons) and style pagination buttons
 - **Commit:** `8651b9f`
-- **Status:** Verified – Browser & Livewire verification
-- **Verified At:** 2026-12-26 12:20:00
-- **Category:** Content Management & UX
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Platform Infrastructure
 - **Description:**
-  - Added `pagination_mode` (`Auto load on scroll` vs `Previous & Next buttons`) under Website Settings -> Navigation.
-  - Hid `Previous` and `Next` links when auto-scroll lazy loading is enabled, and styled `Previous` / `Next` buttons when button pagination is selected.
+  - feat(cms): add pagination_mode setting (auto load on scroll vs Previous/Next buttons) and style pagination buttons
 
-### [Verified] Dedicated `/blogs` feed, latest-first sorting, mobile Reels/Shorts view & 8 unique blog covers
-- **Commit:** `525a3b7`, `c1e1437`, `93f03ae`
-- **Status:** Verified – Desktop & Mobile (`390x844`) browser verification
-- **Verified At:** 2026-12-26 12:02:00
-- **Category:** Editorial & Content
+### [Verified] Use publish_at column in PageController post sorting and PublicWebsitePayload
+- **Commit:** `525a3b7`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
 - **Description:**
-  - Added `/blogs` route (`PageController::blogsShow`) sorted latest-first (`COALESCE(publish_at, created_at) DESC`) with `IntersectionObserver` on-scroll lazy loading.
-  - Added `has_reels` (`Has Blogs / Mobile Shorts View`) toggle to `PageConfigurationForm` and `pages` table, rendering an Instagram/Shorts-style vertical snap-scroll feed on mobile.
-  - Generated and seeded 8 unique cardiology blog cover images and hid redundant self-link `Learn more` buttons on dedicated doctor profile pages.
+  - fix(cms): use publish_at column in PageController post sorting and PublicWebsitePayload
 
-### [Verified] Blog content layout, cover images, dedicated doctor pages & Heartlink Cardiology theme
-- **Commit:** `5b53269`, `671b198`, `128ce88`, `fe6e986`
-- **Status:** Verified – Fresh migration, seeder & browser verification
-- **Verified At:** 2026-12-26 11:48:00
-- **Category:** Theme & Editorial
+### [Verified] Remove nonexistent media relation from Page query in PageController::blogsShow
+- **Commit:** `c1e1437`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
 - **Description:**
-  - Fixed blog post article width (`surface` + `prose prose-lg max-w-none`), excerpt formatting, and featured cover image rendering in `PublicWebsitePayload` and `WebsiteApp.vue`.
-  - Added dedicated profile pages (`/dr-shabbir-ali-shaik`, `/dr-ateeq-ur-rehman`) with credentials, specializations, and clinic hours.
-  - Tightly cropped light and dark Heartlink logo assets (`HLCC Logo.png`, `HLCC W Logo.png`) and matched the seeded `cardiology` glass theme (`#18256E` / `#9E0C0C`) and `crimson_pulse` gradient to the logo palette.
+  - fix(cms): remove nonexistent media relation from Page query in PageController::blogsShow
 
-### [Verified] Per-section scroll animations, staggered cascades & Techwind-inspired presets
-- **Commit:** `f5b3e48`, `3596430`, `8cf5fdd`, `469096d`
-- **Status:** Verified – Light & Dark mode browser verification
-- **Verified At:** 2026-12-26 03:50:00
-- **Category:** Theme & Motion
+### [Verified] Add /blogs with lazy scroll loading, mobile Reels/Shorts feed toggle, 8 unique blog covers, and clean doctor profile pages
+- **Commit:** `93f03ae`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
 - **Description:**
-  - Added per-section `animation_style` and `animation_duration` controls in `SectionBuilderForm`, `IntersectionObserver` reveal in `Sections.vue`, and staggered card cascade transitions in `vue.css`.
-  - Added Techwind-inspired theme presets (`cardiology`, `techwind_indigo`, `techwind_event`, `techwind_cyber`, `techwind_hospital`, `techwind_cafe`, `techwind_saas`, `emerald_glass`, `rose_quartz`, `obsidian_teal`) and 12 new gradients/abstracts.
-  - Fixed header height stability across Light/Dark mode toggles and refined dark/glass contrast across `Accordion`, `Tabs`, `Map`, `FormVerification`, and `Hero`.
+  - feat(cms): add /blogs with lazy scroll loading, mobile Reels/Shorts feed toggle, 8 unique blog covers, and clean doctor profile pages
 
-### [Verified] Platform Settings, dark/light logos, mobile navigation & SQLite concurrency
-- **Commit:** `3a205a5`, `5b11448`, `dca4b54`, `784123c`, `015f7e5`, `d724b00`, `4917bef`, `60f1f64`
-- **Status:** Verified – Fresh migration, seeder & browser verification
-- **Verified At:** 2026-12-26 03:17:00
-- **Category:** Platform & Media
+### [Verified] Tightly crop transparent padding on light and dark Heartlink logos
+- **Commit:** `5b53269`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
 - **Description:**
-  - Ported tenant-free `PlatformSettings` (`Branding`, `Color Palette`, `Look & Feel`, `Localization`), wired `PanelMedia` signed URLs onto the admin panel, and added `dark_logo_url` (`Website logo (Dark mode)`).
-  - Removed redundant `General`, `Advanced`, and `Reusable header/footer` fields; switched doctors to `card.left`, removed redundant service icon badges, and displayed all 8 services on `/services`.
-  - Configured SQLite `WAL`, `busy_timeout=5000`, `IMMEDIATE` transaction mode, and file cache to eliminate concurrent `/cms-media` lock errors.
+  - fix(cms): tightly crop transparent padding on light and dark Heartlink logos
+
+### [Verified] Import Post in PublicWebsitePayload and use SmartImage in PageController::category
+- **Commit:** `671b198`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
+- **Description:**
+  - fix(cms): import Post in PublicWebsitePayload and use SmartImage in PageController::category
+
+### [Verified] Match seeded Cardiology glass theme & crimson_pulse gradient to Heartlink logo palette
+- **Commit:** `128ce88`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - feat(cms): match seeded Cardiology glass theme & crimson_pulse gradient to Heartlink logo palette
+
+### [Verified] Fix blog post width & prose formatting, add blog cover images & cards, add dedicated doctor pages, and tune scroll animation timing
+- **Commit:** `fe6e986`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - feat(cms): fix blog post width & prose formatting, add blog cover images & cards, add dedicated doctor pages, and tune scroll animation timing
+
+### [Verified] Fix section-reveal .is-visible CSS specificity so revealed sections render at opacity 1
+- **Commit:** `f5b3e48`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - fix(cms): fix section-reveal .is-visible CSS specificity so revealed sections render at opacity 1
+
+### [Verified] Add per-section animation & speed controls, staggered card cascade, and Techwind-inspired presets/gradients
+- **Commit:** `3596430`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - feat(cms): add per-section animation & speed controls, staggered card cascade, and Techwind-inspired presets/gradients
+
+### [Verified] Add translation labels for new theme presets
+- **Commit:** `8cf5fdd`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - fix(cms): add translation labels for new theme presets
+
+### [Verified] Add scroll-reveal animations, iOS liquid glass & dark-mode contrast fixes, fixed header height, and Techwind-inspired theme/background presets
+- **Commit:** `469096d`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - feat(cms): add scroll-reveal animations, iOS liquid glass & dark-mode contrast fixes, fixed header height, and Techwind-inspired theme/background presets
+
+### [Verified] Sign private media URLs in PanelMedia and use Filament brandName alt
+- **Commit:** `3a205a5`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Platform Infrastructure
+- **Description:**
+  - fix(filament): sign private media URLs in PanelMedia and use Filament brandName alt
+
+### [Verified] Refine mobile nav contrast, clear/colored header, dual_tone/regular footer, and remove reusable header/footer fields
+- **Commit:** `5b11448`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - fix(cms): refine mobile nav contrast, clear/colored header, dual_tone/regular footer, and remove reusable header/footer fields
+
+### [Verified] Dark/light logos, contrast & glass fixes, wire PanelMedia logo, remove General/Advanced tabs
+- **Commit:** `dca4b54`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - feat(cms,filament): dark/light logos, contrast & glass fixes, wire PanelMedia logo, remove General/Advanced tabs
+
+### [Verified] Use IMMEDIATE transaction_mode on SQLite to prevent DEFERRED write-upgrade locks
+- **Commit:** `784123c`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Database & Storage
+- **Description:**
+  - fix(db): use IMMEDIATE transaction_mode on SQLite to prevent DEFERRED write-upgrade locks
+
+### [Verified] Enable SQLite WAL/busy_timeout and fix PlatformSettings surface access
+- **Commit:** `015f7e5`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Database & Storage
+- **Description:**
+  - fix(db,filament): enable SQLite WAL/busy_timeout and fix PlatformSettings surface access
+
+### [Verified] Display all 8 services on /services and tighten inner page title spacing
+- **Commit:** `d724b00`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
+- **Description:**
+  - fix(cms): display all 8 services on /services and tighten inner page title spacing
+
+### [Verified] Render service images without icon, doctor card.left images, and PlatformSettings contexts
+- **Commit:** `4917bef`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
+- **Description:**
+  - fix(cms,filament): render service images without icon, doctor card.left images, and PlatformSettings contexts
+
+### [Verified] Port PlatformSettings from cadmin and auto-seed Heartlink logo, doctor & service images
+- **Commit:** `60f1f64`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - feat(cms,filament): port PlatformSettings from cadmin and auto-seed Heartlink logo, doctor & service images
+
+### [Verified] Atomic draft publish transaction, clear stale draft_payload in seeder, add missing website labels, remove insure360 strings
+- **Commit:** `e8f4b5d`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
+- **Description:**
+  - fix(cms): atomic draft publish transaction, clear stale draft_payload in seeder, add missing website labels, remove insure360 strings
+
+### [Verified] Add logo sizing, primary/secondary footers, map provider toggle, changelogs, home Hero, and fix media/date formats
+- **Commit:** `453e0f8`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Documentation
+- **Description:**
+  - feat: add logo sizing, primary/secondary footers, map provider toggle, changelogs, home Hero, and fix media/date formats
+
+### [Verified] Do not require slug when is_front_page is true
+- **Commit:** `cf294c0`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
+- **Description:**
+  - fix: do not require slug when is_front_page is true
+
+### [Verified] Use valid ri-heart-pulse-line icon on Gallery page
+- **Commit:** `566307d`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
+- **Description:**
+  - fix: use valid ri-heart-pulse-line icon on Gallery page
+
+### [Verified] Use valid RemixIcon names on Gallery page in HeartlinkWebsiteSeeder
+- **Commit:** `3a429f3`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
+- **Description:**
+  - fix: use valid RemixIcon names on Gallery page in HeartlinkWebsiteSeeder
+
+### [Verified] Normalize visual controls in ContentDrafts::save(), skip empty Hero on publish, and make HeroSectionForm optional
+- **Commit:** `7e7fbad`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
+- **Description:**
+  - fix: normalize visual controls in ContentDrafts::save(), skip empty Hero on publish, and make HeroSectionForm optional
+
+### [Verified] Remove tenant middleware from livewire temporary_file_upload
+- **Commit:** `fb62e1b`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Architecture & Security
+- **Description:**
+  - fix: remove tenant middleware from livewire temporary_file_upload
+
+### [Verified] Validate TipTap doc arrays cleanly in BlockSchema for Live Preview
+- **Commit:** `b8677ca`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
+- **Description:**
+  - fix: validate TipTap doc arrays cleanly in BlockSchema for Live Preview
+
+### [Verified] Coerce null to empty default for non-nullable Settings properties in fill()
+- **Commit:** `8e8fcde`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Platform Infrastructure
+- **Description:**
+  - fix: coerce null to empty default for non-nullable Settings properties in fill()
+
+### [Verified] Unwrap BackedEnum values in DraftMedia::stage() to prevent 422 on WebsiteSettings save
+- **Commit:** `a1d4f17`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Platform Infrastructure
+- **Description:**
+  - fix: unwrap BackedEnum values in DraftMedia::stage() to prevent 422 on WebsiteSettings save
+
+### [Verified] Add missing lang/en translations (http.statuses) and publish Livewire assets
+- **Commit:** `9033b8a`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Platform Infrastructure
+- **Description:**
+  - fix: add missing lang/en translations (http.statuses) and publish Livewire assets
+
+### [Verified] Show CMS Admin header button only when authenticated (remove guest Login button)
+- **Commit:** `62acffe`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - fix: show CMS Admin header button only when authenticated (remove guest Login button)
+
+### [Verified] Default reusable_header_id and reusable_footer_id to null and handle nullable selection
+- **Commit:** `a6db82d`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - fix: default reusable_header_id and reusable_footer_id to null and handle nullable selection
+
+### [Verified] Include 0 (None/Default) option for reusable_header_id and reusable_footer_id
+- **Commit:** `1143744`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & UI
+- **Description:**
+  - fix: include 0 (None/Default) option for reusable_header_id and reusable_footer_id
 
 ---
 
 ## [2026-12-25]
 
-### [Verified] Draft/publish workflow, logo sizing, footers, map provider & Heartlink seeder
-- **Commit:** `e8f4b5d`, `453e0f8`, `cf294c0`, `566307d`, `3a429f3`, `7e7fbad`, `fb62e1b`, `b8677ca`, `8e8fcde`, `a1d4f17`, `9033b8a`, `62acffe`, `a6db82d`, `1143744`, `19aaee4`
-- **Status:** Verified – Page save/publish/unpublish & Website Settings checks
-- **Verified At:** 2026-12-25 21:08:00
+### [Verified] Polish header layout, shadows, card font sharpness, and dynamic Login/CMS Admin button
+- **Commit:** `19aaee4`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Theme & UI
+- **Description:**
+  - fix: polish header layout, shadows, card font sharpness, and dynamic Login/CMS Admin button
+
+### [Verified] Enable BlockTypeResource discovery and sidebar navigation
+- **Commit:** `87ab2ce`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
 - **Category:** Content Management
 - **Description:**
-  - Wrapped draft save + publish inside an atomic transaction (`EditsDrafts`), made `slug` optional on front pages, fixed TipTap `BlockSchema` normalization, and fixed `DraftMedia` enum unwrapping.
-  - Added `logo_sizing` (`width_auto`/`height_auto`), `footer_primary` & `footer_secondary` menus, `map_provider` (`OpenStreetMap` / `Google Maps (Free)` / `Hide Map`), localized date pickers, and removed guest header `Login` button.
-  - Scrubbed all legacy branding strings and rebuilt clean `cms` and `central` changelogs.
+  - fix: enable BlockTypeResource discovery and sidebar navigation
 
-### [Verified] Single-DB Filament Admin panel, Vite SPA & Heartlink foundation
-- **Commit:** `87ab2ce`, `97064af`, `077d071`, `2f7fa0a`, `3055b67`, `61080cb`, `65a25dd`, `7ec4355`, `cd523a2`, `e3ce7c4`, `9161677`, `c4488c5`, `2be40a4`, `0dc067a`, `779715c`, `6815059`, `8b2f627`, `4a1de24`, `e351caf`, `e0812e8`, `4e1641d`
-- **Status:** Verified – Initial application bootstrap & end-to-end panel checks
-- **Verified At:** 2026-12-25 14:30:00
-- **Category:** Architecture & Foundation
+### [Verified] Apply ThemeService, palette hooks, and IntegrationServiceProviders without Tenant module
+- **Commit:** `97064af`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Theme & UI
 - **Description:**
-  - Installed Laravel, integrated modular `Base`, `Filament`, `CMS`, `IAM`, `Developer`, and `Security` packages, and removed all multi-tenancy (`Tenant`) dependencies in favor of a single-database architecture using `CentralUser`.
-  - Configured modular Vite + Tailwind CSS + Vue SPA rendering, enabled `BlockTypeResource` discovery, wired `ThemeService` and `IntegrationServiceProvider`s, and created the initial `HeartlinkWebsiteSeeder`.
+  - fix: apply ThemeService, palette hooks, and IntegrationServiceProviders without Tenant module
+
+### [Verified] Render high_contrast_text and enhanced_glass as Toggles and prune unused root files
+- **Commit:** `077d071`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Theme & UI
+- **Description:**
+  - fix: render high_contrast_text and enhanced_glass as Toggles and prune unused root files
+
+### [Verified] Copy missing root configs, vendor views, js/css, and public assets from insure360
+- **Commit:** `2f7fa0a`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Theme & UI
+- **Description:**
+  - chore: copy missing root configs, vendor views, js/css, and public assets from insure360
+
+### [Verified] Fallback login heading when cms::labels.login.cms missing
+- **Commit:** `3055b67`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Platform Infrastructure
+- **Description:**
+  - fix: fallback login heading when cms::labels.login.cms missing
+
+### [Verified] Remove AuthenticateSession from AdminPanelProvider to fix Livewire 500 and session logout
+- **Commit:** `61080cb`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Theme & UI
+- **Description:**
+  - fix: remove AuthenticateSession from AdminPanelProvider to fix Livewire 500 and session logout
+
+### [Verified] Remove remaining tenant guard refs, align CSS, hide home title and security clutter
+- **Commit:** `65a25dd`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Theme & UI
+- **Description:**
+  - fix: remove remaining tenant guard refs, align CSS, hide home title and security clutter
+
+### [Verified] Apply PanelDefaults viteTheme and theme styling to AdminPanelProvider
+- **Commit:** `7ec4355`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Theme & UI
+- **Description:**
+  - Apply PanelDefaults viteTheme and theme styling to AdminPanelProvider
+
+### [Verified] Configure modular Vite loader, PostCSS, Tailwind, and public assets
+- **Commit:** `cd523a2`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Theme & UI
+- **Description:**
+  - Configure modular Vite loader, PostCSS, Tailwind, and public assets
+
+### [Verified] Load module translations in register() and enable SpatieTranslatablePlugin
+- **Commit:** `e3ce7c4`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Platform Infrastructure
+- **Description:**
+  - Load module translations in register() and enable SpatieTranslatablePlugin
+
+### [Verified] Replace Tenant ModuleManager with Base ModuleAccess
+- **Commit:** `9161677`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Architecture & Security
+- **Description:**
+  - Replace Tenant ModuleManager with Base ModuleAccess
+
+### [Verified] Bind FeatureAccess for single-DB modules
+- **Commit:** `c4488c5`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Database & Storage
+- **Description:**
+  - Bind FeatureAccess for single-DB modules
+
+### [Verified] Remove TenantContext from ActorBoundary
+- **Commit:** `2be40a4`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Architecture & Security
+- **Description:**
+  - Remove TenantContext from ActorBoundary
+
+### [Verified] Use Modules\IAM\Models\CentralUser as auth provider model
+- **Commit:** `0dc067a`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Architecture & Security
+- **Description:**
+  - Use Modules\IAM\Models\CentralUser as auth provider model
+
+### [Verified] Publish Filament assets, fix Blogs category route and cardiac hero labels
+- **Commit:** `779715c`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Content Management
+- **Description:**
+  - Publish Filament assets, fix Blogs category route and cardiac hero labels
+
+### [Verified] Ignore large geography sqlite file
+- **Commit:** `6815059`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Database & Storage
+- **Description:**
+  - Ignore large geography sqlite file
+
+### [Verified] Add Heartlink Cardiac Centre CMS seeder, Vue SPA bundle, and routes
+- **Commit:** `8b2f627`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Content Management
+- **Description:**
+  - Add Heartlink Cardiac Centre CMS seeder, Vue SPA bundle, and routes
+
+### [Verified] Remove tenant dependencies and fix module service providers and AdminPanelProvider
+- **Commit:** `4a1de24`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Architecture & Security
+- **Description:**
+  - Remove tenant dependencies and fix module service providers and AdminPanelProvider
+
+### [Verified] Add Developer and Security modules with Filament dependencies
+- **Commit:** `e351caf`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Platform Infrastructure
+- **Description:**
+  - Add Developer and Security modules with Filament dependencies
+
+### [Verified] Add Base, Filament, CMS, and IAM modules with dependencies
+- **Commit:** `e0812e8`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Platform Infrastructure
+- **Description:**
+  - Add Base, Filament, CMS, and IAM modules with dependencies
+
+### [Verified] Initial Laravel installation
+- **Commit:** `4e1641d`
+- **Status:** Verified
+- **Verified At:** 2026-12-25
+- **Category:** Platform Infrastructure
+- **Description:**
+  - Initial Laravel installation
+
+---
