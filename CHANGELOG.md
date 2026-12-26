@@ -6,6 +6,36 @@ A clear summary of all features, design improvements, and fixes delivered for He
 
 ## [2026-12-26]
 
+### [Verified] Add agent rule and git post-commit hook to auto-sync CHANGELOG.md
+- **Commit:** `749af9a`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Content Management
+- **Description:**
+  - Add agent rule and git post-commit hook to auto-sync CHANGELOG.md.
+- **User Impact:**
+  - Improves website experience, design consistency, and reliability.
+
+### [Verified] Modern typography pairing (Plus Jakarta Sans & DM Sans)
+- **Commit:** `6c91673`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Theme & Design
+- **Description:**
+  - Configured Plus Jakarta Sans for headings (700) and DM Sans for body copy (400, 16px, 1.65 line height) directly in the Heartlink seeder so fresh migrations preserve the typography.
+- **User Impact:**
+  - Crisp, editorial readability across clinic pages, service cards, and health articles.
+
+### [Verified] Client-friendly changelog descriptions
+- **Commit:** `b9a7c54`
+- **Status:** Verified
+- **Verified At:** 2026-12-26
+- **Category:** Documentation
+- **Description:**
+  - Rewrote all changelog entries in plain, client-friendly language explaining each feature and its impact for visitors and editors.
+- **User Impact:**
+  - Clients and editors can easily understand every update in the admin Changelog screen.
+
 ### [Verified] Complete project changelog history
 - **Commit:** `5f159b7`
 - **Status:** Verified
